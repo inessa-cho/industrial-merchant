@@ -2,6 +2,11 @@
 
 Every item here is **not yet decided**. Specs reference these IDs instead of inventing values. When an item is decided, move it to the **Resolved** section with the decision, date, and source (design decision or Balance Lab round ID), and update the relevant spec.
 
+Resolved items are of two kinds (see the third batch in **Resolved**):
+
+- **Structural**: a fixed design rule or set (which goods, countries and markets exist and how they unlock). Changing it requires an explicit spec revision.
+- **Baseline**: an adopted numerical starting value. Balance Lab may tune it through its normal reviewed process (REPOSITORY_ARCHITECTURE §4) without reopening the item; each accepted change cites its Balance Lab round ID.
+
 Status legend: **Blocking** = must be decided before engine implementation. **Balance** = decided through Balance Lab experiments. **Design** = design decision, not primarily numeric.
 
 ## Game rules
@@ -22,7 +27,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-ECON-02 | Allowed range of supply-chain weights `W` | Balance |
 | OP-ECON-03 | Max outgoing supply-chain edges per commodity | Design |
 | OP-ECON-04 | Price bound multipliers `L`, `U`; global or per commodity | Balance |
-| OP-ECON-06 | Base `K` values | Balance |
 | OP-ECON-07 | Daily `K` variation range and process | Balance |
 | OP-ECON-08 | Price rounding rule | Design |
 | OP-ECON-09 | Inventory variation `u` distribution and range | Balance |
@@ -92,13 +96,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-DATA-01 | News source list | Design |
 | OP-DATA-02 | News collection period | Design |
 | OP-DATA-03 | Collection method | Design |
-| OP-DATA-04 | Number of commodities | Design |
-| OP-DATA-05 | Final commodity list | Design |
-| OP-DATA-06 | Trade unit per commodity | Design |
-| OP-DATA-08 | Commodity-to-country assignment (registered commodities per country) | Design |
-| OP-CONTENT-01 | Direct change-rate range per band | Balance |
-| OP-CONTENT-02 | Must news effects target active-country commodities? (The current 60-episode dataset already follows "yes": `validate_data.py` rejects effects on goods not yet open in two markets.) | Design |
-| OP-CONTENT-03 | Minimum up/down mix per episode | Design |
 
 ## Assets
 
@@ -154,3 +151,20 @@ All resolved 2026-11-17 by design decision of the project owner.
 | OP-DATA-10 | The `data/` layout of the first data commit is adopted: `corpus/`, `economy/`, `news/`, `schemas/` (one JSON Schema per data file type), `manifests/`, and git-ignored `raw/`. | DATA_PIPELINE §4.2, data/README.md |
 | OP-CONTENT-04 | The validated episode record (`data/schemas/episode.schema.json`) is the canonical episode format; CONTENT_SPEC's provisional field names are retired. | CONTENT_SPEC §3 |
 | OP-GAME-10 | Save/load preserves the complete game state, including all RNG stream states, observations, moves left, inventory, assets, debt, news schedule, and finalized outcomes. Same state + same action = same result. The final report never recalculates random valuations. | GAME_SPEC §11, ECONOMIC_ALGORITHM §12 |
+
+### Resolved 2026-11-17, third batch: data and content (content dataset v1.0.x accepted as the initial production dataset)
+
+| ID | Kind | Decision | Balance Lab may tune | Spec / data |
+|---|---|---|---|---|
+| OP-DATA-04 | Structural | 24 tradable commodities. | No (count is fixed) | DATA_PIPELINE Stage 3 |
+| OP-DATA-05 | Structural | The commodity list in `data/economy/commodities.json` (selection method in `reports/COMMODITY_RANKING.md`). | No (membership is fixed) | DATA_PIPELINE Stage 3 |
+| OP-DATA-06 | Baseline | Current `trading_unit` per commodity, with the matching `estimated_base_price` and `estimated_base_stock`. | Yes: unit size, base price and base stock | DATA_PIPELINE Stage 4, `commodities.json` |
+| OP-DATA-07 | Structural | Reconfirmed: A Arvenia, B Belvaria, C Corvantis, D Dalmora, E Estovia, F Feronica (first recorded in the second batch above). | No | DATA_PIPELINE Stage 5 |
+| OP-DATA-08 | Structural | The 108 registered (country, commodity) markets, their roles and their `available_from_tier` unlock structure (OP-GAME-12). | Structure: no. Numeric `base_stock` per market: yes (baseline) | DATA_PIPELINE Stage 5, `country_markets.json` |
+| OP-ECON-06 | Baseline | Current `base_k` = `K0[i,c]` per market (0.76-1.28 by role). | Yes: every value and the role ranges | ECONOMIC_ALGORITHM §5, `country_markets.json` |
+| OP-CONTENT-01 | Baseline | Direct-effect magnitude per tier within 0.05-0.18 / 0.22 / 0.25 / 0.28 for tiers 1-4, and the current per-episode rates. | Yes: the ranges and each episode's rate | CONTENT_SPEC §3, `initial_parameters.json` `news.direct_rate_range_by_tier` |
+| OP-CONTENT-02 | Structural | An episode affects exactly 3/4/5/6 distinct commodities (tiers 1-4), and only commodities open in at least two markets in its tier. Text names only countries active in that tier. | No | CONTENT_SPEC §3 |
+| OP-CONTENT-03 | Baseline | Tier 1 may be one-directional; tiers 2-4 have at least one rising and one falling effect. The current per-commodity up/down distribution is the starting point. | Yes: the minimum mix and the direction of individual effects | CONTENT_SPEC §3, `initial_parameters.json` `news.min_effects_per_direction_by_tier` |
+
+Baseline numeric limits used by the validator (K spread, share cap, minimum open markets, rate ranges, ripple cap) live in `data/economy/initial_parameters.json`, so Balance Lab can change them without code changes. OP-BAL-01 to 05 stay open.
+

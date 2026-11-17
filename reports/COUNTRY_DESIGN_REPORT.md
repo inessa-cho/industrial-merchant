@@ -1,6 +1,6 @@
 # Country Design Report
 
-Generated from [countries.json](../data/economy/countries.json) and [country_markets.json](../data/economy/country_markets.json) (`scripts/economy/build_economy.py`). Country names resolve `OP-DATA-07`; the assignment is the current proposal for `OP-DATA-08`, and `base_k` the proposal for the `K0` values of `OP-ECON-06`.
+Generated from [countries.json](../data/economy/countries.json) and [country_markets.json](../data/economy/country_markets.json) (`scripts/economy/build_economy.py`). Country names resolve `OP-DATA-07`; the 108 markets and their unlock structure resolve `OP-DATA-08` (structural); `base_k` and `base_stock` are baselines (`OP-ECON-06`, `OP-DATA-08`) that Balance Lab may tune.
 
 ## Design rules
 

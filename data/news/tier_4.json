@@ -21,6 +21,7 @@
     {
      "outlet": "EE Times",
      "published_at": "2026-07-17T14:00:00+00:00",
+     "published_at_status": "from_feed",
      "headline": "ASML Raises Outlook, Plans More EUV Capacity",
      "cluster_outlets": [
       "EE Times"
@@ -91,6 +92,7 @@
     {
      "outlet": "The Robot Report",
      "published_at": "2026-09-07T13:17:45+00:00",
+     "published_at_status": "from_feed",
      "headline": "Agility Robotics reports $1.8M revenue ahead of humanoid SPAC",
      "cluster_outlets": [
       "The Robot Report"
@@ -161,6 +163,7 @@
     {
      "outlet": "Just Auto",
      "published_at": "2026-09-21T07:53:34+00:00",
+     "published_at_status": "from_feed",
      "headline": "Toyota to deploy humanoid robots at its global plants from 2028",
      "cluster_outlets": [
       "Just Auto"
@@ -231,13 +234,14 @@
     {
      "outlet": "Nikkei Asia",
      "published_at": null,
+     "published_at_status": "unverified",
      "headline": "Wait times for Hitachi Energy transformers hit more than 30 months",
      "cluster_outlets": [
       "Nikkei Asia"
      ]
     }
    ],
-   "factual_event_summary": "Nikkei Asia reported that wait times for Hitachi Energy transformers had hit more than 30 months.",
+   "factual_event_summary": "Nikkei Asia reported that wait times for Hitachi Energy transformers had hit more than 30 months. Publication date unverified: neither the article URL nor the search-result metadata used for the corpus gives a date, and no date is assumed.",
    "fictional_headline": "Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks",
    "fictional_body": [
     "Feronica's biggest transformer maker now quotes waits of more than two and a half years.",
@@ -282,7 +286,7 @@
    "image_asset_filename": "news-054.png",
    "image_status": "pending_owner_midjourney",
    "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
-   "source_note": "Inspired by Nikkei Asia, undated: Wait times for Hitachi Energy transformers hit more than 30 months"
+   "source_note": "Inspired by Nikkei Asia, publication date unverified: Wait times for Hitachi Energy transformers hit more than 30 months"
   },
   {
    "episode_id": "news-055",
@@ -301,6 +305,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-11-12T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Brazil’s WEG to Invest $250 Million in Mexico for Data Center Infrastructure",
      "cluster_outlets": [
       "Bloomberg"
@@ -371,6 +376,7 @@
     {
      "outlet": "The Robot Report",
      "published_at": "2026-10-26T21:15:00+00:00",
+     "published_at_status": "from_feed",
      "headline": "Bedrock Robotics nears $1B in total funding as demand for autonomous heavy equipment surges",
      "cluster_outlets": [
       "The Robot Report"
@@ -441,6 +447,7 @@
     {
      "outlet": "Semiconductor Digest",
      "published_at": "2026-06-10T17:53:19+00:00",
+     "published_at_status": "from_feed",
      "headline": "Applied Materials Expands Singapore Manufacturing to Support AI Chip Demand",
      "cluster_outlets": [
       "Semiconductor Digest"
@@ -511,6 +518,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-04-21T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "China ships more humanoid robots than the U.S.",
      "cluster_outlets": [
       "CNBC"
@@ -581,6 +589,7 @@
     {
      "outlet": "Power Technology",
      "published_at": "2026-09-28T08:57:52+00:00",
+     "published_at_status": "from_feed",
      "headline": "Hitachi signs $398m transformer deal to support France’s grid expansion",
      "cluster_outlets": [
       "Power Technology"
@@ -651,6 +660,7 @@
     {
      "outlet": "Hellenic Shipping News",
      "published_at": "2026-11-13T22:00:00+00:00",
+     "published_at_status": "from_feed",
      "headline": "Goldman sees copper climbing to $15,600 per ton by December 2027",
      "cluster_outlets": [
       "Hellenic Shipping News"

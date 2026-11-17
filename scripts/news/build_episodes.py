@@ -11,10 +11,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_source import EPISODES  # noqa: E402
 
-CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.0", "2026-11-17"  # bump both when episode or economy content changes
+CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.1", "2026-11-17"  # bump both when episode or economy content changes
 BANDS = {1: ("1-30", 3), 2: ("31-40", 4), 3: ("41-50", 5), 4: ("51-60", 6)}
 STYLE = ("retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, "
          "bold outlines, no real logos, no real people, no text other than short signs")
+
+
+def date_status(a):
+    """How the cited record's publication date is known. Missing dates are never filled in."""
+    if not a["published_at"]:
+        return "unverified"
+    return "inferred_from_url" if "date_inferred_from_url" in a["evidence_status"] else "from_feed"
 
 
 def main():
@@ -37,7 +44,7 @@ def main():
             "source_event_ids": evts,
             "source_article_ids": [a["article_id"] for a in cited],
             "source_urls": [a["url"] for a in cited],
-            "source_refs": [{"outlet": a["source"], "published_at": a["published_at"], "headline": a["title"],
+            "source_refs": [{"outlet": a["source"], "published_at": a["published_at"], "published_at_status": date_status(a), "headline": a["title"],
                              "cluster_outlets": clus[a["event_cluster_id"]]["sources"]} for a in cited],
             "factual_event_summary": e["fact"],
             "fictional_headline": e["head"],
@@ -49,7 +56,7 @@ def main():
             "image_asset_filename": f"{e['id']}.png",
             "image_status": "pending_owner_midjourney",
             "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
-            "source_note": f"Inspired by {cited[0]['source']}, {(cited[0]['published_at'] or 'undated')[:10]}: {cited[0]['title']}" if cited else None,
+            "source_note": f"Inspired by {cited[0]['source']}, {cited[0]['published_at'][:10] if cited[0]['published_at'] else 'publication date unverified'}: {cited[0]['title']}" if cited else None,
         })
     if missing:
         sys.exit("missing corpus citations:\n" + "\n".join(missing))

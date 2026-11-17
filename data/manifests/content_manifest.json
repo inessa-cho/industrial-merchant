@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-11-17",
- "content_version": "1.0.0",
+ "content_version": "1.0.1",
  "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
  "files": [
   {
@@ -55,33 +55,33 @@
   },
   {
    "path": "data/economy/initial_parameters.json",
-   "sha256": "0eafb7cc507c313f94357b19e71fa782b97f14d4ac13aa0042a3209cde6766af",
-   "bytes": 3010
+   "sha256": "534096bc65b6e2ada2a05fd8e85cef4c26053858e6f8b026377f3a48d698075d",
+   "bytes": 3939
   },
   {
    "path": "data/news/episodes.jsonl",
-   "sha256": "0fd949609a8102da45cae435e9f026314da33c4f60643532690e8d5d929e90ac",
-   "bytes": 130173
+   "sha256": "1e80d46b981d064b562525c7515081dc20f23baacc378cae522656d7e0089ccf",
+   "bytes": 132648
   },
   {
    "path": "data/news/tier_1.json",
-   "sha256": "43f439b700d6d4193a0a04c6e36c5bb25fd170792ae8a5e04f703b5fec357470",
-   "bytes": 69682
+   "sha256": "9beb14b801d80eed39b281c3bb9115302e5b4d8cd7ebab3c5aa1f046fa378c98",
+   "bytes": 70984
   },
   {
    "path": "data/news/tier_2.json",
-   "sha256": "01f632a9d9ea67cbd7ec2e1a98613c9225281c25f8157e047d748a217d89e973",
-   "bytes": 24373
+   "sha256": "4c9c360a4ada7300845816c1bdd2658548cfd4b887aa8bbdae6c3e40ed051682",
+   "bytes": 24831
   },
   {
    "path": "data/news/tier_3.json",
-   "sha256": "1482723af6f1a8b8c99a8643d60c9be30c1512260e4bf306d91fbbe0e992a580",
-   "bytes": 25355
+   "sha256": "e16fe02275979f6306974edde15556f9f12fc829891eab488394c7247232fe78",
+   "bytes": 25781
   },
   {
    "path": "data/news/tier_4.json",
-   "sha256": "85048b04495b4b08c33c5bf1140fc78006a1061184260efc9c9612a04f44ee9a",
-   "bytes": 26678
+   "sha256": "c43c4aa1dedc7685d6d0a84ce4a387a86656cd817b4c662a60c833382c0d419b",
+   "bytes": 27267
   }
  ],
  "counts": {

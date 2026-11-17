@@ -1,6 +1,6 @@
 # Episode Review
 
-Human-readable copy of all 60 finalized news episodes (content dataset v1.0.0), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
+Human-readable copy of all 60 finalized news episodes (content dataset v1.0.1), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
 
 - Arrows show the direct effect on each good's reference price (`d[i,t]`); supply-chain ripples are computed by the engine and not shown.
 - Countries active by tier: 1 Arvenia (A), Belvaria (B), Corvantis (C); 2 + Dalmora (D); 3 + Estovia (E); 4 + Feronica (F).
@@ -725,7 +725,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Why:** Transformer scarcity raises transformer, copper and steel prices and delays grid-connected projects and their construction work.
 - **Visual concept:** A long queue of data centers and wind turbines holding numbered tickets at a transformer counter, snacks in hand.
 - **Image file:** `news-054.png`
-- **Inspired by:** Nikkei Asia, undated: "Wait times for Hitachi Energy transformers hit more than 30 months"
+- **Inspired by:** Nikkei Asia, publication date unverified: "Wait times for Hitachi Energy transformers hit more than 30 months"
 - [ ] Reviewed - notes:
 
 ### news-055 · Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born

@@ -2,7 +2,7 @@
 
 Generated from `reports/validation_results.json`, written by `python3 scripts/validate/validate_data.py` (exit code 0 only when every check passes).
 
-**Result: 74/74 checks passed.**
+**Result: 75/75 checks passed.**
 
 ## Required checks (task section 9)
 
@@ -82,7 +82,8 @@ Generated from `reports/validation_results.json`, written by `python3 scripts/va
 | PASS | episodes only affect commodities tradable in their tier |  |
 | PASS | effect direction matches rate sign |  |
 | PASS | effect magnitudes within tier range |  |
-| PASS | tier 2-4 episodes mix up and down effects |  |
+| PASS | episodes meet the per-tier minimum of up and down effects |  |
+| PASS | missing source dates are labelled 'unverified', never filled in |  |
 | PASS | fictional body has exactly 3 lines |  |
 | PASS | episodes traceable to corpus events |  |
 | PASS | episode source URLs belong to the cited events |  |

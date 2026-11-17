@@ -95,6 +95,8 @@ def main():
     check("corpus: no full article text stored", all(len(a.get("short_summary", "")) < 600 and "description" not in a for a in arts))
 
     # ---------------- economy ----------------
+    params = json.loads((D / "economy/initial_parameters.json").read_text())
+    LIM = params["validation_limits"]  # numeric thresholds are baseline parameters, tunable by Balance Lab
     com_doc = json.loads((D / "economy/commodities.json").read_text())
     schema_check("commodities.json", [com_doc], load_schema("commodities.schema.json"))
     coms = com_doc["commodities"]
@@ -145,20 +147,19 @@ def main():
     spread_errs = []
     for x, c in C.items():
         ks = [m["base_k"] for m in mk if m["commodity_id"] == x and visible(m, c["unlock_tier"])]
-        if len(ks) < 2 or max(ks) - min(ks) < 0.08:
+        if len(ks) < 2 or max(ks) - min(ks) < LIM["min_opening_k_spread"]:
             spread_errs.append(f"{x}: {ks}")
-    check("each commodity has a base-K spread >= 0.08 when it unlocks", not spread_errs, "; ".join(spread_errs))
+    check(f"each commodity has a base-K spread >= {LIM['min_opening_k_spread']} when it unlocks", not spread_errs, "; ".join(spread_errs))
     for t in (1, 2, 3, 4):
         open_t = {m["commodity_id"] for m in mk if visible(m, t)}
         cnt = collections.Counter(m["country_id"] for m in mk if visible(m, t))
-        check(f"tier {t}: every active country has >= 6 open markets", all(cnt[k] >= 6 for k, tt in tier_of_country.items() if tt <= t), str(dict(cnt)))
+        check(f"tier {t}: every active country has >= {LIM['min_open_markets_per_active_country']} open markets", all(cnt[k] >= LIM["min_open_markets_per_active_country"] for k, tt in tier_of_country.items() if tt <= t), str(dict(cnt)))
         check(f"tier {t}: tradable commodity set equals commodities with unlock_tier <= {t}",
               {x for x in open_t if sum(visible(m, t) for m in mk if m["commodity_id"] == x) >= 2} == {x for x, c in C.items() if c["unlock_tier"] <= t})
 
     sc_doc = json.loads((D / "economy/supply_chain.json").read_text())
     schema_check("supply_chain.json", [sc_doc], load_schema("supply_chain.schema.json"))
     edges = sc_doc["edges"]
-    params = json.loads((D / "economy/initial_parameters.json").read_text())
     wmin, wmax = params["supply_chain"]["weight_range"]
     max_out = params["supply_chain"]["max_outgoing_edges"]
     max_in_abs = params["supply_chain"]["max_total_abs_incoming_weight"]
@@ -209,8 +210,15 @@ def main():
     bad_rate = [f"{e['episode_id']}:{d['commodity_id']}={d['rate']}" for e in eps for d in e["direct_effects"]
                 if not (rr[str(e["tier"])][0] <= abs(d["rate"]) <= rr[str(e["tier"])][1])]
     check("effect magnitudes within tier range", not bad_rate, ", ".join(bad_rate[:10]))
-    mixed = [e["episode_id"] for e in eps if e["tier"] >= 2 and len({d["direction"] for d in e["direct_effects"]}) < 2]
-    check("tier 2-4 episodes mix up and down effects", not mixed, ", ".join(mixed))
+    mix = params["news"]["min_effects_per_direction_by_tier"]
+    mixed = [e["episode_id"] for e in eps
+             if sum(d["rate"] > 0 for d in e["direct_effects"]) < mix[str(e["tier"])]["up"]
+             or sum(d["rate"] < 0 for d in e["direct_effects"]) < mix[str(e["tier"])]["down"]]
+    check("episodes meet the per-tier minimum of up and down effects", not mixed, ", ".join(mixed))
+    bad_date = [e["episode_id"] for e in eps for r in e["source_refs"]
+                if (r["published_at"] is None) != (r["published_at_status"] == "unverified")
+                or (r["published_at"] is None and "publication date unverified" not in e["source_note"] + " " + e["factual_event_summary"])]
+    check("missing source dates are labelled 'unverified', never filled in", not bad_date, ", ".join(bad_date))
     check("fictional body has exactly 3 lines", all(len(e["fictional_body"]) == 3 and all("\n" not in l for l in e["fictional_body"]) for e in eps))
     check("episodes traceable to corpus events", all(e["source_event_ids"] and all(s in evt_ids for s in e["source_event_ids"]) for e in eps),
           ", ".join(e["episode_id"] for e in eps if not all(s in evt_ids for s in e["source_event_ids"])))
@@ -268,7 +276,8 @@ def main():
     # balance: no commodity dominates direct effects
     use = collections.Counter(d["commodity_id"] for e in eps for d in e["direct_effects"])
     total = sum(use.values())
-    check("no commodity exceeds 12% of all direct effects", max(use.values()) / total <= 0.12, str(use.most_common(3)))
+    cap_share = params["news"]["max_share_of_direct_effects_per_commodity"]
+    check(f"no commodity exceeds {cap_share:.0%} of all direct effects", max(use.values()) / total <= cap_share, str(use.most_common(3)))
     unused = [x for x in C if use[x] == 0]
     check("every commodity is directly affected by at least one episode", not unused, ", ".join(unused))
 

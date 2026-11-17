@@ -21,6 +21,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-01-10T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "AI memory is sold out, causing an unprecedented surge in prices",
      "cluster_outlets": [
       "CNBC"
@@ -76,6 +77,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-08-07T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "SK Hynix to invest $38 billion building new memory chip plants as demand soars",
      "cluster_outlets": [
       "CNBC"
@@ -131,6 +133,7 @@
     {
      "outlet": "EE Times",
      "published_at": "2026-08-13T18:47:35+00:00",
+     "published_at_status": "from_feed",
      "headline": "Smartphone Makers Squeezed by Soaring Chip Costs",
      "cluster_outlets": [
       "EE Times"
@@ -186,6 +189,7 @@
     {
      "outlet": "EE Times",
      "published_at": "2026-10-30T16:37:20+00:00",
+     "published_at_status": "from_feed",
      "headline": "Intel’s Q3 Results Show Supply Chain Disruptions and PC Plunge",
      "cluster_outlets": [
       "EE Times"
@@ -241,6 +245,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-10-16T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Taiwan to Curb AI Chip Exports to China as Part of US Trade Deal",
      "cluster_outlets": [
       "Bloomberg"
@@ -296,6 +301,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-11-17T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Chip Stocks Slide as US Sets New Curbs on China’s Compute Access",
      "cluster_outlets": [
       "Bloomberg"
@@ -351,6 +357,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-07-07T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Oil prices rise after attacks on tankers in Strait of Hormuz, U.S. revokes Iran sale authorization",
      "cluster_outlets": [
       "CNBC"
@@ -406,6 +413,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-11-16T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Oil prices fall on expectations of coming supply surplus",
      "cluster_outlets": [
       "CNBC"
@@ -461,6 +469,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-03-02T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Gas Prices Surge as Qatar Shuts World’s Largest LNG Export Plant",
      "cluster_outlets": [
       "Bloomberg"
@@ -516,6 +525,7 @@
     {
      "outlet": "Hellenic Shipping News",
      "published_at": "2026-10-29T22:00:21+00:00",
+     "published_at_status": "from_feed",
      "headline": "European gas price tops €100/MWh intraday: ICE",
      "cluster_outlets": [
       "Hellenic Shipping News"
@@ -571,6 +581,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-08-06T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Copper jumps to its highest level ever. What the metal is telling us",
      "cluster_outlets": [
       "CNBC"
@@ -626,6 +637,7 @@
     {
      "outlet": "Hellenic Shipping News",
      "published_at": "2026-11-16T11:00:35+00:00",
+     "published_at_status": "from_feed",
      "headline": "Copper Sinks to Near Five-Month Low",
      "cluster_outlets": [
       "Hellenic Shipping News"
@@ -681,6 +693,7 @@
     {
      "outlet": "Just Auto",
      "published_at": "2026-10-28T09:09:32+00:00",
+     "published_at_status": "from_feed",
      "headline": "Nippon Steel to invest $3 billion in new US steel mill",
      "cluster_outlets": [
       "Just Auto"
@@ -736,6 +749,7 @@
     {
      "outlet": "FreightWaves",
      "published_at": "2026-10-08T16:30:58+00:00",
+     "published_at_status": "from_feed",
      "headline": "Factory backlogs build as freight and steel costs climb",
      "cluster_outlets": [
       "FreightWaves"
@@ -791,6 +805,7 @@
     {
      "outlet": "pv magazine",
      "published_at": "2026-11-05T06:41:44+00:00",
+     "published_at_status": "from_feed",
      "headline": "U.S. solar PPA prices rose in Q3 as Section 232 tariffs began to take effect",
      "cluster_outlets": [
       "pv magazine"
@@ -846,6 +861,7 @@
     {
      "outlet": "pv magazine",
      "published_at": "2026-11-10T09:55:51+00:00",
+     "published_at_status": "from_feed",
      "headline": "Price wars emerge as biggest challenge for Philippines solar installers",
      "cluster_outlets": [
       "pv magazine"
@@ -901,6 +917,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-08-31T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Lithium Miners Post Big Profits as Battery Storage Demand Surges",
      "cluster_outlets": [
       "Bloomberg"
@@ -956,6 +973,7 @@
     {
      "outlet": "electrive",
      "published_at": "2026-10-21T13:03:43+00:00",
+     "published_at_status": "from_feed",
      "headline": "GM shutters US battery assembly near Detroit",
      "cluster_outlets": [
       "electrive"
@@ -1011,6 +1029,7 @@
     {
      "outlet": "electrive",
      "published_at": "2026-11-12T13:30:00+00:00",
+     "published_at_status": "from_feed",
      "headline": "EU and UK could delay mutual EV tariffs once more",
      "cluster_outlets": [
       "electrive"
@@ -1066,6 +1085,7 @@
     {
      "outlet": "FreightWaves",
      "published_at": "2026-06-08T17:03:38+00:00",
+     "published_at_status": "from_feed",
      "headline": "Robots drive $10B Amazon investment for European fulfillment centers",
      "cluster_outlets": [
       "FreightWaves"
@@ -1121,6 +1141,7 @@
     {
      "outlet": "The Robot Report",
      "published_at": "2026-10-28T18:59:30+00:00",
+     "published_at_status": "from_feed",
      "headline": "North American robot orders climb 24.8% in Q3 of 2026, says A3",
      "cluster_outlets": [
       "The Robot Report"
@@ -1176,6 +1197,7 @@
     {
      "outlet": "Semiconductor Digest",
      "published_at": "2026-06-11T13:16:51+00:00",
+     "published_at_status": "from_feed",
      "headline": "Will Power Semiconductors Become the Next Component Crisis?",
      "cluster_outlets": [
       "Semiconductor Digest"
@@ -1231,6 +1253,7 @@
     {
      "outlet": "Semiconductor Digest",
      "published_at": "2026-07-02T17:59:04+00:00",
+     "published_at_status": "from_feed",
      "headline": "Infineon Opens the World’s Largest Fab for Power Semiconductors and Analog/Mixed-Signal Technologies in Dresden",
      "cluster_outlets": [
       "Semiconductor Digest"
@@ -1286,6 +1309,7 @@
     {
      "outlet": "DIGITIMES Asia",
      "published_at": "2026-11-16T23:49:53+00:00",
+     "published_at_status": "from_feed",
      "headline": "North American data center power deficit nears 100%, opening opportunity for power chips",
      "cluster_outlets": [
       "DIGITIMES Asia"
@@ -1341,6 +1365,7 @@
     {
      "outlet": "The Register",
      "published_at": "2026-11-04T17:30:00+00:00",
+     "published_at_status": "from_feed",
      "headline": "Bare metal boom: On-prem server sales for HPC and AI up 20% this year",
      "cluster_outlets": [
       "The Register"
@@ -1396,6 +1421,7 @@
     {
      "outlet": "EE Times",
      "published_at": "2026-08-12T18:40:03+00:00",
+     "published_at_status": "from_feed",
      "headline": "Meta Cuts Server Count 25% by Reusing Old Memory: Can Anyone Else Do It?",
      "cluster_outlets": [
       "EE Times"
@@ -1451,6 +1477,7 @@
     {
      "outlet": "EE Times",
      "published_at": "2026-06-19T12:19:36+00:00",
+     "published_at_status": "from_feed",
      "headline": "Amazon’s Newest Gambit: Selling AI Chips",
      "cluster_outlets": [
       "EE Times"
@@ -1506,6 +1533,7 @@
     {
      "outlet": "Semiconductor Digest",
      "published_at": "2026-07-15T19:54:29+00:00",
+     "published_at_status": "from_feed",
      "headline": "Large-area OLED Shipments to Increase 18.8% YoY in 2026 Despite Economic Uncertainty and Component Price Hike",
      "cluster_outlets": [
       "Semiconductor Digest"
@@ -1561,6 +1589,7 @@
     {
      "outlet": "FreightWaves",
      "published_at": "2026-06-11T20:35:27+00:00",
+     "published_at_status": "from_feed",
      "headline": "FreightWaves Today: U.S. approves $5B offshore LNG export platform",
      "cluster_outlets": [
       "FreightWaves"
@@ -1616,6 +1645,7 @@
     {
      "outlet": "South China Morning Post",
      "published_at": "2026-11-11T12:30:13+00:00",
+     "published_at_status": "from_feed",
      "headline": "China’s Huawei to roll out new smartphone brand Osta, 6 years after giving up Honor",
      "cluster_outlets": [
       "South China Morning Post"

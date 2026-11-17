@@ -1,6 +1,6 @@
 {
- "total": 74,
- "passed": 74,
+ "total": 75,
+ "passed": 75,
  "failed": [],
  "results": [
   {
@@ -274,7 +274,12 @@
    "detail": ""
   },
   {
-   "check": "tier 2-4 episodes mix up and down effects",
+   "check": "episodes meet the per-tier minimum of up and down effects",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "missing source dates are labelled 'unverified', never filled in",
    "passed": true,
    "detail": ""
   },

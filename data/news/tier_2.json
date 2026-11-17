@@ -21,6 +21,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-09-30T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Lithium Plunges 25% in China on Fears Over Battery Demand Growth",
      "cluster_outlets": [
       "Bloomberg"
@@ -81,6 +82,7 @@
     {
      "outlet": "The Northern Miner",
      "published_at": "2026-10-01T18:45:21+00:00",
+     "published_at_status": "from_feed",
      "headline": "Brazil court shuts Sigma Lithium mine",
      "cluster_outlets": [
       "The Northern Miner"
@@ -141,6 +143,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-11-10T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Rare Earth Price Gap Flags Supply Strains Ahead of Trump-Xi Meet",
      "cluster_outlets": [
       "Bloomberg"
@@ -201,6 +204,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-04-21T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Lithium Rival Sodium Is Making a Battery Breakthrough For EVs, Energy Storage",
      "cluster_outlets": [
       "Bloomberg"
@@ -261,6 +265,7 @@
     {
      "outlet": "Automotive World",
      "published_at": "2026-10-26T18:37:27+00:00",
+     "published_at_status": "from_feed",
      "headline": "GM walks away from US rare-earth magnet plant deal",
      "cluster_outlets": [
       "Automotive World"
@@ -321,6 +326,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-03-10T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "How the Iran war and rising energy prices are threatening semiconductor demand",
      "cluster_outlets": [
       "CNBC"
@@ -381,6 +387,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-08-15T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "US Battery Storage Projects Stall as Utilities Struggle With Grid Upgrades",
      "cluster_outlets": [
       "Bloomberg"
@@ -441,6 +448,7 @@
     {
      "outlet": "The Northern Miner",
      "published_at": "2026-09-14T20:20:01+00:00",
+     "published_at_status": "from_feed",
      "headline": "Pentagon backs $150M Blue Moon tungsten restart",
      "cluster_outlets": [
       "The Northern Miner"
@@ -501,6 +509,7 @@
     {
      "outlet": "CNBC",
      "published_at": "2026-06-26T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Rise in memory chip costs puts pressure on retailers of laptops and smartphones",
      "cluster_outlets": [
       "CNBC"
@@ -561,6 +570,7 @@
     {
      "outlet": "The Northern Miner",
      "published_at": "2026-10-27T18:15:11+00:00",
+     "published_at_status": "from_feed",
      "headline": "Australia to fund rare earths project with A$180M",
      "cluster_outlets": [
       "Mining Technology",

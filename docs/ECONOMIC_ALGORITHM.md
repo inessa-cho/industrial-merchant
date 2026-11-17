@@ -75,7 +75,7 @@ P_local[i,c,t] = P[i,t] × K[i,c,t]
 - `K[i,c,t]` may vary day to day within a limited range around its base.
 - The reference price bounds (§4) apply to `P[i,t]`; local prices `P_local` are not separately clamped unless `OP-ECON-04` decides otherwise.
 
-Open: `OP-ECON-06` base `K0[i,c]` values, `OP-ECON-07` daily variation range and whether it is a bounded random walk or independent draws around the base, `OP-ECON-08` price rounding rule.
+Resolved (baseline): `OP-ECON-06` base `K0[i,c]` values are the `base_k` values in `data/economy/country_markets.json`, the Balance Lab starting point. Open: `OP-ECON-07` daily variation range and whether it is a bounded random walk or independent draws around the base, `OP-ECON-08` price rounding rule.
 
 ## 6. Market Inventory (Confirmed)
 

@@ -547,7 +547,7 @@ EPISODES = [
          vis="Humanoid robots in hard hats lined up on a car assembly line, a union rep handing one a dental plan brochure.")
     ,
     dict(id="news-054", tier=4, src=["https://asia.nikkei.com/business/energy/wait-times-for-hitachi-energy-transformers-hit-more-than-30-months"],
-         fact="Nikkei Asia reported that wait times for Hitachi Energy transformers had hit more than 30 months.",
+         fact="Nikkei Asia reported that wait times for Hitachi Energy transformers had hit more than 30 months. Publication date unverified: neither the article URL nor the search-result metadata used for the corpus gives a date, and no date is assumed.",
          head="Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks",
          body=["Feronica's biggest transformer maker now quotes waits of more than two and a half years.",
                "Copper and electrical steel are booked as fast as the factories can coil them.",

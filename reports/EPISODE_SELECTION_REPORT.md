@@ -133,7 +133,7 @@ Copper (10 up of 11) and steel (14 up of 19) lean upward, reflecting the 2026 co
 | news-051 | 4 | Feronica Lithography Maker Raises Outlook; Chip Tools Now Booked Like Concert Tickets | Chipmaking Equipment +12%, Memory Chips -5%, Logic Chips -5%, AI Accelerator Chips -5%, Tungsten & Antimony +5%, Power Transformers +5% | EE Times 2026-07-17 | evt-0643 |
 | news-052 | 4 | Humanoid Startup Reveals Revenue; Investors Count It Twice To Be Sure | Humanoid Robots -12%, Industrial Robots +6%, Rare Earth Magnets -5%, Battery Cells -5%, AI Accelerator Chips -5%, Logic Chips -5% | The Robot Report 2026-09-07 | evt-1285 |
 | news-053 | 4 | Feronica Carmaker Hires Humanoids; Union Asks If They Want Dental | Humanoid Robots +15%, Rare Earth Magnets +6%, Battery Cells +5%, Logic Chips +5%, AI Accelerator Chips +5%, Industrial Robots -6% | Just Auto 2026-09-21 | evt-1600 |
-| news-054 | 4 | Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks | Power Transformers +18%, Copper +6%, Steel +5%, AI Servers -6%, Wind Turbines -5%, Construction Machinery -5% | Nikkei Asia undated | evt-4754 |
+| news-054 | 4 | Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks | Power Transformers +18%, Copper +6%, Steel +5%, AI Servers -6%, Wind Turbines -5%, Construction Machinery -5% | Nikkei Asia date unverified | evt-4754 |
 | news-055 | 4 | Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born | Power Transformers -8%, Copper +5%, Steel +5%, AI Servers +5%, Construction Machinery +5%, LNG +5% | Bloomberg 2026-11-12 | evt-4228 |
 | news-056 | 4 | Driverless Excavators Raise A Billion; Shovels Feel Underqualified | Construction Machinery +12%, Industrial Robots +5%, Logic Chips +5%, Crude Oil -5%, Battery Cells +5%, Humanoid Robots -5% | The Robot Report 2026-10-26 | evt-2862 |
 | news-057 | 4 | Chip-Tool Maker Expands Factory; Tools Now Making Tools That Make Chips | Chipmaking Equipment -6%, AI Accelerator Chips -5%, Logic Chips -5%, Memory Chips -5%, Power Transformers +5%, Construction Machinery +5% | Semiconductor Digest 2026-06-10 | evt-0265 |
@@ -152,5 +152,5 @@ All 60 headlines and bodies were written on the Mac in this session. The optiona
 ## Limits
 
 - Factual summaries restate only what the cited headline (and, for search records, the search result) reports. Article bodies were not read, so details beyond the headline are not asserted.
-- `news-054` cites a Nikkei Asia record whose URL carries no date.
+- `news-054` cites a Nikkei Asia record whose **publication date is unverified**: neither the URL nor the search metadata gives a date, so `published_at` is null and `published_at_status` is `unverified`. No date was assumed.
 - Effect rates are game estimates within the proposed per-tier ranges, not forecasts.

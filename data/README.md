@@ -32,4 +32,4 @@ The committed data was built from the raw cache collected on 2026-11-17. Because
 | Added `country_markets.json` field `available_from_tier` | Confirmed rule `OP-GAME-12` (GAME_SPEC §2.1): an early country starts trading a good only when a later country unlocks, so no good is ever open in a single market. |
 | `reports/validation_results.json` | Machine-readable output of the validator, rendered into `DATA_VALIDATION_REPORT.md`. |
 
-Values in `economy/` and the episode effect rates are game estimates proposed for Balance Lab. They do not resolve the open parameters in `docs/OPEN_PARAMETERS.md`.
+Structural sets (commodities, countries, markets, unlock structure, news targeting) are confirmed. Numeric values (`trading_unit`, base prices and stock, `base_k`, effect rates, directional mix, validator limits) are **baselines**: confirmed as Balance Lab's starting point and tunable by it. See the third resolved batch in `docs/OPEN_PARAMETERS.md`.

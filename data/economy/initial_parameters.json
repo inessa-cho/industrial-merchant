@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_at": "2026-11-17",
   "pipeline_stage": "Stages 6-8 - initial parameters (proposal)",
-  "status": "PROPOSED. These are starting values for Balance Lab, not resolved open parameters. OPEN_PARAMETERS.md items stay open until Balance Lab or a design decision resolves them.",
+  "status": "Mixed status, marked per section. 'baseline' = adopted by the owner on 2026-11-17 as the Balance Lab starting point (numeric, tunable through the reviewed Balance Lab process without reopening the item). 'proposed' = initial guess for an item that is still open in docs/OPEN_PARAMETERS.md.",
   "hand_adjusted": true,
   "price_model": {
     "open_parameter_refs": [
@@ -26,7 +26,8 @@
       "scope": "global"
     },
     "single_day_change_sanity_threshold": 0.45,
-    "rounding": "local price rounded to the nearest whole credit; prices below 100 credits rounded to 0.1"
+    "rounding": "local price rounded to the nearest whole credit; prices below 100 credits rounded to 0.1",
+    "status": "proposed"
   },
   "market_coefficient": {
     "open_parameter_refs": [
@@ -61,7 +62,8 @@
       "process": "bounded_random_walk_around_base",
       "step_sd": 0.015,
       "max_deviation_from_base": 0.06
-    }
+    },
+    "status": "baseline for base_k (OP-ECON-06); daily_variation proposed (OP-ECON-07)"
   },
   "inventory": {
     "open_parameter_refs": [
@@ -80,7 +82,8 @@
       "balanced": 0.9,
       "importer": 0.5,
       "scarce_importer": 0.25
-    }
+    },
+    "status": "proposed (OP-ECON-09); base stock values in country_markets.json are baseline (OP-DATA-08)"
   },
   "supply_chain": {
     "open_parameter_refs": [
@@ -95,7 +98,8 @@
     "max_total_abs_incoming_weight": 0.9,
     "max_ripple_per_episode": 0.15,
     "propagation_steps": 1,
-    "sign_convention": "positive weight: target moves in the same direction as the source's direct effect (inputs, energy, bottlenecks, substitutes, shared demand drivers); negative weight only for complement_demand_drag (a dearer complement cools demand for the target)"
+    "sign_convention": "positive weight: target moves in the same direction as the source's direct effect (inputs, energy, bottlenecks, substitutes, shared demand drivers); negative weight only for complement_demand_drag (a dearer complement cools demand for the target)",
+    "status": "proposed (OP-ECON-02, OP-ECON-03)"
   },
   "news": {
     "open_parameter_refs": [
@@ -122,6 +126,30 @@
       ]
     },
     "effects_target_active_commodities_only": true,
-    "min_mixed_directions": "tier 1: may be one-directional; tiers 2-4: at least one up and one down effect"
+    "status": "baseline (OP-CONTENT-01 rate ranges, OP-CONTENT-03 directional mix)",
+    "min_effects_per_direction_by_tier": {
+      "1": {
+        "up": 0,
+        "down": 0
+      },
+      "2": {
+        "up": 1,
+        "down": 1
+      },
+      "3": {
+        "up": 1,
+        "down": 1
+      },
+      "4": {
+        "up": 1,
+        "down": 1
+      }
+    },
+    "max_share_of_direct_effects_per_commodity": 0.12
+  },
+  "validation_limits": {
+    "status": "baseline - numeric sanity limits used by scripts/validate/validate_data.py; Balance Lab may change them",
+    "min_opening_k_spread": 0.08,
+    "min_open_markets_per_active_country": 6
   }
 }

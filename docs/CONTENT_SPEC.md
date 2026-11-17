@@ -81,7 +81,17 @@ Episodes are stored as **JSONL** in `data/news/episodes.jsonl`, one episode per 
 - Supply-chain effects are **not** stored per episode; they are computed from `W` at runtime.
 - All rules are enforced by `scripts/validate/validate_data.py`.
 
-Open: `OP-CONTENT-01` allowed range of direct change rates per band, `OP-CONTENT-02` whether effects must target commodities sold in currently active countries, `OP-CONTENT-03` minimum mix of up/down effects per episode.
+Resolved:
+
+- `OP-CONTENT-02` (structural): an episode affects exactly the tier's number of distinct commodities, only commodities open in at least two markets in that tier, and its text names only countries active in that tier.
+- `OP-CONTENT-01` (baseline): per-tier magnitude ranges 0.05-0.18, 0.22, 0.25, 0.28 and the current episode rates (`initial_parameters.json` `news.direct_rate_range_by_tier`).
+- `OP-CONTENT-03` (baseline): tier 1 may be one-directional, tiers 2-4 need at least one up and one down effect (`news.min_effects_per_direction_by_tier`).
+
+Baseline values may be tuned by Balance Lab; the validator reads them from `initial_parameters.json`.
+
+### 3.1 Source dates
+
+`source_refs[].published_at_status` records how a source date is known: `from_feed`, `inferred_from_url` (date path in the URL) or `unverified`. An unverified date stays `null` and is labelled "publication date unverified" in `source_note`; dates are never estimated. In v1.0.1 only `news-054` (Nikkei Asia) is unverified.
 
 ## 4. Tone and Safety (Confirmed intent)
 

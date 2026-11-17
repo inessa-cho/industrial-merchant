@@ -31,14 +31,14 @@ Open: `OP-DATA-01` source list, `OP-DATA-02` collection period, `OP-DATA-03` col
 - Rank by event frequency.
 - Select the final commodity list.
 
-Open: `OP-DATA-04` number of commodities, `OP-DATA-05` final commodity list.
+Resolved (structural): `OP-DATA-04` 24 commodities, `OP-DATA-05` the list in `data/economy/commodities.json`.
 
 ### Stage 4 — Trade units
 
 - Define a trade unit per commodity (e.g. one container, one ton, one lot) so that prices and inventory scales are consistent across commodities.
 - Every trade unit uses exactly one cargo capacity unit (`GAME_SPEC.md` §5). The trade unit definition is the only place real-world differences in size and weight are absorbed; there is no separate weight or volume system.
 
-Open: `OP-DATA-06` unit per commodity.
+Resolved (baseline, tunable by Balance Lab): `OP-DATA-06` the current `trading_unit` per commodity.
 
 ### Stage 5 — Country design
 
@@ -50,7 +50,7 @@ Open: `OP-DATA-06` unit per commodity.
 - Give each registered market an `available_from_tier` (GAME_SPEC §2.1). A commodity unlocks in the first tier where at least two of its markets are open, and no market for it opens earlier.
 - Country names (resolves `OP-DATA-07`): A Arvenia, B Belvaria, C Corvantis, D Dalmora, E Estovia, F Feronica.
 
-Open: `OP-DATA-08` commodity-to-country assignment.
+Resolved: `OP-DATA-08` the 108 registered markets and their `available_from_tier` structure (structural); per-market `base_stock` values are baseline. `K0[i,c]` values are baseline under `OP-ECON-06`.
 
 ### Stage 6 — Initial prices
 

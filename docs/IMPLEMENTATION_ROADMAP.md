@@ -8,7 +8,10 @@ Phases are ordered by dependency. Only Phase 0 is in scope for repository initia
 - [x] Write specifications and open parameter list
 - [ ] No engine, UI, agents, simulator, or news collection in this phase
 
-## Phase 1 — Research and data
+## Phase 1 — Research and data (complete, 2026-11-17)
+
+Delivered as content dataset v1.0.x (commits 29c82d1, 51a894e and the data-items resolution); `OP-DATA-04` to `OP-DATA-10` resolved. `OP-DATA-01` to `03` (source list, collection period, method) stay open; what was actually used is recorded in `data/corpus/source_registry.json` and `collection_manifest.json`.
+
 
 - News collection and event deduplication
 - Commodity selection and trade units
@@ -35,8 +38,10 @@ No open item is currently marked Blocking. Numeric Balance items are filled with
 
 ## Phase 4 — Content
 
-- Write 60 news episodes with structured effects
-- Owner generates the 60 news images manually in Midjourney
+- [x] Write 60 news episodes with structured effects (v1.0.x, `data/news/`)
+- [ ] **Next:** owner reviews the 60 episodes in `reports/EPISODE_REVIEW.md`
+- [ ] Prepare Midjourney prompts from the reviewed `visual_concept` / `image_prompt_suggestion` fields
+- [ ] Owner generates the 60 news images manually in Midjourney
 
 ## Phase 5 — Agent Lab
 

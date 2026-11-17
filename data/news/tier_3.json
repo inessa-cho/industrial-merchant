@@ -21,6 +21,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-10-21T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Nickel Rallies Past $16,000 on Prospect of Indonesia Output Cuts",
      "cluster_outlets": [
       "Bloomberg"
@@ -86,6 +87,7 @@
     {
      "outlet": "The Northern Miner",
      "published_at": "2026-10-14T19:55:05+00:00",
+     "published_at_status": "from_feed",
      "headline": "Nickel shortage forecast flips to surplus",
      "cluster_outlets": [
       "The Northern Miner"
@@ -151,6 +153,7 @@
     {
      "outlet": "Hellenic Shipping News",
      "published_at": "2026-11-04T11:00:37+00:00",
+     "published_at_status": "from_feed",
      "headline": "Indonesia thermal coal tightness shifts from underground to above ground",
      "cluster_outlets": [
       "Hellenic Shipping News"
@@ -216,6 +219,7 @@
     {
      "outlet": "Hellenic Shipping News",
      "published_at": "2026-11-04T11:00:41+00:00",
+     "published_at_status": "from_feed",
      "headline": "India: Coal Imports Decline 5.83% To 104.57 MT, Blending Purchases Fall 35.23%",
      "cluster_outlets": [
       "Hellenic Shipping News"
@@ -281,6 +285,7 @@
     {
      "outlet": "Power Technology",
      "published_at": "2026-11-11T11:17:34+00:00",
+     "published_at_status": "from_feed",
      "headline": "RWE, KKR finalise $16bn investment for UK offshore wind projects",
      "cluster_outlets": [
       "Power Technology"
@@ -346,6 +351,7 @@
     {
      "outlet": "South China Morning Post",
      "published_at": "2026-11-13T13:00:08+00:00",
+     "published_at_status": "from_feed",
      "headline": "China could tighten rare earths exports if US escalates chip curbs over Nvidia: analysts",
      "cluster_outlets": [
       "South China Morning Post"
@@ -411,6 +417,7 @@
     {
      "outlet": "The Northern Miner",
      "published_at": "2026-10-06T20:55:06+00:00",
+     "published_at_status": "from_feed",
      "headline": "Westwin to build $502M nickel refinery in Mississippi",
      "cluster_outlets": [
       "Mining Technology",
@@ -477,6 +484,7 @@
     {
      "outlet": "Bloomberg",
      "published_at": "2026-06-18T12:00:00+00:00",
+     "published_at_status": "inferred_from_url",
      "headline": "Lithium Bulls Eye Demand Support as China Heads For Busy Season",
      "cluster_outlets": [
       "Bloomberg"
@@ -542,6 +550,7 @@
     {
      "outlet": "Just Auto",
      "published_at": "2026-09-25T08:00:25+00:00",
+     "published_at_status": "from_feed",
      "headline": "CATL starts trial battery cell production at new plant in Hungary",
      "cluster_outlets": [
       "Just Auto"
@@ -607,6 +616,7 @@
     {
      "outlet": "pv magazine",
      "published_at": "2026-11-16T11:37:58+00:00",
+     "published_at_status": "from_feed",
      "headline": "Silver prices find $50 floor as solar industry seeks to accelerate shift toward copper",
      "cluster_outlets": [
       "pv magazine"
