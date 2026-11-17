@@ -32,28 +32,22 @@ Each episode stores, for each directly affected commodity:
 - Direction (up / down)
 - Change rate (the `d[i,t]` value)
 
-Illustrative schema (field names and format not final, see `OP-DATA-09`):
+Episodes are stored as **JSONL**, one episode per line, validated by a JSON Schema (`OP-DATA-09`, resolved). Illustrative record, shown pretty-printed (field names not final; in the file each record is one line):
 
-```yaml
-id: news-001
-band: 1
-title: "..."
-body:
-  - "..."
-  - "..."
-  - "..."
-effects:
-  - commodity: <commodity_id>
-    direction: up
-    rate: <open>
-  - commodity: <commodity_id>
-    direction: down
-    rate: <open>
-  - commodity: <commodity_id>
-    direction: up
-    rate: <open>
-image: news-001.png
-source_note: "Inspired by <outlet>, <date>, <short description>"
+```json
+{
+  "id": "news-001",
+  "band": 1,
+  "title": "...",
+  "body": ["...", "...", "..."],
+  "effects": [
+    {"commodity": "<commodity_id>", "direction": "up", "rate": "<open>"},
+    {"commodity": "<commodity_id>", "direction": "down", "rate": "<open>"},
+    {"commodity": "<commodity_id>", "direction": "up", "rate": "<open>"}
+  ],
+  "image": "news-001.png",
+  "source_note": "Inspired by <outlet>, <date>, <short description>"
+}
 ```
 
 - The number of `effects` entries must equal the band's required count.

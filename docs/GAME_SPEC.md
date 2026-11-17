@@ -63,7 +63,12 @@ Rules for movement:
 - Previously observed prices may be kept as historical information. Every retained price is clearly labelled with the **day it was observed**. Stale observations are never presented as current.
 - Standard (non-oracle) agents in the labs follow exactly the same constraint.
 
-Open: `OP-GAME-04` (starting country), `OP-GAME-05` (whether the player may act on Day 60 before final evaluation — assumed yes, to be confirmed).
+### 3.2 Day 60 (Confirmed, resolves `OP-GAME-05`)
+
+- Day 60 is a normal playable day. The player may trade, travel up to 3 times, and manage business and personal assets as on any other day.
+- Final scoring (§9) happens after the player ends Day 60. There is no Day 61: no further news, price update, or inventory generation.
+
+Open: `OP-GAME-04` (starting country).
 
 ## 4. Player State (Confirmed)
 
@@ -94,7 +99,19 @@ The player manages:
 - Market inventory is regenerated at the start of the next day; inventory changes from player trades do not carry over.
 - Average purchase price is tracked per commodity and updated on each purchase.
 
-Open: `OP-GAME-06` (cargo capacity measured in units, or weighted by a per-commodity volume), `OP-GAME-07` (whether a commodity can be sold in a country that does not list it for sale), `OP-GAME-09` (how much of a news event's effect data is shown to the player).
+**Cargo capacity (Confirmed, resolves `OP-GAME-06`):**
+
+- Capacity is measured in abstract trading units. One unit of any commodity uses exactly one unit of cargo capacity.
+- There is no separate physical weight or volume system. Real-world differences in size and weight are absorbed by each commodity's trade unit definition (see [DATA_PIPELINE.md](DATA_PIPELINE.md), Stage 4).
+
+**Registered commodities (Confirmed, resolves `OP-GAME-07`):**
+
+- Each country's market has a fixed list of **registered** (tradable) commodities.
+- A commodity can be bought or sold in a country only if it is registered there. Unregistered commodities cannot be traded there at all.
+- Zero available inventory does **not** prevent selling a registered commodity. The sale increases local inventory as above.
+- Zero available inventory does prevent buying, as usual.
+
+Open: `OP-GAME-09` (how much of a news event's effect data is shown to the player).
 
 ## 6. UI (Confirmed)
 
@@ -156,7 +173,7 @@ Personal assets are **not** an intended source of profit. They are a way to spen
 - `a_final` is drawn once and stored. Reopening or re-rendering the final report shows the same value and never rerolls it.
 - If no house is held, `V_house = 0`.
 
-Open: `OP-HOUSE-01` tiers and prices, `OP-HOUSE-02` how upgrading treats the current house, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-06` anti-exploit validation (Balance Lab), `OP-GAME-10` save/load rules (affects whether a value can be rerolled by reloading).
+Open: `OP-HOUSE-01` tiers and prices, `OP-HOUSE-02` how upgrading treats the current house, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-06` anti-exploit validation (Balance Lab). Reloading a save cannot reroll a value either (§11).
 
 ### 8.2 Automobile (Confirmed rules)
 
@@ -188,22 +205,43 @@ N = C + V_cargo + V_house + V_car + V_ship − D
 Remaining cargo is valued independently of the player's final country.
 
 ```
-T(i)      = set of countries where commodity i is normally traded
+T(i)      = set of countries where commodity i is registered (normally traded)
 Pbar[i]   = (1 / |T(i)|) × Σ_{c ∈ T(i)} P_local[i,c,60]
 V_cargo   = Σ_i  q_i × Pbar[i]
 ```
 
 where `q_i` is the player's remaining quantity of commodity `i`.
 
-- "Normally traded" means the country lists the commodity in its market (country commodity assignment, `OP-DATA-08`). Countries that do not trade the commodity are excluded.
+- "Normally traded" means the commodity is registered in that country's market (§5; country commodity assignment, `OP-DATA-08`). Countries where it is not registered are excluded.
 - A country's Day 60 price is included even if its available inventory is zero.
 - Simple arithmetic mean: no weighting by inventory or production volume.
 - The player's current country, the maximum price, and the minimum price are **not** used as the valuation basis.
 - Cargo is **not** force-sold. Only its valuation is added.
 - Final evaluation is a scoring step, not an observation: it uses Day 60 prices of all trading countries regardless of which the player has visited.
 
-Open: `OP-EVAL-02` starting cash, `OP-EVAL-03` win/rank thresholds or leaderboard, if any, `OP-EVAL-04` Day-60 buy-and-hold valuation gap (buying below the mean on Day 60 and holding is valued at the mean; Balance Lab must measure whether this matters).
+Open: `OP-EVAL-02` starting cash, `OP-EVAL-03` win/rank thresholds or leaderboard, if any, `OP-EVAL-04` Day-60 buy-and-hold valuation gap (buying below the mean on Day 60 and holding is valued at the mean). The valuation formula above is confirmed and is not changed by this item. Balance Lab measures the effect's size; a change is proposed only if it materially damages balance.
 
 ## 10. Reproducibility (Confirmed)
 
-Every random element (news order, price drift, market coefficients, inventory, transport accidents, house values) is driven by a reproducible seed. Once a random outcome has been revealed to the player (e.g. a house resale value), it is fixed and is not redrawn.
+Every random element (news order, price drift, market coefficients, inventory, transport accidents, house values) is driven by a reproducible seed. Once a random outcome has been revealed to the player (e.g. a house resale value), it is fixed and is not redrawn. RNG design: [ECONOMIC_ALGORITHM.md](ECONOMIC_ALGORITHM.md) §8.
+
+## 11. Save and Load (Confirmed, resolves `OP-GAME-10`)
+
+A save preserves the **complete** game state, including at least:
+
+- Every RNG stream's internal state
+- Master seed and RNG implementation / version record
+- News schedule (the full shuffled order)
+- Current day, current country, remaining moves for the day
+- Today's market state per active country (prices, coefficients, available inventory after player trades)
+- The player's market observation log
+- Cash, cargo (quantities and average purchase prices), ship, insurance, house, car, debt and accrued interest
+- Finalized transaction outcomes (e.g. revealed house resale values, transport accident results)
+- Final evaluation results, once computed
+
+Rules:
+
+- Loading a state and repeating the same action produces the same result. Reloading cannot reroll any random outcome.
+- Reopening the final report reads the stored results; it never recalculates random valuations.
+
+Open: `OP-GAME-11` save slots, autosave, and when saving is allowed (Design).

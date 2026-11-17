@@ -89,7 +89,8 @@ Q[i,c,t] = max(0, round(B[i,c] × (1 + u[i,c,t])))
 - Player sales increase the current country's `Q` by the quantity sold, for the rest of the day (resolves `OP-ECON-10`).
 - Player trades never change prices. Prices change only at the day-start update.
 - At the start of the next day, `Q` is regenerated from the formula above. Changes from player trades do not carry over.
-- Commodities not sold in a country have no inventory there. (Whether the player can sell such a commodity there at all is `OP-GAME-07`.)
+- Commodities not registered in a country have no inventory there and cannot be bought or sold there (resolves `OP-GAME-07`).
+- A registered commodity can be sold even when its available inventory is zero.
 
 Within a day, for a given (country, commodity):
 
@@ -119,7 +120,28 @@ The engine and data pipeline must reject or flag:
 
 - House resale adjustments and the final house adjustment are each drawn once and stored; they are never redrawn (see `GAME_SPEC.md` §8.1).
 
-Open: `OP-ECON-13` RNG algorithm and sub-stream design. Recommendation for implementation: derive independent sub-streams per system (news order, price drift, market coefficient, inventory, accidents, house valuation) so that a player action in one system does not shift random values in another.
+### 8.1 RNG Design (Confirmed, resolves `OP-ECON-13`)
+
+- Generator: deterministic, seeded **PCG64**.
+- One **master seed** per game. Every stream is derived reproducibly from the master seed and a **stable stream identifier**.
+- Independent streams:
+
+| Stream identifier | Used for |
+|---|---|
+| `news_schedule` | Shuffling news within each difficulty band |
+| `global_price_noise` | Random drift `r[i,t]` |
+| `country_market_variation` | Daily variation of `K[i,c,t]` |
+| `market_inventory` | Inventory variation `u[i,c,t]` |
+| `transport_accidents` | Cargo loss events during travel |
+| `house_resale` | House resale adjustment `a`, one draw per sale |
+| `final_house_valuation` | Final house adjustment `a_final`, one draw |
+
+- Stream identifiers are fixed strings and must not be renamed once used, since renaming changes results.
+- Seed derivation must be stable across processes, machines, and runtimes. **Python's built-in `hash()` (randomized per process) must not be used.** Use a fixed mapping, e.g. a stable cryptographic digest (such as SHA-256) of the identifier, or a fixed integer per identifier, fed with the master seed into the generator's seeding mechanism (e.g. NumPy `SeedSequence` → `PCG64`).
+- Because streams are independent, a player action in one system (e.g. travelling, which draws accidents) never shifts random values in another (e.g. prices).
+- Every game record, save, and experiment manifest records the RNG implementation and its version (library name and version, derivation method).
+
+The exact derivation function is fixed at engine implementation and documented alongside it; once released, it is changed only with a recorded version bump.
 
 ## 9. Price History and Observations (Confirmed)
 
@@ -143,4 +165,8 @@ Full definition: `GAME_SPEC.md` §9.1.
 
 ## 11. Configuration (Confirmed)
 
-All rates, bounds, and ranges in this document are loaded from configuration files, never hard-coded. The configuration file format and location are decided at engine implementation time.
+All rates, bounds, and ranges in this document are loaded from configuration files, never hard-coded. Configuration files are JSON, validated against JSON Schema (resolves `OP-DATA-09`; see [DATA_PIPELINE.md](DATA_PIPELINE.md) §4).
+
+## 12. Save State (Confirmed)
+
+The engine's state must be fully serializable, including every RNG stream's internal state, so that save/load and lab replays reproduce results exactly. See `GAME_SPEC.md` §11.

@@ -20,18 +20,14 @@ Phases are ordered by dependency. Only Phase 0 is in scope for repository initia
 
 Resolved on 2026-11-17: `OP-ECON-10`, `OP-GAME-03`, `OP-EVAL-01`, `OP-GAME-08`, `OP-HOUSE-04`, `OP-HOUSE-05`, `OP-ECON-05` (see the Resolved section of [OPEN_PARAMETERS.md](OPEN_PARAMETERS.md)).
 
-Still blocking engine implementation:
+Resolved on 2026-11-17 (second batch): `OP-GAME-05`, `OP-GAME-06`, `OP-GAME-07`, `OP-ECON-13`, `OP-DATA-09`, `OP-REPO-01`, `OP-GAME-10`.
 
-- `OP-GAME-05` whether the player acts on Day 60 before evaluation
-- `OP-GAME-06` cargo capacity model
-- `OP-GAME-07` selling a commodity in a country that does not list it
-- `OP-ECON-13` RNG algorithm and sub-stream design
-- `OP-DATA-09` data file format and layout
-- `OP-REPO-01` lab pinning mechanism
+No open item is currently marked Blocking. Numeric Balance items are filled with initial guesses in config and tuned in Balance Lab.
 
 ## Phase 3 — Headless engine
 
-- Deterministic, seed-based engine with no UI dependency
+- Deterministic engine with no UI dependency, seeded PCG64 with independent named streams
+- Full save/load of game state, including RNG stream states
 - Config loading and data validation
 - Price history storage
 - Engine interface for the labs

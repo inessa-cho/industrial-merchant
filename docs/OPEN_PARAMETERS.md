@@ -11,11 +11,8 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-GAME-01 | Can news target commodities of countries not yet active? | Design |
 | OP-GAME-02 | Behaviour when news targets a commodity sold in no active country | Design |
 | OP-GAME-04 | Starting country | Design |
-| OP-GAME-05 | Can the player act on Day 60 before evaluation? (assumed yes) | Blocking |
-| OP-GAME-06 | Cargo capacity in plain units or per-commodity volume weights | Blocking |
-| OP-GAME-07 | Can a commodity be sold in a country that does not list it? | Blocking |
 | OP-GAME-09 | How much of a news event's effect data (affected commodities, direction, size) is shown to the player | Design |
-| OP-GAME-10 | Save/load rules, and preventing rerolls of revealed random values by reloading | Design |
+| OP-GAME-11 | Save slots, autosave, and when saving is allowed | Design |
 
 ## Economy
 
@@ -31,7 +28,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-ECON-09 | Inventory variation `u` distribution and range | Balance |
 | OP-ECON-11 | Does news affect inventory as well as price? | Design |
 | OP-ECON-12 | Single-day price change sanity threshold | Balance |
-| OP-ECON-13 | RNG algorithm and sub-stream design | Blocking |
 
 ## Ship
 
@@ -87,7 +83,7 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 |---|---|---|
 | OP-EVAL-02 | Starting cash | Balance |
 | OP-EVAL-03 | Win / rank thresholds or leaderboard | Design |
-| OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean | Balance |
+| OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean. The valuation formula (OP-EVAL-01) stays unchanged; Balance Lab measures the magnitude and proposes a change only if it materially damages balance. | Balance |
 
 ## Data and content
 
@@ -100,8 +96,8 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-DATA-05 | Final commodity list | Design |
 | OP-DATA-06 | Trade unit per commodity | Design |
 | OP-DATA-07 | Fictional country names and themes | Design |
-| OP-DATA-08 | Commodity-to-country assignment | Design |
-| OP-DATA-09 | Data file format and layout | Blocking |
+| OP-DATA-08 | Commodity-to-country assignment (registered commodities per country) | Design |
+| OP-DATA-10 | Sub-layout of `data/` and schema file location (fix with the first data commit) | Design |
 | OP-CONTENT-01 | Direct change-rate range per band | Balance |
 | OP-CONTENT-02 | Must news effects target active-country commodities? | Design |
 | OP-CONTENT-03 | Minimum up/down mix per episode | Design |
@@ -122,7 +118,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 | ID | Item | Type |
 |---|---|---|
-| OP-REPO-01 | Lab-to-engine pinning mechanism | Blocking |
 | OP-REPO-02 | License | Design |
 
 ## Resolved
@@ -138,3 +133,10 @@ All resolved 2026-11-17 by design decision of the project owner.
 | OP-HOUSE-04 | Resale value is determined once when the player commits to selling, by a seeded adjustment in [−20%, +20%] of purchase price. No cancel or reroll after reveal. | GAME_SPEC §8.1 |
 | OP-HOUSE-05 | Final house valuation uses a single seeded adjustment in [−20%, +20%], drawn once and stored. Reopening the final report never rerolls it. | GAME_SPEC §8.1 |
 | OP-EVAL-01 | Cargo is valued at the unweighted arithmetic mean of Day 60 local prices across all countries that normally trade each commodity (zero-inventory markets included, non-trading countries excluded), times remaining quantity, summed. Not based on current country, max, or min price. No forced liquidation. | GAME_SPEC §9.1, ECONOMIC_ALGORITHM §10 |
+| OP-GAME-05 | Day 60 is a normal playable day (trade, up to 3 moves, asset management). Final scoring happens after the player ends Day 60. | GAME_SPEC §3.2 |
+| OP-GAME-06 | Cargo capacity uses abstract trading units: one commodity unit uses one capacity unit. No weight or volume system; trade unit definitions absorb real-world differences. | GAME_SPEC §5, DATA_PIPELINE Stage 4 |
+| OP-GAME-07 | A commodity can be bought or sold only where it is registered. Zero inventory does not prevent selling a registered commodity; sales add to local inventory. | GAME_SPEC §5, ECONOMIC_ALGORITHM §6 |
+| OP-ECON-13 | Seeded PCG64 with independent streams (news_schedule, global_price_noise, country_market_variation, market_inventory, transport_accidents, house_resale, final_house_valuation), derived from the master seed by stable identifiers, never Python's built-in `hash()`. RNG implementation and version are recorded. | ECONOMIC_ALGORITHM §8.1 |
+| OP-DATA-09 | JSON for configuration and economic datasets, JSONL for news corpus records and episode collections, JSON Schema for validation, CSV only for optional exports and experiment summaries. | DATA_PIPELINE §4.1, CONTENT_SPEC §3 |
+| OP-REPO-01 | Labs pin the engine to an exact Git commit hash, recorded in every experiment manifest; Balance Lab also records the exact Agent Lab commit when agents are used. No engine duplication. | REPOSITORY_ARCHITECTURE §3 |
+| OP-GAME-10 | Save/load preserves the complete game state, including all RNG stream states, observations, moves left, inventory, assets, debt, news schedule, and finalized outcomes. Same state + same action = same result. The final report never recalculates random valuations. | GAME_SPEC §11, ECONOMIC_ALGORITHM §12 |

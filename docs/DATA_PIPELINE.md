@@ -36,13 +36,14 @@ Open: `OP-DATA-04` number of commodities, `OP-DATA-05` final commodity list.
 ### Stage 4 — Trade units
 
 - Define a trade unit per commodity (e.g. one container, one ton, one lot) so that prices and inventory scales are consistent across commodities.
+- Every trade unit uses exactly one cargo capacity unit (`GAME_SPEC.md` §5). The trade unit definition is the only place real-world differences in size and weight are absorbed; there is no separate weight or volume system.
 
 Open: `OP-DATA-06` unit per commodity.
 
 ### Stage 5 — Country design
 
 - Design six fictional countries A–F.
-- Assign each country a set of commodities it sells, and market characteristics (producer, importer, hub) based on real-world specialization patterns.
+- Assign each country its set of **registered** commodities (the only commodities that can be bought or sold there), and market characteristics (producer, importer, hub) based on real-world specialization patterns.
 - Countries D, E, F unlock later in the game; their profiles should add new trading opportunities when they appear.
 - Set a base market coefficient `K0[i,c]` for **each (country, commodity) pair** the country trades, not one value per country. A country can be a cheap producer of one commodity and an expensive importer of another.
 - Every commodity must be traded in at least one country. The set of trading countries `T(i)` also defines which Day 60 prices enter final cargo valuation.
@@ -77,7 +78,19 @@ Open: `OP-DATA-07` country names and themes, `OP-DATA-08` commodity-to-country a
 
 All pipeline outputs are committed as static data files in this repository and loaded by the engine at runtime. The game never calls an LLM at runtime.
 
-Open: `OP-DATA-09` data file format and directory layout.
+### 4.1 File formats (Confirmed, resolves `OP-DATA-09`)
+
+| Format | Used for |
+|---|---|
+| **JSON** | Structured configuration and economic datasets: commodities, trade units, countries and registered commodities, base prices, base inventory, market coefficients, supply-chain weights, game parameters |
+| **JSONL** | News corpus records (one collected article or event per line) and news episode collections (one episode per line) |
+| **JSON Schema** | Validation of every JSON and JSONL file. Each data file type has a schema, and data must validate before it is committed or loaded |
+| **CSV** | Optional only: human-readable exports and experiment summaries. CSV is never the source of truth for data the engine loads |
+
+### 4.2 Layout
+
+- Data files live under `data/` in this repository. `data/raw/` holds unprocessed collection output and is excluded from Git (already in `.gitignore`) because it may contain copyrighted article text.
+- No other data directories exist yet. The sub-layout of `data/` and the location of the schema files are fixed when the first data files are committed, and documented here at that time: `OP-DATA-10`.
 
 ## 5. Provenance
 

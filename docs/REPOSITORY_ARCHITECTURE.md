@@ -16,11 +16,15 @@
 
 ## 3. Version Pinning (Confirmed)
 
-- Each lab pins a specific engine version (tag) or Git commit of `industrial-merchant`.
-- Every experiment records the exact engine commit it ran against.
-- Balance Lab experiments also record the Agent Lab commit of any agents used.
+Resolves `OP-REPO-01`:
 
-Open: `OP-REPO-01` pinning mechanism (Git submodule, package dependency on a tag, or a vendored build artifact). Decide when the engine exists.
+- Agent Lab and Balance Lab pin the main engine to an **exact, full Git commit hash** of `industrial-merchant`. Branch names and tags alone are not a valid pin.
+- Every experiment manifest records the exact engine commit hash it ran against.
+- Balance Lab manifests also record the exact `industrial-merchant-agent-lab` commit hash whenever agents are used.
+- Manifests also record the RNG implementation and version (`ECONOMIC_ALGORITHM.md` §8.1).
+- The engine implementation is never duplicated across repositories. The labs import or invoke the pinned engine; they do not copy its source.
+
+How the pinned commit is fetched (e.g. Git submodule, or a package dependency on the commit) is an implementation detail chosen when the engine exists, as long as it resolves to the exact recorded hash.
 
 ## 4. Data Flow
 
