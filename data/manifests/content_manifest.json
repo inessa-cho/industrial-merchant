@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-17",
- "content_version": "1.0.1",
+ "generated_at": "2026-11-18",
+ "content_version": "1.0.2",
  "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
  "files": [
   {
@@ -60,13 +60,13 @@
   },
   {
    "path": "data/news/episodes.jsonl",
-   "sha256": "1e80d46b981d064b562525c7515081dc20f23baacc378cae522656d7e0089ccf",
-   "bytes": 132648
+   "sha256": "a4790404a17d339d1c1f93ac1f9d723386e3b23ef0561e281cc3fc11eb25f5df",
+   "bytes": 132941
   },
   {
    "path": "data/news/tier_1.json",
-   "sha256": "9beb14b801d80eed39b281c3bb9115302e5b4d8cd7ebab3c5aa1f046fa378c98",
-   "bytes": 70984
+   "sha256": "344f9f2330a7b9bf162ad522a5afa7de80fe016218d241790b55817745b67a10",
+   "bytes": 71277
   },
   {
    "path": "data/news/tier_2.json",
@@ -159,6 +159,94 @@
    "news-060.png"
   ],
   "status": "pending - generated manually by the owner (ASSET_SPEC.md)"
+ },
+ "human_review": {
+  "reviewed_version": "1.0.1",
+  "reviewed_at": "2026-11-18",
+  "reviewer": "owner",
+  "summary": {
+   "reviewed": 60,
+   "approved_as_originally_written": 56,
+   "approved_after_editorial_revision": 4,
+   "pending": 0,
+   "rejected": 0,
+   "deferred": 0
+  },
+  "revised_episodes": [
+   "news-010",
+   "news-015",
+   "news-016",
+   "news-019"
+  ],
+  "revision_scope": "headline/body wording only (news-010 also visual_concept); direct effects, IDs, days, sources and image filenames unchanged",
+  "fictional_additions": {
+   "news-019": "The battery-cell tariff postponement is part of the fictional scenario; the inspiration headline mentions electric vehicles only."
+  },
+  "revision_status": "approved",
+  "final_editorial_review": "2026-11-18: revised text of the four episodes approved by the owner; all 60 episodes fully approved",
+  "retained_by_owner_decision": "existing commodity taxonomy, country definitions, tier progression, supply chain and economic engine",
+  "episode_status": {
+   "news-001": "approved",
+   "news-002": "approved",
+   "news-003": "approved",
+   "news-004": "approved",
+   "news-005": "approved",
+   "news-006": "approved",
+   "news-007": "approved",
+   "news-008": "approved",
+   "news-009": "approved",
+   "news-010": "approved_after_revision",
+   "news-011": "approved",
+   "news-012": "approved",
+   "news-013": "approved",
+   "news-014": "approved",
+   "news-015": "approved_after_revision",
+   "news-016": "approved_after_revision",
+   "news-017": "approved",
+   "news-018": "approved",
+   "news-019": "approved_after_revision",
+   "news-020": "approved",
+   "news-021": "approved",
+   "news-022": "approved",
+   "news-023": "approved",
+   "news-024": "approved",
+   "news-025": "approved",
+   "news-026": "approved",
+   "news-027": "approved",
+   "news-028": "approved",
+   "news-029": "approved",
+   "news-030": "approved",
+   "news-031": "approved",
+   "news-032": "approved",
+   "news-033": "approved",
+   "news-034": "approved",
+   "news-035": "approved",
+   "news-036": "approved",
+   "news-037": "approved",
+   "news-038": "approved",
+   "news-039": "approved",
+   "news-040": "approved",
+   "news-041": "approved",
+   "news-042": "approved",
+   "news-043": "approved",
+   "news-044": "approved",
+   "news-045": "approved",
+   "news-046": "approved",
+   "news-047": "approved",
+   "news-048": "approved",
+   "news-049": "approved",
+   "news-050": "approved",
+   "news-051": "approved",
+   "news-052": "approved",
+   "news-053": "approved",
+   "news-054": "approved",
+   "news-055": "approved",
+   "news-056": "approved",
+   "news-057": "approved",
+   "news-058": "approved",
+   "news-059": "approved",
+   "news-060": "approved"
+  }
  },
  "text_generation": {
   "mode": "mac_authored",

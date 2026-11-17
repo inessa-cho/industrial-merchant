@@ -12,6 +12,8 @@ Phases are ordered by dependency. Only Phase 0 is in scope for repository initia
 
 Delivered as content dataset v1.0.x (commits 29c82d1, 51a894e and the data-items resolution); all `OP-DATA-*` items resolved (`OP-DATA-01` to `03` adopt the recorded source registry, collection period and pipeline). Content dataset v1.0.1 is the initial production baseline.
 
+Owner review (2026-11-18): 60/60 episodes reviewed; 56 approved without changes and 4 (`news-010`, `news-015`, `news-016`, `news-019`) revised in v1.0.2, wording only, then approved in final editorial review; all 60 episodes are fully approved. The commodity taxonomy and economic engine are retained. Record: `human_review` in `data/manifests/content_manifest.json` and `reports/EPISODE_REVIEW.md`.
+
 
 - News collection and event deduplication
 - Commodity selection and trade units

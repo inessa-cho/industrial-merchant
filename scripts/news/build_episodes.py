@@ -11,8 +11,19 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_source import EPISODES  # noqa: E402
 
-CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.1", "2026-11-17"  # bump both when episode or economy content changes
+CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.2", "2026-11-18"  # bump both when episode or economy content changes
 BANDS = {1: ("1-30", 3), 2: ("31-40", 4), 3: ("41-50", 5), 4: ("51-60", 6)}
+# Owner's manual review of v1.0.1 (2026-11-18); the revised text of the four episodes was approved in final editorial review the same day.
+REVISED = ["news-010", "news-015", "news-016", "news-019"]
+REVIEW = {
+    "reviewed_version": "1.0.1", "reviewed_at": "2026-11-18", "reviewer": "owner",
+    "summary": {"reviewed": 60, "approved_as_originally_written": 56, "approved_after_editorial_revision": 4, "pending": 0, "rejected": 0, "deferred": 0},
+    "revised_episodes": REVISED,
+    "revision_scope": "headline/body wording only (news-010 also visual_concept); direct effects, IDs, days, sources and image filenames unchanged",
+    "fictional_additions": {"news-019": "The battery-cell tariff postponement is part of the fictional scenario; the inspiration headline mentions electric vehicles only."},
+    "revision_status": "approved", "final_editorial_review": "2026-11-18: revised text of the four episodes approved by the owner; all 60 episodes fully approved",
+    "retained_by_owner_decision": "existing commodity taxonomy, country definitions, tier progression, supply chain and economic engine",
+}
 STYLE = ("retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, "
          "bold outlines, no real logos, no real people, no text other than short signs")
 
@@ -78,6 +89,7 @@ def main():
            "counts": {"episodes": len(out), "by_tier": {t: sum(x["tier"] == t for x in out) for t in BANDS}},
            "images": {"style_prompt_suffix": STYLE, "directory": "assets/news/ (not yet created)",
                       "expected": [x["image_asset_filename"] for x in out], "status": "pending - generated manually by the owner (ASSET_SPEC.md)"},
+           "human_review": {**REVIEW, "episode_status": {x["episode_id"]: ("approved_after_revision" if x["episode_id"] in REVISED else "approved") for x in out}},
            "text_generation": {"mode": "mac_authored", "local_llm_candidates": "prepared, not run (see data/manifests/flip2_jobs.json)"}}
     (ROOT / "data/manifests").mkdir(parents=True, exist_ok=True)
     (ROOT / "data/manifests/content_manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))

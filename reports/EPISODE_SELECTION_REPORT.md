@@ -89,7 +89,7 @@ Copper (10 up of 11) and steel (14 up of 19) lean upward, reflecting the 2026 co
 | news-007 | 1 | Tankers Attacked In The Narrows; Oil Traders Spill Their Coffee | Crude Oil +15%, LNG +8%, Electric Vehicles +5% | CNBC 2026-07-07 | evt-0509 |
 | news-008 | 1 | Forecasters Spot Oil Glut On The Horizon, Possibly Just A Very Large Puddle | Crude Oil -12%, LNG -6%, Steel -5% | CNBC 2026-11-16 | evt-4571 |
 | news-009 | 1 | World's Largest Gas Plant Hits Pause; Corvantis Exporters Hit Refresh On Prices | LNG +18%, Crude Oil +7%, Solar Panels +6% | Bloomberg 2026-03-02 | evt-0011 |
-| news-010 | 1 | Gas Hub Price Crosses 100; Shopkeepers Start Pricing Bread In Therms | LNG +12%, Steel +6%, Battery Cells +5% | Hellenic Shipping News 2026-10-29 | evt-3078 |
+| news-010 | 1 | Gas Hub Price Crosses 100 Per MWh; Shopkeepers Start Pricing Bread In Therms | LNG +12%, Steel +6%, Battery Cells +5% | Hellenic Shipping News 2026-10-29 | evt-3078 |
 | news-011 | 1 | Copper Hits All-Time High; Pennies Demand To Be Called 'Assets' | Copper +15%, Electric Vehicles +5%, AI Servers +5% | CNBC 2026-08-06 | evt-0848 |
 | news-012 | 1 | Copper Slumps To Five-Month Low As Traders Remember Gravity | Copper -12%, Steel -5%, Crude Oil -5% | Hellenic Shipping News 2026-11-16 | evt-4555 |
 | news-013 | 1 | Arvenia Steelmaker Builds Giant Mill In Corvantis, Brings Own Sense Of Punctuality | Steel -7%, Industrial Robots +6%, Copper +5% | Just Auto 2026-10-28 | evt-2968 |

@@ -1,10 +1,20 @@
 # Episode Review
 
-Human-readable copy of all 60 finalized news episodes (content dataset v1.0.1), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
+Human-readable copy of all 60 finalized news episodes (content dataset v1.0.2), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
 
 - Arrows show the direct effect on each good's reference price (`d[i,t]`); supply-chain ripples are computed by the engine and not shown.
 - Countries active by tier: 1 Arvenia (A), Belvaria (B), Corvantis (C); 2 + Dalmora (D); 3 + Estovia (E); 4 + Feronica (F).
-- Each episode has an empty review box for your notes.
+- Each episode shows its review status.
+
+## Human review record
+
+Manual review of v1.0.1 by the owner on 2026-11-18: 60/60 reviewed, 56 approved as originally written, 4 approved after editorial revision (`news-010`, `news-015`, `news-016`, `news-019`), 0 pending, 0 rejected, 0 deferred. **All 60 episodes are fully approved by the owner.**
+
+Revision scope: headline/body wording only (news-010 also visual_concept); direct effects, IDs, days, sources and image filenames unchanged. Final editorial review: 2026-11-18: revised text of the four episodes approved by the owner; all 60 episodes fully approved.
+
+Fictional additions not taken from the source: `news-019`: The battery-cell tariff postponement is part of the fictional scenario; the inspiration headline mentions electric vehicles only.
+
+Retained by owner decision: existing commodity taxonomy, country definitions, tier progression, supply chain and economic engine.
 
 
 ## Tier 1 - days 1-30 (30 episodes, 3 effects each)
@@ -22,7 +32,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A clean-room vending machine with every slot flashing SOLD OUT while a tiny engineer in a bunny suit presses buttons.
 - **Image file:** `news-001.png`
 - **Inspired by:** CNBC, 2026-01-10: "AI memory is sold out, causing an unprecedented surge in prices"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-002 · Arvenia Chipmaker Pours 38 Billion Into Two Fabs, Neighbors Ask For Quieter Concrete
 
@@ -35,7 +45,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** Two giant fab buildings rising behind scaffolding, cranes shaped like tweezers lowering a glowing memory chip onto a roof.
 - **Image file:** `news-002.png`
 - **Inspired by:** CNBC, 2026-08-07: "SK Hynix to invest $38 billion building new memory chip plants as demand soars"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-003 · Belvaria Phone Makers Squeezed So Hard They Now Ship In Smaller Boxes
 
@@ -48,7 +58,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A smartphone being squeezed in a giant vice, chips popping out like seeds, a sad display panel waving goodbye.
 - **Image file:** `news-003.png`
 - **Inspired by:** EE Times, 2026-08-13: "Smartphone Makers Squeezed by Soaring Chip Costs"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-004 · Corvantis PC Giant Reports 'Plunge'; Laptops Seen Diving Off Desks Nationwide
 
@@ -61,7 +71,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** Laptops leaping off an office desk like lemmings into a pile, a stern CPU mascot holding a falling sales chart.
 - **Image file:** `news-004.png`
 - **Inspired by:** EE Times, 2026-10-30: "Intel’s Q3 Results Show Supply Chain Disruptions and PC Plunge"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-005 · Arvenia Adds AI Chips To Its 'Do Not Ship To Belvaria' List
 
@@ -74,7 +84,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A customs officer stamping a huge red DENIED on a crate of glowing AI chips at a harbor gate, paperwork piled taller than the crate.
 - **Image file:** `news-005.png`
 - **Inspired by:** Bloomberg, 2026-10-16: "Taiwan to Curb AI Chip Exports to China as Part of US Trade Deal"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-006 · Corvantis Bans Renting AI Brains By The Hour; Chip Stocks Take A Nap
 
@@ -87,7 +97,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A data-center rack with a coin slot and a 'CLOSED FOR RENT' sign, chip stock tickers sleeping in hammocks.
 - **Image file:** `news-006.png`
 - **Inspired by:** Bloomberg, 2026-11-17: "Chip Stocks Slide as US Sets New Curbs on China’s Compute Access"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-007 · Tankers Attacked In The Narrows; Oil Traders Spill Their Coffee
 
@@ -100,7 +110,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A pixel tanker in a narrow strait with smoke puffs, oil barrels bouncing upward on a price arrow, a trader spilling coffee.
 - **Image file:** `news-007.png`
 - **Inspired by:** CNBC, 2026-07-07: "Oil prices rise after attacks on tankers in Strait of Hormuz, U.S. revokes Iran sale authorization"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-008 · Forecasters Spot Oil Glut On The Horizon, Possibly Just A Very Large Puddle
 
@@ -113,7 +123,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A meteorologist pointing at a map covered in oil-drop icons labelled GLUT, a queue of tankers stretching to the horizon.
 - **Image file:** `news-008.png`
 - **Inspired by:** CNBC, 2026-11-16: "Oil prices fall on expectations of coming supply surplus"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-009 · World's Largest Gas Plant Hits Pause; Corvantis Exporters Hit Refresh On Prices
 
@@ -126,20 +136,20 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A colossal gas plant with a giant PAUSE button pressed, LNG carriers circling, auctioneer with a gavel in the foreground.
 - **Image file:** `news-009.png`
 - **Inspired by:** Bloomberg, 2026-03-02: "Gas Prices Surge as Qatar Shuts World’s Largest LNG Export Plant"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
-### news-010 · Gas Hub Price Crosses 100; Shopkeepers Start Pricing Bread In Therms
+### news-010 · Gas Hub Price Crosses 100 Per MWh; Shopkeepers Start Pricing Bread In Therms
 
-> Winter worries pushed the benchmark gas price into triple digits for the first time this season.  
-> Factories with batteries on the roof suddenly look very smug.  
+> Winter worries pushed the benchmark gas price above 100 per megawatt-hour for the first time this season.  
+> Factories with rooftop solar and battery storage suddenly look very smug.  
 > Belvaria steelmakers are shopping for very warm sweaters.  
 
 - **Effects:** LNG ▲ +12% · Steel ▲ +6% · Battery Cells ▲ +5%
 - **Why:** High gas prices raise energy-intensive steel costs and boost demand for storage batteries.
-- **Visual concept:** A digital price board flipping to 100 with frost on it, a shopkeeper weighing bread against a gas flame.
+- **Visual concept:** A frosty gas price board shooting past 100 per megawatt-hour (shown by a soaring needle, no readable text needed), a shopkeeper weighing bread against a gas flame.
 - **Image file:** `news-010.png`
 - **Inspired by:** Hellenic Shipping News, 2026-10-29: "European gas price tops €100/MWh intraday: ICE"
-- [ ] Reviewed - notes:
+- **Review:** Approved after editorial revision in v1.0.2 (owner, 2026-11-18)
 
 ### news-011 · Copper Hits All-Time High; Pennies Demand To Be Called 'Assets'
 
@@ -152,7 +162,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A copper coil on a podium wearing a crown, pennies lined up with tiny briefcases, a rising orange price arrow.
 - **Image file:** `news-011.png`
 - **Inspired by:** CNBC, 2026-08-06: "Copper jumps to its highest level ever. What the metal is telling us"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-012 · Copper Slumps To Five-Month Low As Traders Remember Gravity
 
@@ -165,7 +175,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A copper ingot on a playground slide zooming down a price chart, a steel beam and an oil barrel following behind.
 - **Image file:** `news-012.png`
 - **Inspired by:** Hellenic Shipping News, 2026-11-16: "Copper Sinks to Near Five-Month Low"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-013 · Arvenia Steelmaker Builds Giant Mill In Corvantis, Brings Own Sense Of Punctuality
 
@@ -178,7 +188,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A steel mill under construction with a clock tower, robot arms lined up at the gate holding measuring tapes.
 - **Image file:** `news-013.png`
 - **Inspired by:** Just Auto, 2026-10-28: "Nippon Steel to invest $3 billion in new US steel mill"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-014 · Factory Backlogs Pile Up So High They Need Their Own Forklift
 
@@ -191,12 +201,12 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A towering stack of order papers on a forklift, a factory manager talking to a patient robot arm.
 - **Image file:** `news-014.png`
 - **Inspired by:** FreightWaves, 2026-10-08: "Factory backlogs build as freight and steel costs climb"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-015 · Corvantis Solar Gets Pricier As Tariffs Shade The Panels
 
 > New tariffs pushed up the price of solar power contracts across Corvantis last quarter.  
-> Belvaria module makers now ship panels with a sad little sun sticker.  
+> Belvaria module makers now ship panels with a sad little sun sticker, while mounting steel arrives with an equally depressing price tag.  
 > Developers turned to batteries to squeeze more value from every panel.  
 
 - **Effects:** Solar Panels ▲ +8% · Battery Cells ▲ +5% · Steel ▲ +5%
@@ -204,20 +214,20 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A solar panel under a giant tariff umbrella casting shade, a frowning cartoon sun sticker on a shipping crate.
 - **Image file:** `news-015.png`
 - **Inspired by:** pv magazine, 2026-11-05: "U.S. solar PPA prices rose in Q3 as Section 232 tariffs began to take effect"
-- [ ] Reviewed - notes:
+- **Review:** Approved after editorial revision in v1.0.2 (owner, 2026-11-18)
 
 ### news-016 · Solar Price War Breaks Out; Casualties Include Margins And One Inflatable Sun
 
 > Installers report brutal price cutting as cheap modules flood the market.  
-> Belvaria factories, sitting on mountains of panels, offered buy-one-get-a-roof-free deals.  
-> Cheap sunshine is nudging gas plants off the evening schedule.  
+> Drowning in surplus panels and batteries, Belvaria factories offered solar-and-storage bundles at buy-one-get-a-roof-free prices.  
+> Cheap sunshine, now stored for later, is nudging gas plants off the evening schedule.  
 
 - **Effects:** Solar Panels ▼ -10% · Battery Cells ▼ -6% · LNG ▼ -5%
 - **Why:** Oversupply drives module and bundled-battery prices down; cheap solar displaces some gas generation.
 - **Visual concept:** Two installers jousting with solar panels as lances, a deflating inflatable sun in the background.
 - **Image file:** `news-016.png`
 - **Inspired by:** pv magazine, 2026-11-10: "Price wars emerge as biggest challenge for Philippines solar installers"
-- [ ] Reviewed - notes:
+- **Review:** Approved after editorial revision in v1.0.2 (owner, 2026-11-18)
 
 ### news-017 · Grid Batteries Become The Hottest Gadget Nobody Can Fit In Their Pocket
 
@@ -230,7 +240,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A row of giant battery containers wearing sunglasses at a beach party, solar panels and copper spools dancing.
 - **Image file:** `news-017.png`
 - **Inspired by:** Bloomberg, 2026-08-31: "Lithium Miners Post Big Profits as Battery Storage Demand Surges"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-018 · Corvantis Carmaker Shutters Battery Plant, Leaves Note Saying 'Gone Charging'
 
@@ -243,11 +253,11 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A factory door with a handwritten note 'GONE CHARGING', a robot arm holding a coat and hat inside.
 - **Image file:** `news-018.png`
 - **Inspired by:** electrive, 2026-10-21: "GM shutters US battery assembly near Detroit"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-019 · EV Tariff Deadline Delayed Again; Calendar Manufacturers Thrilled
 
-> Two trading partners agreed to push back a planned tariff on each other's electric cars once more.  
+> Two trading partners agreed to push back planned tariffs on each other's electric cars and battery cells once more.  
 > Car carriers stopped circling the harbor and finally docked.  
 > Chip suppliers expect fresh orders for cars that can now actually be sold.  
 
@@ -256,7 +266,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A giant desk calendar with dates crossed out and re-written, a car carrier ship finally docking with confetti.
 - **Image file:** `news-019.png`
 - **Inspired by:** electrive, 2026-11-12: "EU and UK could delay mutual EV tariffs once more"
-- [ ] Reviewed - notes:
+- **Review:** Approved after editorial revision in v1.0.2 (owner, 2026-11-18)
 
 ### news-020 · Online Retail Titan Spends 10 Billion On Robots, Promises Humans Can Keep The Break Room
 
@@ -269,7 +279,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A warehouse full of small robots carrying boxes, one robot guarding a break room door with a 'HUMANS ONLY' sign.
 - **Image file:** `news-020.png`
 - **Inspired by:** FreightWaves, 2026-06-08: "Robots drive $10B Amazon investment for European fulfillment centers"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-021 · Robot Orders Jump A Quarter; Robots Reportedly 'Not Surprised'
 
@@ -282,7 +292,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A robot standing on a podium holding an order form, rising bar chart behind it, robot-arm crowd cheering.
 - **Image file:** `news-021.png`
 - **Inspired by:** The Robot Report, 2026-10-28: "North American robot orders climb 24.8% in Q3 of 2026, says A3"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-022 · Experts Warn Power Chips May Be The Next Shortage; Power Chips Agree
 
@@ -295,7 +305,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A tiny power chip on a stage with a megaphone, a car glovebox stuffed with chips, worried robot peeking.
 - **Image file:** `news-022.png`
 - **Inspired by:** Semiconductor Digest, 2026-06-11: "Will Power Semiconductors Become the Next Component Crisis?"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-023 · World's Biggest Power-Chip Fab Opens; Ribbon Cut With Very Precise Scissors
 
@@ -308,7 +318,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A ribbon-cutting at a giant fab with oversized precision scissors, chips streaming out like confetti.
 - **Image file:** `news-023.png`
 - **Inspired by:** Semiconductor Digest, 2026-07-02: "Infineon Opens the World’s Largest Fab for Power Semiconductors and Analog/Mixed-Signal Technologies in Dresden"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-024 · Corvantis Data Centers Short On Power; Engineers Consider Hamster Wheels
 
@@ -321,7 +331,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A dark server hall powered by a line of hamster wheels, a gas delivery man carrying a bouquet.
 - **Image file:** `news-024.png`
 - **Inspired by:** DIGITIMES Asia, 2026-11-16: "North American data center power deficit nears 100%, opening opportunity for power chips"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-025 · Companies Rediscover Owning Servers, Say It's 'Like Vinyl, But Louder'
 
@@ -334,7 +344,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A server rack styled as a jukebox spinning a vinyl record, hipster sysadmins nodding along.
 - **Image file:** `news-025.png`
 - **Inspired by:** The Register, 2026-11-04: "Bare metal boom: On-prem server sales for HPC and AI up 20% this year"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-026 · Social Media Giant Recycles Old Memory, Forgets To Buy New Servers
 
@@ -347,7 +357,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A recycling bin overflowing with memory sticks, a server rack sweating nervously, a chip being used as a coaster.
 - **Image file:** `news-026.png`
 - **Inspired by:** EE Times, 2026-08-12: "Meta Cuts Server Count 25% by Reusing Old Memory: Can Anyone Else Do It?"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-027 · Everything Store Now Sells AI Chips, Includes Free Two-Day Shipping
 
@@ -360,7 +370,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A cardboard delivery box with an arrow smile opening to reveal a glowing AI chip, rival chip CEOs gasping.
 - **Image file:** `news-027.png`
 - **Inspired by:** EE Times, 2026-06-19: "Amazon’s Newest Gambit: Selling AI Chips"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-028 · Big OLED Screens Boom; Living Rooms Report Feeling Watched
 
@@ -373,7 +383,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A giant glowing OLED screen in a cozy living room with cartoon eyes, factory workers in sunglasses.
 - **Image file:** `news-028.png`
 - **Inspired by:** Semiconductor Digest, 2026-07-15: "Large-area OLED Shipments to Increase 18.8% YoY in 2026 Despite Economic Uncertainty and Component Price Hike"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-029 · Corvantis Approves Floating Gas Factory; Seagulls File Noise Complaint
 
@@ -386,7 +396,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A floating LNG platform at sea with seagulls holding protest signs, a napkin sketch of a data center.
 - **Image file:** `news-029.png`
 - **Inspired by:** FreightWaves, 2026-06-11: "FreightWaves Today: U.S. approves $5B offshore LNG export platform"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-030 · Belvaria Tech Titan Launches Yet Another Phone Brand; Marketing Team Runs Out Of Names
 
@@ -399,7 +409,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C)
 - **Visual concept:** A brainstorming whiteboard covered with crossed-out brand names, a shiny budget phone on a pedestal.
 - **Image file:** `news-030.png`
 - **Inspired by:** South China Morning Post, 2026-11-11: "China’s Huawei to roll out new smartphone brand Osta, 6 years after giving up Honor"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 
 ## Tier 2 - days 31-40 (10 episodes, 4 effects each)
@@ -417,7 +427,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A lithium crystal sliding down a salt-flat slope, ministers in hard hats around a tiny table, a copper coil sunbathing.
 - **Image file:** `news-031.png`
 - **Inspired by:** Bloomberg, 2026-09-30: "Lithium Plunges 25% in China on Fears Over Battery Demand Growth"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-032 · Court Shuts Dalmora Lithium Mine; Miners Told To Put The Rocks Back
 
@@ -430,7 +440,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A judge's gavel coming down on a mine entrance, miners carrying rocks back inside, a stockpile counter clicking.
 - **Image file:** `news-032.png`
 - **Inspired by:** The Northern Miner, 2026-10-01: "Brazil court shuts Sigma Lithium mine"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-033 · Rare Earths Cost A Fortune Abroad; Magnets Start Asking For Raises
 
@@ -443,7 +453,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A horseshoe magnet in a business suit holding a sign 'PAY ME', a split price board showing cheap vs expensive.
 - **Image file:** `news-033.png`
 - **Inspired by:** Bloomberg, 2026-11-10: "Rare Earth Price Gap Flags Supply Strains Ahead of Trump-Xi Meet"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-034 · Table Salt Battery Breakthrough Leaves Lithium Feeling Salty
 
@@ -456,7 +466,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A salt shaker plugged into a car like a battery, a lithium rock frowning, solar panels unfolding happily.
 - **Image file:** `news-034.png`
 - **Inspired by:** Bloomberg, 2026-04-21: "Lithium Rival Sodium Is Making a Battery Breakthrough For EVs, Energy Storage"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-035 · Corvantis Carmaker Ghosts Magnet Factory; Magnets Feel Repelled
 
@@ -469,7 +479,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A magnet sitting alone at a restaurant table with flowers, a car driving away, phone screen showing 'read 9:41'.
 - **Image file:** `news-035.png`
 - **Inspired by:** Automotive World, 2026-10-26: "GM walks away from US rare-earth magnet plant deal"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-036 · Energy Shock Hits Chip Demand; Data Centers Switch To 'Eco Mode'
 
@@ -482,7 +492,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A data center with a big green 'ECO MODE' leaf button, oil and gas price arrows shooting up past the window.
 - **Image file:** `news-036.png`
 - **Inspired by:** CNBC, 2026-03-10: "How the Iran war and rising energy prices are threatening semiconductor demand"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-037 · Battery Projects Stuck In Grid Traffic; Utilities Honk At Each Other
 
@@ -495,7 +505,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A traffic jam of battery containers on a highway leading to a tiny substation, utility trucks honking.
 - **Image file:** `news-037.png`
 - **Inspired by:** Bloomberg, 2026-08-15: "US Battery Storage Projects Stall as Utilities Struggle With Grid Upgrades"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-038 · Corvantis Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band
 
@@ -508,7 +518,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A mine entrance with a power button being pressed by a general, a heavy-metal band poster crossed out.
 - **Image file:** `news-038.png`
 - **Inspired by:** The Northern Miner, 2026-09-14: "Pentagon backs $150M Blue Moon tungsten restart"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-039 · Laptop Prices Rise; Shoppers Asked To Remember The Good Old Days
 
@@ -521,7 +531,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A laptop with a price tag growing like Pinocchio's nose, shoppers holding nostalgic photos.
 - **Image file:** `news-039.png`
 - **Inspired by:** CNBC, 2026-06-26: "Rise in memory chip costs puts pressure on retailers of laptops and smartphones"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-040 · Dalmora Bankrolls Rare-Earth Project; Magnets Breathe Easier
 
@@ -534,7 +544,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D)
 - **Visual concept:** A treasury vault door opening onto a rare-earth plant, a magnet doing breathing exercises on a yoga mat.
 - **Image file:** `news-040.png`
 - **Inspired by:** The Northern Miner, 2026-10-27: "Australia to fund rare earths project with A$180M"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 
 ## Tier 3 - days 41-50 (10 episodes, 5 effects each)
@@ -552,7 +562,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A nickel smelter with a giant volume knob being turned down, coal carts rolling away unused.
 - **Image file:** `news-041.png`
 - **Inspired by:** Bloomberg, 2026-10-21: "Nickel Rallies Past $16,000 on Prospect of Indonesia Output Cuts"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-042 · Nickel Shortage Cancelled; Surplus Arrives Wearing The Same Hat
 
@@ -565,7 +575,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A forecaster flipping a sign from SHORTAGE to SURPLUS, both words wearing the same top hat.
 - **Image file:** `news-042.png`
 - **Inspired by:** The Northern Miner, 2026-10-14: "Nickel shortage forecast flips to surplus"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-043 · Estovian Coal Gets Tight; Even The Coal Is Holding Its Breath
 
@@ -578,7 +588,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A lump of coal holding its breath with puffed cheeks, a jetty with only a few loaders moving.
 - **Image file:** `news-043.png`
 - **Inspired by:** Hellenic Shipping News, 2026-11-04: "Indonesia thermal coal tightness shifts from underground to above ground"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-044 · Belvaria Buys Less Imported Coal; Coal Ships Take A Long Lunch
 
@@ -591,7 +601,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** Coal ships anchored in a row with sailors playing cards on deck, a solar panel holding a meeting invitation.
 - **Image file:** `news-044.png`
 - **Inspired by:** Hellenic Shipping News, 2026-11-04: "India: Coal Imports Decline 5.83% To 104.57 MT, Blending Purchases Fall 35.23%"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-045 · Sixteen Billion For Offshore Wind; Seagulls Demand Royalties
 
@@ -604,7 +614,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A row of offshore wind turbines at sunset with seagulls holding royalty invoices, a coal plant knitting.
 - **Image file:** `news-045.png`
 - **Inspired by:** Power Technology, 2026-11-11: "RWE, KKR finalise $16bn investment for UK offshore wind projects"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-046 · Belvaria Hints It Could Squeeze Magnets If Corvantis Squeezes Chips
 
@@ -617,7 +627,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** Two giant hands arm-wrestling over a table, one holding a magnet, the other a chip, nervous traders watching.
 - **Image file:** `news-046.png`
 - **Inspired by:** South China Morning Post, 2026-11-13: "China could tighten rare earths exports if US escalates chip curbs over Nvidia: analysts"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-047 · Corvantis Gets Its Own Nickel Refinery; Estovian Smelters Raise An Eyebrow
 
@@ -630,7 +640,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A shiny nickel refinery with a ribbon, an Estovian smelter raising one pixel eyebrow across the sea.
 - **Image file:** `news-047.png`
 - **Inspired by:** The Northern Miner, 2026-10-06: "Westwin to build $502M nickel refinery in Mississippi"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-048 · Battery Busy Season Arrives; Lithium Bulls Polish Their Horns
 
@@ -643,7 +653,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A bull with lithium-crystal horns being polished in front of a busy battery factory.
 - **Image file:** `news-048.png`
 - **Inspired by:** Bloomberg, 2026-06-18: "Lithium Bulls Eye Demand Support as China Heads For Busy Season"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-049 · Belvaria Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport
 
@@ -656,7 +666,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A battery cell holding a tiny passport at an airport gate, robot arms waving from a new factory.
 - **Image file:** `news-049.png`
 - **Inspired by:** Just Auto, 2026-09-25: "CATL starts trial battery cell production at new plant in Hungary"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-050 · Solar Industry Breaks Up With Silver, Starts Dating Copper
 
@@ -669,7 +679,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A solar panel handing back a silver ring and holding hands with a copper wire, a nickel coin photobombing.
 - **Image file:** `news-050.png`
 - **Inspired by:** pv magazine, 2026-11-16: "Silver prices find $50 floor as solar industry seeks to accelerate shift toward copper"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 
 ## Tier 4 - days 51-60 (10 episodes, 6 effects each)
@@ -687,7 +697,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A giant lithography machine on a concert stage with fans holding glow-sticks, a ticket booth labelled SOLD OUT.
 - **Image file:** `news-051.png`
 - **Inspired by:** EE Times, 2026-07-17: "ASML Raises Outlook, Plans More EUV Capacity"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-052 · Humanoid Startup Reveals Revenue; Investors Count It Twice To Be Sure
 
@@ -700,7 +710,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A humanoid robot holding a tiny coin on stage, investors with magnifying glasses, a robot arm smugly folding arms.
 - **Image file:** `news-052.png`
 - **Inspired by:** The Robot Report, 2026-09-07: "Agility Robotics reports $1.8M revenue ahead of humanoid SPAC"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-053 · Feronica Carmaker Hires Humanoids; Union Asks If They Want Dental
 
@@ -713,7 +723,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** Humanoid robots in hard hats lined up on a car assembly line, a union rep handing one a dental plan brochure.
 - **Image file:** `news-053.png`
 - **Inspired by:** Just Auto, 2026-09-21: "Toyota to deploy humanoid robots at its global plants from 2028"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-054 · Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks
 
@@ -726,7 +736,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A long queue of data centers and wind turbines holding numbered tickets at a transformer counter, snacks in hand.
 - **Image file:** `news-054.png`
 - **Inspired by:** Nikkei Asia, publication date unverified: "Wait times for Hitachi Energy transformers hit more than 30 months"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-055 · Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born
 
@@ -739,7 +749,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A factory conveyor belt producing baby transformers in tiny cribs, excavators digging foundations nearby.
 - **Image file:** `news-055.png`
 - **Inspired by:** Bloomberg, 2026-11-12: "Brazil’s WEG to Invest $250 Million in Mexico for Data Center Infrastructure"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-056 · Driverless Excavators Raise A Billion; Shovels Feel Underqualified
 
@@ -752,7 +762,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A yellow excavator wearing VR goggles digging alone, a shovel leaning on a wall reading a self-help book.
 - **Image file:** `news-056.png`
 - **Inspired by:** The Robot Report, 2026-10-26: "Bedrock Robotics nears $1B in total funding as demand for autonomous heavy equipment surges"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-057 · Chip-Tool Maker Expands Factory; Tools Now Making Tools That Make Chips
 
@@ -765,7 +775,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A robot tool building a smaller robot tool which builds a chip, Russian-doll style, under a factory roof.
 - **Image file:** `news-057.png`
 - **Inspired by:** Semiconductor Digest, 2026-06-10: "Applied Materials Expands Singapore Manufacturing to Support AI Chip Demand"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-058 · Belvaria Ships Humanoids By The Boatload; Prices Fall, Magnets Rise
 
@@ -778,7 +788,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A cargo ship stacked with humanoid robots waving from the containers, a magnet cheering on the dock.
 - **Image file:** `news-058.png`
 - **Inspired by:** CNBC, 2026-04-21: "China ships more humanoid robots than the U.S."
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-059 · Grid Upgrade Orders 398 Million In Transformers; Electrons Get A Wider Highway
 
@@ -791,7 +801,7 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** Electrons in tiny cars driving on a widened highway built of transformers, wind turbines and solar panels cheering.
 - **Image file:** `news-059.png`
 - **Inspired by:** Power Technology, 2026-09-28: "Hitachi signs $398m transformer deal to support France’s grid expansion"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)
 
 ### news-060 · Big Bank Predicts Copper To Fifteen Thousand; Copper Begins Shopping For Yachts
 
@@ -804,4 +814,4 @@ Active countries: Arvenia (A), Belvaria (B), Corvantis (C) + Dalmora (D) + Estov
 - **Visual concept:** A copper ingot in sunglasses browsing a yacht catalogue, an oil barrel looking offended in the background.
 - **Image file:** `news-060.png`
 - **Inspired by:** Hellenic Shipping News, 2026-11-13: "Goldman sees copper climbing to $15,600 per ton by December 2027"
-- [ ] Reviewed - notes:
+- **Review:** Approved (owner review 2026-11-18)

@@ -533,10 +533,10 @@
     }
    ],
    "factual_event_summary": "Hellenic Shipping News reported in October 2026 that the European gas price topped EUR 100/MWh intraday on ICE.",
-   "fictional_headline": "Gas Hub Price Crosses 100; Shopkeepers Start Pricing Bread In Therms",
+   "fictional_headline": "Gas Hub Price Crosses 100 Per MWh; Shopkeepers Start Pricing Bread In Therms",
    "fictional_body": [
-    "Winter worries pushed the benchmark gas price into triple digits for the first time this season.",
-    "Factories with batteries on the roof suddenly look very smug.",
+    "Winter worries pushed the benchmark gas price above 100 per megawatt-hour for the first time this season.",
+    "Factories with rooftop solar and battery storage suddenly look very smug.",
     "Belvaria steelmakers are shopping for very warm sweaters."
    ],
    "direct_effects": [
@@ -557,8 +557,8 @@
     }
    ],
    "effect_rationale": "High gas prices raise energy-intensive steel costs and boost demand for storage batteries. Rates are game estimates, not forecasts.",
-   "visual_concept": "A digital price board flipping to 100 with frost on it, a shopkeeper weighing bread against a gas flame.",
-   "image_prompt_suggestion": "A digital price board flipping to 100 with frost on it, a shopkeeper weighing bread against a gas flame. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "visual_concept": "A frosty gas price board shooting past 100 per megawatt-hour (shown by a soaring needle, no readable text needed), a shopkeeper weighing bread against a gas flame.",
+   "image_prompt_suggestion": "A frosty gas price board shooting past 100 per megawatt-hour (shown by a soaring needle, no readable text needed), a shopkeeper weighing bread against a gas flame. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
    "image_asset_filename": "news-010.png",
    "image_status": "pending_owner_midjourney",
    "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
@@ -816,7 +816,7 @@
    "fictional_headline": "Corvantis Solar Gets Pricier As Tariffs Shade The Panels",
    "fictional_body": [
     "New tariffs pushed up the price of solar power contracts across Corvantis last quarter.",
-    "Belvaria module makers now ship panels with a sad little sun sticker.",
+    "Belvaria module makers now ship panels with a sad little sun sticker, while mounting steel arrives with an equally depressing price tag.",
     "Developers turned to batteries to squeeze more value from every panel."
    ],
    "direct_effects": [
@@ -872,8 +872,8 @@
    "fictional_headline": "Solar Price War Breaks Out; Casualties Include Margins And One Inflatable Sun",
    "fictional_body": [
     "Installers report brutal price cutting as cheap modules flood the market.",
-    "Belvaria factories, sitting on mountains of panels, offered buy-one-get-a-roof-free deals.",
-    "Cheap sunshine is nudging gas plants off the evening schedule."
+    "Drowning in surplus panels and batteries, Belvaria factories offered solar-and-storage bundles at buy-one-get-a-roof-free prices.",
+    "Cheap sunshine, now stored for later, is nudging gas plants off the evening schedule."
    ],
    "direct_effects": [
     {
@@ -1039,7 +1039,7 @@
    "factual_event_summary": "electrive reported in November 2026 that the EU and UK could delay mutual tariffs on electric vehicles once more.",
    "fictional_headline": "EV Tariff Deadline Delayed Again; Calendar Manufacturers Thrilled",
    "fictional_body": [
-    "Two trading partners agreed to push back a planned tariff on each other's electric cars once more.",
+    "Two trading partners agreed to push back planned tariffs on each other's electric cars and battery cells once more.",
     "Car carriers stopped circling the harbor and finally docked.",
     "Chip suppliers expect fresh orders for cars that can now actually be sold."
    ],

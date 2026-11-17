@@ -91,7 +91,7 @@ Baseline values may be tuned by Balance Lab; the validator reads them from `init
 
 ### 3.1 Source dates
 
-`source_refs[].published_at_status` records how a source date is known: `from_feed`, `inferred_from_url` (date path in the URL) or `unverified`. An unverified date stays `null` and is labelled "publication date unverified" in `source_note`; dates are never estimated. In v1.0.1 only `news-054` (Nikkei Asia) is unverified.
+`source_refs[].published_at_status` records how a source date is known: `from_feed`, `inferred_from_url` (date path in the URL) or `unverified`. An unverified date stays `null` and is labelled "publication date unverified" in `source_note`; dates are never estimated. In v1.0.1 and v1.0.2 only `news-054` (Nikkei Asia) is unverified.
 
 ## 4. Tone and Safety (Confirmed intent)
 

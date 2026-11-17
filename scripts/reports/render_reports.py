@@ -330,13 +330,26 @@ All 60 headlines and bodies were written on the Mac in this session. The optiona
     # ------------------------------------------------------------ EPISODE_REVIEW
     cman = J("manifests/content_manifest.json")
     active = {1: "Arvenia (A), Belvaria (B), Corvantis (C)", 2: "+ Dalmora (D)", 3: "+ Estovia (E)", 4: "+ Feronica (F)"}
+    hr = cman["human_review"]
+    hs = hr["summary"]
+    hr_text = (f"Manual review of v{hr['reviewed_version']} by the {hr['reviewer']} on {hr['reviewed_at']}: {hs['reviewed']}/60 reviewed, "
+               f"{hs['approved_as_originally_written']} approved as originally written, {hs['approved_after_editorial_revision']} approved after editorial revision "
+               f"({', '.join('`' + x + '`' for x in hr['revised_episodes'])}), {hs['pending']} pending, {hs['rejected']} rejected, {hs['deferred']} deferred. "
+               f"**All 60 episodes are fully approved by the owner.**\n\nRevision scope: {hr['revision_scope']}. Final editorial review: {hr['final_editorial_review']}.\n\n"
+               f"Fictional additions not taken from the source: " + "; ".join(f"`{k}`: {v}" for k, v in hr["fictional_additions"].items()) + "\n\n"
+               f"Retained by owner decision: {hr['retained_by_owner_decision']}.")
+    status_label = {"approved": "Approved (owner review 2026-11-18)", "approved_after_revision": "Approved after editorial revision in v1.0.2 (owner, 2026-11-18)"}
     parts = [f"""# Episode Review
 
 Human-readable copy of all 60 finalized news episodes (content dataset v{cman['content_version']}), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
 
 - Arrows show the direct effect on each good's reference price (`d[i,t]`); supply-chain ripples are computed by the engine and not shown.
 - Countries active by tier: 1 {active[1]}; 2 {active[2]}; 3 {active[3]}; 4 {active[4]}.
-- Each episode has an empty review box for your notes.
+- Each episode shows its review status.
+
+## Human review record
+
+{hr_text}
 """]
     for t, days in ((1, "1-30"), (2, "31-40"), (3, "41-50"), (4, "51-60")):
         te = [e for e in eps if e["tier"] == t]
@@ -354,7 +367,7 @@ Human-readable copy of all 60 finalized news episodes (content dataset v{cman['c
 - **Visual concept:** {e['visual_concept']}
 - **Image file:** `{e['image_asset_filename']}`
 - **Inspired by:** {ref['outlet']}, {(ref['published_at'] or '')[:10] or 'publication date unverified'}: "{ref['headline']}"
-- [ ] Reviewed - notes:
+- **Review:** {status_label[hr['episode_status'][e['episode_id']]]}
 """)
     (R / "EPISODE_REVIEW.md").write_text("\n".join(parts))
 
