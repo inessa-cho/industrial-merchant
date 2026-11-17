@@ -30,8 +30,8 @@
    "factual_event_summary": "Bloomberg reported on 30 September 2026 that lithium prices plunged 25% in China on fears over battery demand growth.",
    "fictional_headline": "Lithium Drops A Quarter In A Month; Salt Flats Report Feeling Undervalued",
    "fictional_body": [
-    "Lithium futures in Kilnmark slumped 25% on worries that battery demand is cooling.",
-    "Lodestone's salt-flat ministers held an emergency meeting in hard hats.",
+    "Lithium futures in Belvaria slumped 25% on worries that battery demand is cooling.",
+    "Dalmora's salt-flat ministers held an emergency meeting in hard hats.",
     "Funds fleeing battery metals parked their money in copper instead."
    ],
    "direct_effects": [
@@ -88,10 +88,10 @@
     }
    ],
    "factual_event_summary": "The Northern Miner reported on 1 October 2026 that a Brazilian court shut Sigma Lithium's mine.",
-   "fictional_headline": "Court Shuts Lodestone Lithium Mine; Miners Told To Put The Rocks Back",
+   "fictional_headline": "Court Shuts Dalmora Lithium Mine; Miners Told To Put The Rocks Back",
    "fictional_body": [
-    "A Lodestone court ordered a major lithium mine to halt operations.",
-    "Battery makers in Wafervale and Kilnmark started counting their stockpiles twice.",
+    "A Dalmora court ordered a major lithium mine to halt operations.",
+    "Battery makers in Arvenia and Belvaria started counting their stockpiles twice.",
     "Solar developers who bundle storage quietly postponed a few projects."
    ],
    "direct_effects": [
@@ -150,8 +150,8 @@
    "factual_event_summary": "Bloomberg reported on 10 November 2026 that a price gap in rare earths and strategic metals between China and the rest of the world flagged supply strains ahead of a Trump-Xi meeting.",
    "fictional_headline": "Rare Earths Cost A Fortune Abroad; Magnets Start Asking For Raises",
    "fictional_body": [
-    "Rare earths and minor metals outside Kilnmark now cost many times more than inside it, as export curbs bite.",
-    "Lodestone's new magnet plants have become the most popular venue for business dinners.",
+    "Rare earths and minor metals outside Belvaria now cost many times more than inside it, as export curbs bite.",
+    "Dalmora's new magnet plants have become the most popular venue for business dinners.",
     "EV makers short on motors are ordering fewer battery packs for now."
    ],
    "direct_effects": [
@@ -210,8 +210,8 @@
    "factual_event_summary": "Bloomberg reported in April 2026 that sodium-ion batteries were making a breakthrough as a lithium rival for EVs and energy storage.",
    "fictional_headline": "Table Salt Battery Breakthrough Leaves Lithium Feeling Salty",
    "fictional_body": [
-    "Kilnmark cell makers say sodium-ion batteries are finally good enough for cars and grid storage.",
-    "Lodestone's lithium miners were seen Googling 'how to mine table salt'.",
+    "Belvaria cell makers say sodium-ion batteries are finally good enough for cars and grid storage.",
+    "Dalmora's lithium miners were seen Googling 'how to mine table salt'.",
     "Cheaper storage has solar developers dusting off shelved projects."
    ],
    "direct_effects": [
@@ -268,10 +268,10 @@
     }
    ],
    "factual_event_summary": "Automotive World reported on 26 October 2026 that GM walked away from a US rare-earth magnet plant deal.",
-   "fictional_headline": "Westhaven Carmaker Ghosts Magnet Factory; Magnets Feel Repelled",
+   "fictional_headline": "Corvantis Carmaker Ghosts Magnet Factory; Magnets Feel Repelled",
    "fictional_body": [
-    "A Westhaven automaker backed out of a deal to buy from a planned domestic magnet plant.",
-    "Magnet buyers fear fewer non-Kilnmark suppliers, so magnet prices ticked up.",
+    "A Corvantis automaker backed out of a deal to buy from a planned domestic magnet plant.",
+    "Magnet buyers fear fewer non-Belvaria suppliers, so magnet prices ticked up.",
     "The automaker is also trimming battery and lithium plans, saying 'we just need space'."
    ],
    "direct_effects": [
@@ -331,7 +331,7 @@
    "fictional_headline": "Energy Shock Hits Chip Demand; Data Centers Switch To 'Eco Mode'",
    "fictional_body": [
     "War-driven energy prices are rising fast enough to scare chip buyers in every active market.",
-    "Westhaven drillers are delighted; Wafervale fabs are pricing electricity per electron.",
+    "Corvantis drillers are delighted; Arvenia fabs are pricing electricity per electron.",
     "Server buyers are delaying orders until their power bills stop shouting."
    ],
    "direct_effects": [
@@ -390,7 +390,7 @@
    "factual_event_summary": "Bloomberg reported in August 2026 that US battery storage projects were stalling as utilities struggled with grid upgrades.",
    "fictional_headline": "Battery Projects Stuck In Grid Traffic; Utilities Honk At Each Other",
    "fictional_body": [
-    "Westhaven storage projects are waiting years for grid connections.",
+    "Corvantis storage projects are waiting years for grid connections.",
     "Battery and solar sellers are holding inventory like very heavy umbrellas.",
     "Utilities are buying copper and steel to finally widen the road."
    ],
@@ -448,10 +448,10 @@
     }
    ],
    "factual_event_summary": "The Northern Miner reported in September 2026 that the Pentagon was backing a $150 million restart of Blue Moon's tungsten project.",
-   "fictional_headline": "Westhaven Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band",
+   "fictional_headline": "Corvantis Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band",
    "fictional_body": [
-    "Westhaven's defense ministry is backing a 150-million restart of a shuttered tungsten mine.",
-    "Traders expect more supply outside Kilnmark's tightly licensed refineries.",
+    "Corvantis's defense ministry is backing a 150-million restart of a shuttered tungsten mine.",
+    "Traders expect more supply outside Belvaria's tightly licensed refineries.",
     "The reboot needs steel, diesel and roughly one thousand safety vests."
    ],
    "direct_effects": [
@@ -510,9 +510,9 @@
    "factual_event_summary": "CNBC reported in June 2026 that rising memory chip costs were putting pressure on retailers of laptops and smartphones.",
    "fictional_headline": "Laptop Prices Rise; Shoppers Asked To Remember The Good Old Days",
    "fictional_body": [
-    "Memory costs are now showing up on laptop price tags across Westhaven.",
+    "Memory costs are now showing up on laptop price tags across Corvantis.",
     "Retailers are selling fewer units, so panel and processor orders are shrinking.",
-    "Lodestone shoppers report the cheapest laptop now costs one small copper ingot."
+    "Dalmora shoppers report the cheapest laptop now costs one small copper ingot."
    ],
    "direct_effects": [
     {
@@ -569,9 +569,9 @@
     }
    ],
    "factual_event_summary": "The Northern Miner reported in October 2026 that Australia would fund a rare earths project with A$180 million.",
-   "fictional_headline": "Lodestone Bankrolls Rare-Earth Project; Magnets Breathe Easier",
+   "fictional_headline": "Dalmora Bankrolls Rare-Earth Project; Magnets Breathe Easier",
    "fictional_body": [
-    "Lodestone's government will put 180 million into a new rare-earth processing project.",
+    "Dalmora's government will put 180 million into a new rare-earth processing project.",
     "Robot and EV makers expect a second source of magnets in a few years.",
     "Construction crews are ordering steel by the shipload."
    ],

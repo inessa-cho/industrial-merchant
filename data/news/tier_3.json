@@ -28,9 +28,9 @@
     }
    ],
    "factual_event_summary": "Bloomberg reported in October 2026 that nickel rallied past $16,000 a ton on the prospect of Indonesian output cuts.",
-   "fictional_headline": "Monsoon Straits Hints At Nickel Cuts; Smelters Turn Down The Volume",
+   "fictional_headline": "Estovia Hints At Nickel Cuts; Smelters Turn Down The Volume",
    "fictional_body": [
-    "The Straits may curb nickel output, sending prices past a nine-month range.",
+    "Estovia may curb nickel output, sending prices past a nine-month range.",
     "Smelters there burn coal for power, so less smelting means less coal demand.",
     "Battery, stainless-steel and EV makers checked their budgets nervously."
    ],
@@ -158,11 +158,11 @@
     }
    ],
    "factual_event_summary": "Hellenic Shipping News reported in November 2026 that Indonesian thermal coal tightness was shifting from underground to above ground.",
-   "fictional_headline": "Straits Coal Gets Tight; Even The Coal Is Holding Its Breath",
+   "fictional_headline": "Estovian Coal Gets Tight; Even The Coal Is Holding Its Breath",
    "fictional_body": [
-    "Coal supply from the Straits is tightening as stockpiles and loading slow.",
+    "Coal supply from Estovia is tightening as stockpiles and loading slow.",
     "Utilities are switching to gas and hurrying solar orders, nudging both up.",
-    "Straits data campuses delayed openings until their power bills calm down."
+    "Estovian data campuses delayed openings until their power bills calm down."
    ],
    "direct_effects": [
     {
@@ -223,10 +223,10 @@
     }
    ],
    "factual_event_summary": "Hellenic Shipping News reported in November 2026 that India's coal imports declined 5.83% to 104.57 million tonnes, with blending purchases down 35.23%.",
-   "fictional_headline": "Kilnmark Buys Less Imported Coal; Coal Ships Take A Long Lunch",
+   "fictional_headline": "Belvaria Buys Less Imported Coal; Coal Ships Take A Long Lunch",
    "fictional_body": [
-    "Kilnmark's coal imports fell as more domestic power came from the sun.",
-    "Coal carriers from the Straits are idling at anchor, playing cards.",
+    "Belvaria's coal imports fell as more domestic power came from the sun.",
+    "Coal carriers from Estovia are idling at anchor, playing cards.",
     "Solar and battery suppliers were invited to the next energy ministry meeting."
    ],
    "direct_effects": [
@@ -353,11 +353,11 @@
     }
    ],
    "factual_event_summary": "South China Morning Post reported in November 2026 that analysts said China could tighten rare earth exports if the US escalated chip curbs over Nvidia.",
-   "fictional_headline": "Kilnmark Hints It Could Squeeze Magnets If Westhaven Squeezes Chips",
+   "fictional_headline": "Belvaria Hints It Could Squeeze Magnets If Corvantis Squeezes Chips",
    "fictional_body": [
-    "Analysts say Kilnmark may tighten rare-earth exports if Westhaven escalates chip curbs.",
+    "Analysts say Belvaria may tighten rare-earth exports if Corvantis escalates chip curbs.",
     "Magnet and minor-metal prices jumped on the mere hint.",
-    "Westhaven, worried, is said to be softening talk of new chip restrictions."
+    "Corvantis, worried, is said to be softening talk of new chip restrictions."
    ],
    "direct_effects": [
     {
@@ -419,11 +419,11 @@
     }
    ],
    "factual_event_summary": "The Northern Miner and Mining Technology reported in October 2026 that Westwin plans a $502 million Class 1 nickel refinery in Mississippi.",
-   "fictional_headline": "Westhaven Gets Its Own Nickel Refinery; Straits Smelters Raise An Eyebrow",
+   "fictional_headline": "Corvantis Gets Its Own Nickel Refinery; Estovian Smelters Raise An Eyebrow",
    "fictional_body": [
-    "A 502-million nickel refinery is planned in Westhaven to cut reliance on imports.",
+    "A 502-million nickel refinery is planned in Corvantis to cut reliance on imports.",
     "Battery and EV makers expect cheaper, closer nickel in a few years.",
-    "Builders ordered steel before the ink dried; coal jetties that feed Straits smelters sighed."
+    "Builders ordered steel before the ink dried; coal jetties that feed Estovian smelters sighed."
    ],
    "direct_effects": [
     {
@@ -453,8 +453,8 @@
     }
    ],
    "effect_rationale": "New refining capacity eases nickel and cell costs; construction uses steel; less reliance on coal-powered smelting trims coal demand. Rates are game estimates, not forecasts.",
-   "visual_concept": "A shiny nickel refinery with a ribbon, a Straits smelter raising one pixel eyebrow across the sea.",
-   "image_prompt_suggestion": "A shiny nickel refinery with a ribbon, a Straits smelter raising one pixel eyebrow across the sea. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "visual_concept": "A shiny nickel refinery with a ribbon, an Estovian smelter raising one pixel eyebrow across the sea.",
+   "image_prompt_suggestion": "A shiny nickel refinery with a ribbon, an Estovian smelter raising one pixel eyebrow across the sea. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
    "image_asset_filename": "news-047.png",
    "image_status": "pending_owner_midjourney",
    "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
@@ -486,8 +486,8 @@
    "factual_event_summary": "Bloomberg reported in June 2026 that lithium bulls were eyeing demand support as China headed into its busy season.",
    "fictional_headline": "Battery Busy Season Arrives; Lithium Bulls Polish Their Horns",
    "fictional_body": [
-    "Kilnmark battery factories are heading into their busiest months.",
-    "Lithium and nickel sellers in Lodestone and the Straits raised prices to match.",
+    "Belvaria battery factories are heading into their busiest months.",
+    "Lithium and nickel sellers in Dalmora and Estovia raised prices to match.",
     "Solar developers paying more for storage put a few projects back in the drawer."
    ],
    "direct_effects": [
@@ -549,9 +549,9 @@
     }
    ],
    "factual_event_summary": "Just Auto reported in September 2026 that CATL started trial battery cell production at its new plant in Hungary.",
-   "fictional_headline": "Kilnmark Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport",
+   "fictional_headline": "Belvaria Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport",
    "fictional_body": [
-    "Kilnmark's largest cell maker started trial production at a new overseas plant.",
+    "Belvaria's largest cell maker started trial production at a new overseas plant.",
     "More cells mean cheaper packs for carmakers, who pretended to be unsurprised.",
     "The plant is buying lithium, nickel and a small army of robot arms."
    ],

@@ -3,6 +3,7 @@
  "file_name_note": "Named flip2_jobs.json per the content task; the target node is flip1 because Flip-2 has no LLM runtime by farm policy.",
  "purpose": "Optional expansion: 3 alternative headline/body candidates per episode from the local LLM, for editorial comparison only.",
  "status": "prepared_not_submitted",
+ "owner_decision": "2026-11-17: do not submit these jobs, do not deploy a new LLM worker, do not modify the Flip Farm. The 60 Mac-authored episodes are the initial content dataset. Kept for possible future use only.",
  "why_not_submitted": [
   "Flip-2, the node named in the task, is excluded from LLM work by the farm's own policy and has no ~/farm/llm runtime; running an LLM there would change the existing system.",
   "Flip-1, the only LLM node, is busy with an approved AHF Secondary job (concurrency 1), so there is no free slot under the existing scheduler.",

@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-11-17",
- "content_version": "0.1.0",
+ "content_version": "1.0.0",
  "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
  "files": [
   {
@@ -20,8 +20,8 @@
   },
   {
    "path": "data/corpus/collection_manifest.json",
-   "sha256": "16ea4fee9f75781729de92d0d4a93fd953d8e172fcb760f84e54d44b76886a34",
-   "bytes": 5604
+   "sha256": "cd86d3d11a31dd683a761cc7ef144b82a89e1408112396a620fdbb6d75cf8f5d",
+   "bytes": 5611
   },
   {
    "path": "data/corpus/frequency_stats.json",
@@ -40,13 +40,13 @@
   },
   {
    "path": "data/economy/countries.json",
-   "sha256": "5f9decceaa189c918eea25d0bc494ca7048cd41049a9737cd4d75f27e6ec4472",
-   "bytes": 8044
+   "sha256": "da44d4beb11297313a7abae0c82a7fd894767fe6c037f194545538f742805308",
+   "bytes": 8017
   },
   {
    "path": "data/economy/country_markets.json",
-   "sha256": "fe20a4153970b27b4104856cebd9251d83b3b1cdf445f64e37e9b44ab9e4fc4e",
-   "bytes": 23971
+   "sha256": "d5414ab11a6f4616cd057a6234f0adb4cb5fc4fecbb8d813657fc2f87cbf22cf",
+   "bytes": 23968
   },
   {
    "path": "data/economy/supply_chain.json",
@@ -60,28 +60,28 @@
   },
   {
    "path": "data/news/episodes.jsonl",
-   "sha256": "3e8d188c231e761d02339ed70a0ec3f37dcf7984c8a0f34040d24418e3994af3",
-   "bytes": 130244
+   "sha256": "0fd949609a8102da45cae435e9f026314da33c4f60643532690e8d5d929e90ac",
+   "bytes": 130173
   },
   {
    "path": "data/news/tier_1.json",
-   "sha256": "7e5774672dfc4ec754df1b67088ea174e35aed933a94a8522dfbf4c8ebcc59de",
-   "bytes": 69716
+   "sha256": "43f439b700d6d4193a0a04c6e36c5bb25fd170792ae8a5e04f703b5fec357470",
+   "bytes": 69682
   },
   {
    "path": "data/news/tier_2.json",
-   "sha256": "2aaae0de1665f724fd412fc0147cdda0cebf41dfc1fb888deba5aac8b22228e4",
-   "bytes": 24393
+   "sha256": "01f632a9d9ea67cbd7ec2e1a98613c9225281c25f8157e047d748a217d89e973",
+   "bytes": 24373
   },
   {
    "path": "data/news/tier_3.json",
-   "sha256": "87adc0edd782e7ad9b7e711264ae19034620d89105b3d731d399738f3fcbe68e",
-   "bytes": 25373
+   "sha256": "1482723af6f1a8b8c99a8643d60c9be30c1512260e4bf306d91fbbe0e992a580",
+   "bytes": 25355
   },
   {
    "path": "data/news/tier_4.json",
-   "sha256": "bee3109e738666bf6bf22677f691a68aeb71e563d40037c7aa923c9bb3bd943b",
-   "bytes": 26677
+   "sha256": "85048b04495b4b08c33c5bf1140fc78006a1061184260efc9c9612a04f44ee9a",
+   "bytes": 26678
   }
  ],
  "counts": {

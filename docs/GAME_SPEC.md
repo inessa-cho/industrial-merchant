@@ -28,6 +28,13 @@ This document defines the rules of Industrial Merchant. Numeric values that are 
 - The shuffle is seed-based and reproducible.
 - Day 60 is the last day with all six countries active, so every commodity's full set of trading countries is active at final evaluation.
 
+### 2.1 Progressive Market Opening (Confirmed, resolves `OP-GAME-12`)
+
+- Each registered (country, commodity) market has an `available_from_tier` (1-4, matching the four bands above). A market is open only when its country is active **and** that tier has been reached. Before that, the commodity behaves as unregistered there: no price, no inventory, no trading.
+- Countries that are already active can therefore start trading new goods when a later country unlocks. Example: Arvenia registers lithium, but its lithium market opens in tier 2, together with Dalmora.
+- A commodity's unlock tier is the first tier in which at least two of its markets are open. No market for it opens earlier, so the player never holds a good that can be bought but sold nowhere else.
+- On Day 60 every registered market is open, so `T(i)` for final valuation is the full registered list.
+
 Open: `OP-GAME-01` (whether a newly unlocked country's commodities can be the target of news before that country is active), `OP-GAME-02` (behaviour when news targets a commodity not sold in any active country).
 
 ## 3. Daily Cycle (Confirmed)
@@ -106,8 +113,8 @@ The player manages:
 
 **Registered commodities (Confirmed, resolves `OP-GAME-07`):**
 
-- Each country's market has a fixed list of **registered** (tradable) commodities.
-- A commodity can be bought or sold in a country only if it is registered there. Unregistered commodities cannot be traded there at all.
+- Each country's market has a fixed list of **registered** (tradable) commodities. Each registered market opens at its `available_from_tier` (§2.1).
+- A commodity can be bought or sold in a country only if it is registered there and its market is open. Unregistered commodities cannot be traded there at all.
 - Zero available inventory does **not** prevent selling a registered commodity. The sale increases local inventory as above.
 - Zero available inventory does prevent buying, as usual.
 

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_source import EPISODES  # noqa: E402
 
+CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.0", "2026-11-17"  # bump both when episode or economy content changes
 BANDS = {1: ("1-30", 3), 2: ("31-40", 4), 3: ("41-50", 5), 4: ("51-60", 6)}
 STYLE = ("retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, "
          "bold outlines, no real logos, no real people, no text other than short signs")
@@ -64,7 +65,7 @@ def main():
              "data/economy/commodities.json", "data/economy/countries.json", "data/economy/country_markets.json",
              "data/economy/supply_chain.json", "data/economy/initial_parameters.json", "data/news/episodes.jsonl"] + \
             [f"data/news/tier_{t}.json" for t in BANDS]
-    man = {"generated_at": dt.date.today().isoformat(), "content_version": "0.1.0",
+    man = {"generated_at": CONTENT_RELEASE_DATE, "content_version": CONTENT_VERSION,
            "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
            "files": [{"path": f, "sha256": hashlib.sha256((ROOT / f).read_bytes()).hexdigest(), "bytes": (ROOT / f).stat().st_size} for f in files],
            "counts": {"episodes": len(out), "by_tier": {t: sum(x["tier"] == t for x in out) for t in BANDS}},

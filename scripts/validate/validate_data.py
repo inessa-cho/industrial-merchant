@@ -54,6 +54,10 @@ def schema_errors(inst, sch, path="$"):
         for k in sch.get("required", []):
             if k not in inst:
                 errs.append(f"{path}: missing {k}")
+        if sch.get("additionalProperties") is False:
+            extra = sorted(set(inst) - set(sch.get("properties", {})))
+            if extra:
+                errs.append(f"{path}: unexpected fields {extra}")
         for k, sub in sch.get("properties", {}).items():
             if k in inst:
                 errs += schema_errors(inst[k], sub, f"{path}.{k}")
@@ -241,7 +245,8 @@ def main():
     leaks = [e["episode_id"] for e in eps if real.search(e["fictional_headline"] + " " + " ".join(e["fictional_body"]))]
     check("fictional text names no real countries, companies or people (spot list)", not leaks, ", ".join(leaks))
     names = {c["name"]: c["unlock_tier"] for c in ctrs}
-    short = {"Westhaven": "Westhaven Union", "Lodestone": "Lodestone Republic", "Straits": "Monsoon Straits"}
+    short = {"Arvenian": "Arvenia", "Belvarian": "Belvaria", "Corvantian": "Corvantis", "Dalmoran": "Dalmora",
+             "Estovian": "Estovia", "Feronican": "Feronica"}
     locked = []
     for e in eps:
         text = e["fictional_headline"] + " " + " ".join(e["fictional_body"])
@@ -249,6 +254,14 @@ def main():
             if t > e["tier"] and re.search(r"\b" + re.escape(n) + r"\b", text):
                 locked.append(f"{e['episode_id']}:{n}")
     check("fictional text names only countries active in the episode's tier", not locked, ", ".join(locked))
+    expected_names = {"A": "Arvenia", "B": "Belvaria", "C": "Corvantis", "D": "Dalmora", "E": "Estovia", "F": "Feronica"}
+    bad_art = [e["episode_id"] for e in eps if re.search(r"\b[Aa] (Arvenia|Estovia)", e["fictional_headline"] + " " + " ".join(e["fictional_body"]))]
+    check("article 'an' before vowel-initial country names", not bad_art, ", ".join(bad_art))
+    check("country names match the confirmed list", {c["country_id"]: c["name"] for c in ctrs} == expected_names)
+    retired = re.compile(r"\b(Wafervale|Kilnmark|Westhaven|Lodestone|Monsoon Straits|Gearhold)\b")
+    stale = [p.relative_to(ROOT).as_posix() for p in list((D / "economy").glob("*.json")) + list((D / "news").glob("*.json*")) +
+             list((D / "manifests").rglob("*.json*")) if retired.search(p.read_text())]
+    check("no retired country names in economy, news or manifest data", not stale, ", ".join(stale))
     for t in (1, 2, 3, 4):
         tf = json.loads((D / f"news/tier_{t}.json").read_text())
         check(f"tier_{t}.json matches episodes.jsonl", [e["episode_id"] for e in tf["episodes"]] == [e["episode_id"] for e in eps if e["tier"] == t])

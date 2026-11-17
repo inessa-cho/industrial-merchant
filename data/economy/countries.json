@@ -7,7 +7,7 @@
  "countries": [
   {
    "country_id": "A",
-   "name": "Wafervale",
+   "name": "Arvenia",
    "unlock_day": 1,
    "unlock_tier": 1,
    "theme": "Mountainous island republic that runs on clean rooms and night-shift coffee.",
@@ -65,7 +65,7 @@
   },
   {
    "country_id": "B",
-   "name": "Kilnmark",
+   "name": "Belvaria",
    "unlock_day": 1,
    "unlock_tier": 1,
    "theme": "Continental factory state whose skyline is mostly cranes.",
@@ -134,7 +134,7 @@
   },
   {
    "country_id": "C",
-   "name": "Westhaven Union",
+   "name": "Corvantis",
    "unlock_day": 1,
    "unlock_tier": 1,
    "theme": "Federation of data-center deserts and shale plains with an insatiable appetite for gadgets.",
@@ -196,7 +196,7 @@
   },
   {
    "country_id": "D",
-   "name": "Lodestone Republic",
+   "name": "Dalmora",
    "unlock_day": 31,
    "unlock_tier": 2,
    "theme": "Copper-belt and salt-flat nation where the ministers wear hard hats to dinner.",
@@ -238,7 +238,7 @@
   },
   {
    "country_id": "E",
-   "name": "Monsoon Straits",
+   "name": "Estovia",
    "unlock_day": 41,
    "unlock_tier": 3,
    "theme": "Archipelago of nickel smelters, coal jetties, optics clean rooms and one very busy LNG terminal.",
@@ -284,7 +284,7 @@
   },
   {
    "country_id": "F",
-   "name": "Gearhold",
+   "name": "Feronica",
    "unlock_day": 51,
    "unlock_tier": 4,
    "theme": "Precision-engineering confederation that apologises to its machines before switching them off.",

@@ -78,4 +78,4 @@ Missing goods, self-references, duplicate edges, out-of-range or zero weights, t
 
 - Evidence links point to corpus clusters that mention both goods, or each good separately when no joint mention exists. A shared headline shows co-occurrence, not a measured dependency.
 - One propagation step only, as specified. Multi-step cascades (for example lithium to cells to EVs) reach only one hop per day.
-- Low-confidence edges (15) are the first candidates for Balance Lab tuning or removal.
+- Low-confidence edges (15) are the first candidates for Balance Lab tuning or removal. Ripple strength is recorded as OP-BAL-04.

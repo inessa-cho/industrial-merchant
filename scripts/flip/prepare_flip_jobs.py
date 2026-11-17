@@ -13,7 +13,7 @@ import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORLD = {"A": "Wafervale", "B": "Kilnmark", "C": "Westhaven Union", "D": "Lodestone Republic", "E": "Monsoon Straits", "F": "Gearhold"}
+WORLD = {"A": "Arvenia", "B": "Belvaria", "C": "Corvantis", "D": "Dalmora", "E": "Estovia", "F": "Feronica"}
 ACTIVE = {1: "ABC", 2: "ABCD", 3: "ABCDE", 4: "ABCDEF"}
 
 # Read-only snapshot taken on 2026-11-17 ~18:08 KST with `farm queue ls`, `farm mode` and the flip2 health.json.
@@ -56,6 +56,7 @@ def main():
         "generated_at": "2026-11-17", "file_name_note": "Named flip2_jobs.json per the content task; the target node is flip1 because Flip-2 has no LLM runtime by farm policy.",
         "purpose": "Optional expansion: 3 alternative headline/body candidates per episode from the local LLM, for editorial comparison only.",
         "status": "prepared_not_submitted",
+        "owner_decision": "2026-11-17: do not submit these jobs, do not deploy a new LLM worker, do not modify the Flip Farm. The 60 Mac-authored episodes are the initial content dataset. Kept for possible future use only.",
         "why_not_submitted": [
             "Flip-2, the node named in the task, is excluded from LLM work by the farm's own policy and has no ~/farm/llm runtime; running an LLM there would change the existing system.",
             "Flip-1, the only LLM node, is busy with an approved AHF Secondary job (concurrency 1), so there is no free slot under the existing scheduler.",

@@ -1,6 +1,6 @@
 # Country Design Report
 
-Generated from [countries.json](../data/economy/countries.json) and [country_markets.json](../data/economy/country_markets.json) (`scripts/economy/build_economy.py`). Proposal for `OP-DATA-07`, `OP-DATA-08` and the base values of `OP-ECON-05/06`.
+Generated from [countries.json](../data/economy/countries.json) and [country_markets.json](../data/economy/country_markets.json) (`scripts/economy/build_economy.py`). Country names resolve `OP-DATA-07`; the assignment is the current proposal for `OP-DATA-08`, and `base_k` the proposal for the `K0` values of `OP-ECON-06`.
 
 ## Design rules
 
@@ -21,7 +21,7 @@ Generated from [countries.json](../data/economy/countries.json) and [country_mar
 
 ## Alignment with the confirmed rules
 
-- **Registered commodities (OP-GAME-07).** `countries.json` `sells` is each country's fixed registered list. Some registered markets open only from a later tier (`available_from_tier`): for example Wafervale registers lithium but starts trading it when Lodestone unlocks. **This is a design addition that needs owner sign-off**, because GAME_SPEC §5 describes a fixed list without timing. If it is rejected, those markets must either open from day 1 (moving those goods to tier 1) or be removed.
+- **Registered commodities and progressive opening (OP-GAME-07, OP-GAME-12, confirmed).** `countries.json` `sells` is each country's fixed registered list. Each market opens at its `available_from_tier` (GAME_SPEC §2.1): for example Arvenia registers lithium and starts trading it when Dalmora unlocks.
 - **Final valuation (OP-EVAL-01).** T(i) is the registered list. Every market is open on Day 60, so all of T(i) has a Day-60 price.
 - **Per-pair coefficients (OP-ECON-05).** `base_k` is K0[i,c] for each registered pair only.
 
@@ -58,7 +58,7 @@ The cheapest and dearest base K among open markets when the good unlocks (daily 
 
 ## Countries
 
-### A - Wafervale (unlocks day 1)
+### A - Arvenia (unlocks day 1)
 
 Mountainous island republic that runs on clean rooms and night-shift coffee.
 
@@ -81,7 +81,7 @@ Exports (producer or hub): AI Accelerator Chips, AI Servers, Display Panels, Ind
 | Copper | importer | 1.13 | 45 | 1 |  |
 | Crude Oil | scarce_importer | 1.22 | 55 | 1 | imports every barrel |
 | LNG | scarce_importer | 1.24 | 30 | 1 | imports every molecule |
-| Lithium | importer | 1.14 | 30 | 2 | cell makers start buying once Lodestone opens |
+| Lithium | importer | 1.14 | 30 | 2 | cell makers start buying once Dalmora opens |
 | Rare Earth Magnets | importer | 1.15 | 25 | 2 |  |
 | Tungsten & Antimony | importer | 1.16 | 22 | 2 | fabs need tungsten for contacts |
 | Wind Turbines | importer | 1.1 | 6 | 3 | offshore wind build-out |
@@ -89,7 +89,7 @@ Exports (producer or hub): AI Accelerator Chips, AI Servers, Display Panels, Ind
 | Nickel | importer | 1.12 | 30 | 3 |  |
 | Chipmaking Equipment | scarce_importer | 1.2 | 2 | 4 | fabs queue for tools |
 
-### B - Kilnmark (unlocks day 1)
+### B - Belvaria (unlocks day 1)
 
 Continental factory state whose skyline is mostly cranes.
 
@@ -115,16 +115,16 @@ Exports (producer or hub): Battery Cells, Construction Machinery, Display Panels
 | AI Accelerator Chips | scarce_importer | 1.27 | 10 | 1 | export controls keep accelerators scarce |
 | Tungsten & Antimony | exporter_hub | 0.88 | 54 | 2 | dominant refiner, licence-gated |
 | Rare Earth Magnets | exporter_hub | 0.9 | 60 | 2 | magnet exports resume under licences |
-| Lithium | exporter_hub | 0.92 | 72 | 2 | refines Lodestone ore |
+| Lithium | exporter_hub | 0.92 | 72 | 2 | refines Dalmora ore |
 | Wind Turbines | exporter_hub | 0.88 | 14 | 3 | giant turbine makers |
-| Nickel | exporter_hub | 0.95 | 72 | 3 | refines Straits ore |
+| Nickel | exporter_hub | 0.95 | 72 | 3 | refines Estovian ore |
 | Thermal Coal | importer | 1.1 | 80 | 3 |  |
 | Construction Machinery | exporter_hub | 0.9 | 24 | 4 |  |
 | Humanoid Robots | exporter_hub | 0.9 | 22 | 4 | mass-produced humanoids |
 | Power Transformers | exporter_hub | 0.92 | 18 | 4 |  |
 | Chipmaking Equipment | scarce_importer | 1.28 | 2 | 4 | tool imports restricted |
 
-### C - Westhaven Union (unlocks day 1)
+### C - Corvantis (unlocks day 1)
 
 Federation of data-center deserts and shale plains with an insatiable appetite for gadgets.
 
@@ -158,7 +158,7 @@ Exports (producer or hub): Thermal Coal, Copper, Crude Oil, LNG. Imports: AI Ser
 | Humanoid Robots | importer | 1.18 | 9 | 4 |  |
 | Power Transformers | scarce_importer | 1.26 | 4 | 4 | 30-month lead times |
 
-### D - Lodestone Republic (unlocks day 31)
+### D - Dalmora (unlocks day 31)
 
 Copper-belt and salt-flat nation where the ministers wear hard hats to dinner.
 
@@ -178,10 +178,10 @@ Exports (producer or hub): Thermal Coal, Copper, Lithium, Rare Earth Magnets, Tu
 | Crude Oil | importer | 1.14 | 110 | 2 | mining fleets run on diesel |
 | Electric Vehicles | importer | 1.15 | 15 | 2 |  |
 | Laptops & PCs | importer | 1.15 | 40 | 2 |  |
-| Thermal Coal | producer | 0.84 | 256 | 3 | coal exports start with the Straits trade |
+| Thermal Coal | producer | 0.84 | 256 | 3 | coal exports start with the Estovia trade |
 | Construction Machinery | importer | 1.15 | 10 | 4 | mine fleets |
 
-### E - Monsoon Straits (unlocks day 41)
+### E - Estovia (unlocks day 41)
 
 Archipelago of nickel smelters, coal jetties, optics clean rooms and one very busy LNG terminal.
 
@@ -205,7 +205,7 @@ Exports (producer or hub): Thermal Coal, Crude Oil, Display Panels, LNG, Logic C
 | Construction Machinery | importer | 1.12 | 10 | 4 |  |
 | Power Transformers | importer | 1.12 | 8 | 4 |  |
 
-### F - Gearhold (unlocks day 51)
+### F - Feronica (unlocks day 51)
 
 Precision-engineering confederation that apologises to its machines before switching them off.
 

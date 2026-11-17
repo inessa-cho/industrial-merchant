@@ -1,6 +1,6 @@
 {
- "total": 71,
- "passed": 71,
+ "total": 74,
+ "passed": 74,
  "failed": [],
  "results": [
   {
@@ -325,6 +325,21 @@
   },
   {
    "check": "fictional text names only countries active in the episode's tier",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "article 'an' before vowel-initial country names",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "country names match the confirmed list",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no retired country names in economy, news or manifest data",
    "passed": true,
    "detail": ""
   },

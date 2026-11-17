@@ -95,11 +95,9 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-DATA-04 | Number of commodities | Design |
 | OP-DATA-05 | Final commodity list | Design |
 | OP-DATA-06 | Trade unit per commodity | Design |
-| OP-DATA-07 | Fictional country names and themes | Design |
 | OP-DATA-08 | Commodity-to-country assignment (registered commodities per country) | Design |
-| OP-DATA-10 | Sub-layout of `data/` and schema file location (fix with the first data commit) | Design |
 | OP-CONTENT-01 | Direct change-rate range per band | Balance |
-| OP-CONTENT-02 | Must news effects target active-country commodities? | Design |
+| OP-CONTENT-02 | Must news effects target active-country commodities? (The current 60-episode dataset already follows "yes": `validate_data.py` rejects effects on goods not yet open in two markets.) | Design |
 | OP-CONTENT-03 | Minimum up/down mix per episode | Design |
 
 ## Assets
@@ -120,6 +118,18 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 |---|---|---|
 | OP-REPO-02 | License | Design |
 
+## Balance Lab investigation items
+
+Questions raised by the first content dataset (2026-11-17). They do not block engine work; Balance Lab measures them against the pinned engine and proposes changes only with evidence.
+
+| ID | Item | Type |
+|---|---|---|
+| OP-BAL-01 | Directional bias of copper and steel: in the 60 episodes copper rises in 10 of 11 direct effects and steel in 14 of 19 (`reports/EPISODE_SELECTION_REPORT.md`). Measure whether this makes them predictable one-way bets. | Balance |
+| OP-BAL-02 | Profit per cargo slot across low-price and high-price goods (22-520 credits per unit under the one-unit-one-slot rule, OP-GAME-06). Check that cheap goods stay worth carrying. | Balance |
+| OP-BAL-03 | Late-game dominance: whether tier-4 goods (chipmaking equipment, power transformers, humanoid and construction machinery) crowd out every earlier good once Feronica opens. | Balance |
+| OP-BAL-04 | Strength of indirect supply-chain effects (45 edges, largest single-episode ripple 0.045 against a 0.15 cap). Check whether ripples are noticeable enough to matter or need stronger weights (relates to OP-ECON-02). | Balance |
+| OP-BAL-05 | Day 60 cargo valuation gap. Tracked as **OP-EVAL-04**; listed here so all content-dataset balance questions are in one place. | Balance |
+
 ## Resolved
 
 All resolved 2026-11-17 by design decision of the project owner.
@@ -139,4 +149,8 @@ All resolved 2026-11-17 by design decision of the project owner.
 | OP-ECON-13 | Seeded PCG64 with independent streams (news_schedule, global_price_noise, country_market_variation, market_inventory, transport_accidents, house_resale, final_house_valuation), derived from the master seed by stable identifiers, never Python's built-in `hash()`. RNG implementation and version are recorded. | ECONOMIC_ALGORITHM §8.1 |
 | OP-DATA-09 | JSON for configuration and economic datasets, JSONL for news corpus records and episode collections, JSON Schema for validation, CSV only for optional exports and experiment summaries. | DATA_PIPELINE §4.1, CONTENT_SPEC §3 |
 | OP-REPO-01 | Labs pin the engine to an exact Git commit hash, recorded in every experiment manifest; Balance Lab also records the exact Agent Lab commit when agents are used. No engine duplication. | REPOSITORY_ARCHITECTURE §3 |
+| OP-GAME-12 | Progressive market opening: each country has a fixed list of registered commodities, and each registered (country, commodity) market has an `available_from_tier`. A market opens when both its country is active and that tier is reached. Existing countries therefore start trading some goods only when a later country unlocks (for example Arvenia starts trading lithium when Dalmora opens in tier 2). A commodity's unlock tier is the first tier in which at least two markets are open, and no market opens earlier. | GAME_SPEC §2.1, §5; ECONOMIC_ALGORITHM §5, §6; DATA_PIPELINE Stage 5 |
+| OP-DATA-07 | Fictional country names: A Arvenia, B Belvaria, C Corvantis, D Dalmora, E Estovia, F Feronica. Themes and specializations as in `data/economy/countries.json`. | DATA_PIPELINE Stage 5 |
+| OP-DATA-10 | The `data/` layout of the first data commit is adopted: `corpus/`, `economy/`, `news/`, `schemas/` (one JSON Schema per data file type), `manifests/`, and git-ignored `raw/`. | DATA_PIPELINE §4.2, data/README.md |
+| OP-CONTENT-04 | The validated episode record (`data/schemas/episode.schema.json`) is the canonical episode format; CONTENT_SPEC's provisional field names are retired. | CONTENT_SPEC §3 |
 | OP-GAME-10 | Save/load preserves the complete game state, including all RNG stream states, observations, moves left, inventory, assets, debt, news schedule, and finalized outcomes. Same state + same action = same result. The final report never recalculates random valuations. | GAME_SPEC §11, ECONOMIC_ALGORITHM §12 |

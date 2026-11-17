@@ -47,8 +47,10 @@ Open: `OP-DATA-06` unit per commodity.
 - Countries D, E, F unlock later in the game; their profiles should add new trading opportunities when they appear.
 - Set a base market coefficient `K0[i,c]` for **each (country, commodity) pair** the country trades, not one value per country. A country can be a cheap producer of one commodity and an expensive importer of another.
 - Every commodity must be traded in at least one country. The set of trading countries `T(i)` also defines which Day 60 prices enter final cargo valuation.
+- Give each registered market an `available_from_tier` (GAME_SPEC §2.1). A commodity unlocks in the first tier where at least two of its markets are open, and no market for it opens earlier.
+- Country names (resolves `OP-DATA-07`): A Arvenia, B Belvaria, C Corvantis, D Dalmora, E Estovia, F Feronica.
 
-Open: `OP-DATA-07` country names and themes, `OP-DATA-08` commodity-to-country assignment.
+Open: `OP-DATA-08` commodity-to-country assignment.
 
 ### Stage 6 — Initial prices
 
@@ -90,9 +92,7 @@ All pipeline outputs are committed as static data files in this repository and l
 ### 4.2 Layout
 
 - Data files live under `data/` in this repository. `data/raw/` holds unprocessed collection output and is excluded from Git (already in `.gitignore`) because it may contain copyrighted article text.
-- The sub-layout of `data/` and the location of the schema files are fixed when the first data files are committed, and documented here at that time: `OP-DATA-10`.
-
-Layout of the first data commit (2026-11-17; proposed for owner sign-off of `OP-DATA-10`, details in [data/README.md](../data/README.md)):
+- The sub-layout below is confirmed (resolves `OP-DATA-10`); details in [data/README.md](../data/README.md):
 
 | Path | Contents | Format |
 |---|---|---|

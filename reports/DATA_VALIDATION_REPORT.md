@@ -2,7 +2,7 @@
 
 Generated from `reports/validation_results.json`, written by `python3 scripts/validate/validate_data.py` (exit code 0 only when every check passes).
 
-**Result: 71/71 checks passed.**
+**Result: 74/74 checks passed.**
 
 ## Required checks (task section 9)
 
@@ -93,6 +93,9 @@ Generated from `reports/validation_results.json`, written by `python3 scripts/va
 | PASS | image filename matches episode id |  |
 | PASS | fictional text names no real countries, companies or people (spot list) |  |
 | PASS | fictional text names only countries active in the episode's tier |  |
+| PASS | article 'an' before vowel-initial country names |  |
+| PASS | country names match the confirmed list |  |
+| PASS | no retired country names in economy, news or manifest data |  |
 | PASS | tier_1.json matches episodes.jsonl |  |
 | PASS | tier_2.json matches episodes.jsonl |  |
 | PASS | tier_3.json matches episodes.jsonl |  |

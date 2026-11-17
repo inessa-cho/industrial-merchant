@@ -1,19 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "News episode (one line of episodes.jsonl)",
+  "title": "News episode (one line of data/news/episodes.jsonl) - canonical episode format, CONTENT_SPEC §3",
   "type": "object",
   "required": [
     "episode_id",
     "tier",
+    "days",
     "source_event_ids",
+    "source_article_ids",
     "source_urls",
+    "source_refs",
     "factual_event_summary",
     "fictional_headline",
     "fictional_body",
     "direct_effects",
     "effect_rationale",
     "visual_concept",
-    "image_asset_filename"
+    "image_prompt_suggestion",
+    "image_asset_filename",
+    "image_status",
+    "text_origin",
+    "source_note"
   ],
   "properties": {
     "episode_id": {
@@ -87,7 +94,8 @@
             "minimum": -0.4,
             "maximum": 0.4
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "effect_rationale": {
@@ -101,6 +109,75 @@
     "image_asset_filename": {
       "type": "string",
       "pattern": "^news-\\d{3}\\.png$"
+    },
+    "days": {
+      "enum": [
+        "1-30",
+        "31-40",
+        "41-50",
+        "51-60"
+      ]
+    },
+    "source_article_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^art-[0-9a-f]{10}$"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "outlet",
+          "published_at",
+          "headline",
+          "cluster_outlets"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "outlet": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "cluster_outlets": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "image_prompt_suggestion": {
+      "type": "string",
+      "minLength": 20
+    },
+    "image_status": {
+      "enum": [
+        "pending_owner_midjourney",
+        "generated",
+        "approved"
+      ]
+    },
+    "text_origin": {
+      "type": "string",
+      "minLength": 5
+    },
+    "source_note": {
+      "type": "string",
+      "minLength": 10
     }
-  }
+  },
+  "$comment": "Canonical since 2026-11-17 (OP-CONTENT-04). Engine-runtime fields: episode_id, tier, fictional_headline, fictional_body, direct_effects, image_asset_filename. All other fields are provenance and asset-production metadata.",
+  "additionalProperties": false
 }

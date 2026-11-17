@@ -1,6 +1,6 @@
 # Content Data
 
-Static data loaded by the engine at runtime (no LLM at runtime). Built by the pipeline in `scripts/` and checked by `scripts/validate/validate_data.py`. Resolves the layout question `OP-DATA-09` as a proposal: JSON / JSON Lines under `data/`, schemas in `data/schemas/`.
+Static data loaded by the engine at runtime (no LLM at runtime). Built by the pipeline in `scripts/` and checked by `scripts/validate/validate_data.py`. Formats follow `OP-DATA-09` (JSON, JSONL, JSON Schema). The layout below is confirmed (`OP-DATA-10`). Content dataset version: see `manifests/content_manifest.json` (`content_version`).
 
 ```
 data/
@@ -29,7 +29,7 @@ The committed data was built from the raw cache collected on 2026-11-17. Because
 | Added `manifests/flip/` | Holds the prepared local-LLM inputs and project config referenced by `flip2_jobs.json`. |
 | `flip2_jobs.json` targets node `flip1` | Flip-2 runs no LLM under the farm's policy; the file keeps the requested name and explains this. |
 | Scripts grouped as `scripts/corpus`, `scripts/economy`, `scripts/news`, `scripts/flip`, `scripts/validate`, `scripts/reports` | One folder per pipeline stage. |
-| Added `country_markets.json` field `available_from_tier` | Lets an early country start trading a good only when a later country unlocks, so no good is ever open in a single market. |
+| Added `country_markets.json` field `available_from_tier` | Confirmed rule `OP-GAME-12` (GAME_SPEC §2.1): an early country starts trading a good only when a later country unlocks, so no good is ever open in a single market. |
 | `reports/validation_results.json` | Machine-readable output of the validator, rendered into `DATA_VALIDATION_REPORT.md`. |
 
 Values in `economy/` and the episode effect rates are game estimates proposed for Balance Lab. They do not resolve the open parameters in `docs/OPEN_PARAMETERS.md`.

@@ -70,7 +70,7 @@ P_local[i,c,t] = P[i,t] × K[i,c,t]
 ```
 
 - `K` is defined **per (country, commodity) pair** (resolves `OP-ECON-05`). It is not a single multiplier applied to a whole country. A country can be cheap for one commodity and expensive for another.
-- `K[i,c,t]` exists only where country `c` trades commodity `i`.
+- `K[i,c,t]` exists only where country `c` trades commodity `i` and that market is open on day `t` (country active and `available_from_tier` reached; GAME_SPEC §2.1, resolves `OP-GAME-12`).
 - Each pair has a base value `K0[i,c]` derived from that country's production / import profile for that commodity (producers tend lower, importers tend higher).
 - `K[i,c,t]` may vary day to day within a limited range around its base.
 - The reference price bounds (§4) apply to `P[i,t]`; local prices `P_local` are not separately clamped unless `OP-ECON-04` decides otherwise.
@@ -89,7 +89,7 @@ Q[i,c,t] = max(0, round(B[i,c] × (1 + u[i,c,t])))
 - Player sales increase the current country's `Q` by the quantity sold, for the rest of the day (resolves `OP-ECON-10`).
 - Player trades never change prices. Prices change only at the day-start update.
 - At the start of the next day, `Q` is regenerated from the formula above. Changes from player trades do not carry over.
-- Commodities not registered in a country have no inventory there and cannot be bought or sold there (resolves `OP-GAME-07`).
+- Commodities not registered in a country have no inventory there and cannot be bought or sold there (resolves `OP-GAME-07`). The same applies to a registered market that is not yet open (`OP-GAME-12`); no inventory is generated for it until it opens.
 - A registered commodity can be sold even when its available inventory is zero.
 
 Within a day, for a given (country, commodity):

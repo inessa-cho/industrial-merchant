@@ -242,6 +242,8 @@ def main():
         a.pop("_tok")
 
     # ---- frequency statistics ----
+    _log = json.loads((RAW / "collect_log.json").read_text()) if (RAW / "collect_log.json").exists() else {}
+    COLLECTED_ON = (max((r.get("finished_at") or "" for r in _log.get("runs", [_log])), default="") or "unknown")[:10]
     freq = {}
     for cid, (name, ind, _) in L.COMMODITIES.items():
         am = [a for a in arts if cid in a["mentioned_commodities"]]
@@ -270,7 +272,7 @@ def main():
     (OUT / "articles.jsonl").write_text("".join(json.dumps(a, ensure_ascii=False) + "\n" for a in arts))
     (OUT / "event_clusters.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in clusters))
     (OUT / "frequency_stats.json").write_text(json.dumps({
-        "generated_at": dt.date.today().isoformat(), "pipeline_stage": "Stage 3 - commodity extraction (frequency counts)",
+        "generated_at": COLLECTED_ON, "pipeline_stage": "Stage 3 - commodity extraction (frequency counts)",
         "counting_rule": "article_mentions counts headline or feed-snippet mentions after alias normalization; independent_event_count counts distinct event clusters.",
         "balancing_rule": "source_balanced_share = mean over outlets of (events from that outlet mentioning the commodity / all events from that outlet).",
         "commodities": dict(sorted(freq.items(), key=lambda kv: -kv[1]["source_balanced_share"])),
@@ -288,7 +290,7 @@ def main():
         if a["published_at"]:
             dates_by_src[a["source_id"]].append(a["published_at"][:10])
     manifest = {
-        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": max((r.get("finished_at") or "" for r in runs), default="") or None,  # last collection run, keeps rebuilds byte-identical
         "pipeline_stage": "Stages 1-2 - collection and deduplication",
         "collection_window": {"start": WINDOW_START.date().isoformat(), "end": WINDOW_END.date().isoformat(),
                               "note": "RSS feeds reach back only as far as each feed's own history/pagination; per-source coverage below."},

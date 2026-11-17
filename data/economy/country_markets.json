@@ -133,7 +133,7 @@
    "available_from_tier": 2,
    "base_stock": 30,
    "base_local_price": 171.0,
-   "note": "cell makers start buying once Lodestone opens"
+   "note": "cell makers start buying once Dalmora opens"
   },
   {
    "country_id": "A",
@@ -353,7 +353,7 @@
    "available_from_tier": 2,
    "base_stock": 72,
    "base_local_price": 138.0,
-   "note": "refines Lodestone ore"
+   "note": "refines Dalmora ore"
   },
   {
    "country_id": "B",
@@ -393,7 +393,7 @@
    "available_from_tier": 3,
    "base_stock": 72,
    "base_local_price": 152.0,
-   "note": "refines Straits ore"
+   "note": "refines Estovian ore"
   },
   {
    "country_id": "B",
@@ -703,7 +703,7 @@
    "available_from_tier": 3,
    "base_stock": 256,
    "base_local_price": 92.4,
-   "note": "coal exports start with the Straits trade"
+   "note": "coal exports start with the Estovia trade"
   },
   {
    "country_id": "D",
