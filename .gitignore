@@ -1,0 +1,38 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node / web
+node_modules/
+dist/
+build/
+.cache/
+
+# Game builds and exports
+releases/
+*.zip
+export/
+
+# Raw news collection (may contain copyrighted text; keep out of the repo)
+data/raw/
+
+# Logs
+*.log
