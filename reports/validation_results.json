@@ -259,7 +259,7 @@
    "detail": ""
   },
   {
-   "check": "episodes only affect commodities tradable in their tier",
+   "check": "OP-GAME-01/02: episodes only target commodities unlocked in their tier",
    "passed": true,
    "detail": ""
   },
@@ -329,7 +329,7 @@
    "detail": ""
   },
   {
-   "check": "fictional text names only countries active in the episode's tier",
+   "check": "OP-GAME-01/02: fictional text names only countries active in the episode's tier",
    "passed": true,
    "detail": ""
   },

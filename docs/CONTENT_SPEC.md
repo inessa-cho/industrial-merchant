@@ -77,7 +77,7 @@ Episodes are stored as **JSONL** in `data/news/episodes.jsonl`, one episode per 
 
 - The number of `direct_effects` entries must equal the tier's required count, with no commodity repeated.
 - The sign of `rate` must match `direction`.
-- Effects only target commodities open in at least two markets in that tier (GAME_SPEC §2.1).
+- Effects only target commodities unlocked in that tier, and text names only countries active in that tier (GAME_SPEC §2.2, `OP-GAME-01`). Violations reject the dataset (`OP-GAME-02`); nothing is repaired at runtime.
 - Supply-chain effects are **not** stored per episode; they are computed from `W` at runtime.
 - All rules are enforced by `scripts/validate/validate_data.py`.
 

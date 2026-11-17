@@ -18,7 +18,11 @@ This document describes how commodity, country, price, inventory, and supply-cha
 - Collect technology and economic news articles from major international outlets.
 - Record source, date, headline, and a short summary for each article. Do not store full copyrighted article text in the repository.
 
-Open: `OP-DATA-01` source list, `OP-DATA-02` collection period, `OP-DATA-03` collection method.
+Resolved (structural):
+
+- `OP-DATA-01` source list: [`data/corpus/source_registry.json`](../data/corpus/source_registry.json), the registry actually used, including the access policy and every excluded or unavailable outlet with its reason.
+- `OP-DATA-02` collection period: as recorded in [`data/corpus/collection_manifest.json`](../data/corpus/collection_manifest.json) (declared window 2026-01-01 to 2026-11-17; RSS runs reached back to 2026-05-17; kept records span 2026-01-02 to 2026-11-17).
+- `OP-DATA-03` collection method: the existing pipeline (`scripts/corpus/collect_rss.py`, `build_corpus.py`, `lexicon.py`): robots.txt-checked RSS and search-result metadata, relevance filtering, deduplication, event clustering and classification. Reports: `reports/NEWS_CORPUS_REPORT.md`.
 
 ### Stage 2 — Event deduplication
 

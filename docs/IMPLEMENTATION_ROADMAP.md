@@ -10,7 +10,7 @@ Phases are ordered by dependency. Only Phase 0 is in scope for repository initia
 
 ## Phase 1 — Research and data (complete, 2026-11-17)
 
-Delivered as content dataset v1.0.x (commits 29c82d1, 51a894e and the data-items resolution); `OP-DATA-04` to `OP-DATA-10` resolved. `OP-DATA-01` to `03` (source list, collection period, method) stay open; what was actually used is recorded in `data/corpus/source_registry.json` and `collection_manifest.json`.
+Delivered as content dataset v1.0.x (commits 29c82d1, 51a894e and the data-items resolution); all `OP-DATA-*` items resolved (`OP-DATA-01` to `03` adopt the recorded source registry, collection period and pipeline). Content dataset v1.0.1 is the initial production baseline.
 
 
 - News collection and event deduplication

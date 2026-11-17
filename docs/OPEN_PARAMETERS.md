@@ -13,8 +13,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 | ID | Item | Type |
 |---|---|---|
-| OP-GAME-01 | Can news target commodities of countries not yet active? | Design |
-| OP-GAME-02 | Behaviour when news targets a commodity sold in no active country | Design |
 | OP-GAME-04 | Starting country | Design |
 | OP-GAME-09 | How much of a news event's effect data (affected commodities, direction, size) is shown to the player | Design |
 | OP-GAME-11 | Save slots, autosave, and when saving is allowed | Design |
@@ -91,11 +89,7 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 ## Data and content
 
-| ID | Item | Type |
-|---|---|---|
-| OP-DATA-01 | News source list | Design |
-| OP-DATA-02 | News collection period | Design |
-| OP-DATA-03 | Collection method | Design |
+_No open items; all resolved (see **Resolved**)._
 
 ## Assets
 
@@ -167,4 +161,14 @@ All resolved 2026-11-17 by design decision of the project owner.
 | OP-CONTENT-03 | Baseline | Tier 1 may be one-directional; tiers 2-4 have at least one rising and one falling effect. The current per-commodity up/down distribution is the starting point. | Yes: the minimum mix and the direction of individual effects | CONTENT_SPEC §3, `initial_parameters.json` `news.min_effects_per_direction_by_tier` |
 
 Baseline numeric limits used by the validator (K spread, share cap, minimum open markets, rate ranges, ripple cap) live in `data/economy/initial_parameters.json`, so Balance Lab can change them without code changes. OP-BAL-01 to 05 stay open.
+
+### Resolved 2026-11-17, fourth batch: corpus provenance and news targeting (content dataset v1.0.1 accepted as the initial production baseline)
+
+| ID | Kind | Decision | Balance Lab may tune | Spec / data |
+|---|---|---|---|---|
+| OP-DATA-01 | Structural | The source list is the registry actually used for the finalized corpus: `data/corpus/source_registry.json` (31 direct RSS sources, 3 search-metadata-only outlets, 8 excluded and 1 unavailable outlet, each with its access reason). | No | DATA_PIPELINE Stage 1 |
+| OP-DATA-02 | Structural | The collection period is the one recorded in `data/corpus/collection_manifest.json`: declared window 2026-01-01 to 2026-11-17; RSS collection runs on 2026-11-17 reached back to 2026-05-17; kept records span 2026-01-02 to 2026-11-17 (per-source coverage in the manifest). | No | DATA_PIPELINE Stage 1 |
+| OP-DATA-03 | Structural | The collection method is the existing pipeline: robots.txt-checked RSS metadata plus search-result metadata (`scripts/corpus/collect_rss.py`), relevance filtering, deduplication, event clustering and classification (`build_corpus.py`, `lexicon.py`), reproducible with `scripts/run_pipeline.sh`. | No | DATA_PIPELINE Stages 1-3 |
+| OP-GAME-01 | Structural | News may directly target only commodities unlocked in the current tier (`unlock_tier` <= episode tier). Country-specific events may refer only to countries active in that tier. An unlocked commodity stays eligible even if it is also registered in a country that has not unlocked yet. | No | GAME_SPEC §2.2, CONTENT_SPEC §3 |
+| OP-GAME-02 | Structural | Episodes that break the OP-GAME-01 rules are rejected by dataset validation (`validate_data.py`) and by the engine's data loader. Invalid targets are never repaired, dropped or substituted at runtime. | No | GAME_SPEC §2.2, ECONOMIC_ALGORITHM §7 |
 

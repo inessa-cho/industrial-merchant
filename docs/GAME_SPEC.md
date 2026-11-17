@@ -35,7 +35,12 @@ This document defines the rules of Industrial Merchant. Numeric values that are 
 - A commodity's unlock tier is the first tier in which at least two of its markets are open. No market for it opens earlier, so the player never holds a good that can be bought but sold nowhere else.
 - On Day 60 every registered market is open, so `T(i)` for final valuation is the full registered list.
 
-Open: `OP-GAME-01` (whether a newly unlocked country's commodities can be the target of news before that country is active), `OP-GAME-02` (behaviour when news targets a commodity not sold in any active country).
+### 2.2 News Targeting (Confirmed, resolves `OP-GAME-01`, `OP-GAME-02`)
+
+- A news episode may directly target only commodities unlocked in its tier (the commodity's unlock tier, §2.1, is at most the episode's tier).
+- Country-specific events may refer only to countries active in that tier.
+- An unlocked commodity remains eligible even if it is also registered in a country that has not unlocked yet. Only its open markets show the price change to the player; the reference price `P[i,t]` moves for all markets.
+- Episodes that break these rules are rejected during dataset validation and when the engine loads content data. The engine never repairs, drops or substitutes an invalid target at runtime.
 
 ## 3. Daily Cycle (Confirmed)
 

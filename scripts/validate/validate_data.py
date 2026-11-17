@@ -202,7 +202,7 @@ def main():
     check("episode commodity references valid", not bad_ref, ", ".join(bad_ref))
     bad_unlock = [f"{e['episode_id']}:{d['commodity_id']}" for e in eps for d in e["direct_effects"]
                   if d["commodity_id"] in C and C[d["commodity_id"]]["unlock_tier"] > e["tier"]]
-    check("episodes only affect commodities tradable in their tier", not bad_unlock, ", ".join(bad_unlock))
+    check("OP-GAME-01/02: episodes only target commodities unlocked in their tier", not bad_unlock, ", ".join(bad_unlock))
     bad_sign = [f"{e['episode_id']}:{d['commodity_id']}" for e in eps for d in e["direct_effects"]
                 if (d["direction"] == "up") != (d["rate"] > 0) or d["rate"] == 0]
     check("effect direction matches rate sign", not bad_sign, ", ".join(bad_sign))
@@ -261,7 +261,7 @@ def main():
         for n, t in list(names.items()) + [(k, names[v]) for k, v in short.items()]:
             if t > e["tier"] and re.search(r"\b" + re.escape(n) + r"\b", text):
                 locked.append(f"{e['episode_id']}:{n}")
-    check("fictional text names only countries active in the episode's tier", not locked, ", ".join(locked))
+    check("OP-GAME-01/02: fictional text names only countries active in the episode's tier", not locked, ", ".join(locked))
     expected_names = {"A": "Arvenia", "B": "Belvaria", "C": "Corvantis", "D": "Dalmora", "E": "Estovia", "F": "Feronica"}
     bad_art = [e["episode_id"] for e in eps if re.search(r"\b[Aa] (Arvenia|Estovia)", e["fictional_headline"] + " " + " ".join(e["fictional_body"]))]
     check("article 'an' before vowel-initial country names", not bad_art, ", ".join(bad_art))

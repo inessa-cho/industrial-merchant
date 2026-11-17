@@ -105,6 +105,7 @@ Open: `OP-ECON-09` distribution and range of `u`, `OP-ECON-11` whether news affe
 The engine and data pipeline must reject or flag:
 
 - News effects or supply-chain edges that reference non-existent commodities
+- News effects that target a commodity not unlocked in the episode's tier, or episode text naming a country not active in that tier (GAME_SPEC §2.2, resolves `OP-GAME-02`). Content data with such an episode is rejected at load; there is no runtime repair or substitution
 - `W` values outside the configured range, or `W[i,i] ≠ 0`
 - Multipliers where `1 + d + s + r ≤ 0`
 - Single-day price changes beyond a configured sanity threshold (`OP-ECON-12`)

@@ -79,7 +79,7 @@ Generated from `reports/validation_results.json`, written by `python3 scripts/va
 | PASS | direct effect counts 3/4/5/6 per tier |  |
 | PASS | no commodity repeated within an episode |  |
 | PASS | episode commodity references valid |  |
-| PASS | episodes only affect commodities tradable in their tier |  |
+| PASS | OP-GAME-01/02: episodes only target commodities unlocked in their tier |  |
 | PASS | effect direction matches rate sign |  |
 | PASS | effect magnitudes within tier range |  |
 | PASS | episodes meet the per-tier minimum of up and down effects |  |
@@ -93,7 +93,7 @@ Generated from `reports/validation_results.json`, written by `python3 scripts/va
 | PASS | image filenames unique |  |
 | PASS | image filename matches episode id |  |
 | PASS | fictional text names no real countries, companies or people (spot list) |  |
-| PASS | fictional text names only countries active in the episode's tier |  |
+| PASS | OP-GAME-01/02: fictional text names only countries active in the episode's tier |  |
 | PASS | article 'an' before vowel-initial country names |  |
 | PASS | country names match the confirmed list |  |
 | PASS | no retired country names in economy, news or manifest data |  |
