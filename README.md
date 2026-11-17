@@ -45,7 +45,7 @@ The lab repositories reference a specific engine version or Git commit of this r
 | Document | Contents |
 |---|---|
 | [GAME_SPEC.md](docs/GAME_SPEC.md) | Rules of play, progression, business systems, personal assets, final scoring |
-| [ECONOMIC_ALGORITHM.md](docs/ECONOMIC_ALGORITHM.md) | Price, supply-chain, market coefficient, inventory, and RNG model |
+| [ECONOMIC_ALGORITHM.md](docs/ECONOMIC_ALGORITHM.md) | Price, supply-chain, market coefficient, inventory, observation, valuation, and RNG model |
 | [DATA_PIPELINE.md](docs/DATA_PIPELINE.md) | How commodities, countries, prices, and supply-chain weights are derived from news |
 | [CONTENT_SPEC.md](docs/CONTENT_SPEC.md) | News episode format and structured effect data |
 | [ASSET_SPEC.md](docs/ASSET_SPEC.md) | Pixel art and image asset requirements |

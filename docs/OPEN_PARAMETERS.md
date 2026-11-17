@@ -10,13 +10,12 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 |---|---|---|
 | OP-GAME-01 | Can news target commodities of countries not yet active? | Design |
 | OP-GAME-02 | Behaviour when news targets a commodity sold in no active country | Design |
-| OP-GAME-03 | Does Day 1 start at base prices or after Day 1 news is applied? | Blocking |
 | OP-GAME-04 | Starting country | Design |
 | OP-GAME-05 | Can the player act on Day 60 before evaluation? (assumed yes) | Blocking |
 | OP-GAME-06 | Cargo capacity in plain units or per-commodity volume weights | Blocking |
 | OP-GAME-07 | Can a commodity be sold in a country that does not list it? | Blocking |
-| OP-GAME-08 | Can the player see prices / inventory of countries other than the current one? | Blocking |
 | OP-GAME-09 | How much of a news event's effect data (affected commodities, direction, size) is shown to the player | Design |
+| OP-GAME-10 | Save/load rules, and preventing rerolls of revealed random values by reloading | Design |
 
 ## Economy
 
@@ -26,12 +25,10 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-ECON-02 | Allowed range of supply-chain weights `W` | Balance |
 | OP-ECON-03 | Max outgoing supply-chain edges per commodity | Design |
 | OP-ECON-04 | Price bound multipliers `L`, `U`; global or per commodity | Balance |
-| OP-ECON-05 | Market coefficient `K` per country or per (country, commodity) | Blocking |
 | OP-ECON-06 | Base `K` values | Balance |
 | OP-ECON-07 | Daily `K` variation range and process | Balance |
 | OP-ECON-08 | Price rounding rule | Design |
 | OP-ECON-09 | Inventory variation `u` distribution and range | Balance |
-| OP-ECON-10 | Effect of player sales on market inventory (and price, if any) | Blocking |
 | OP-ECON-11 | Does news affect inventory as well as price? | Design |
 | OP-ECON-12 | Single-day price change sanity threshold | Balance |
 | OP-ECON-13 | RNG algorithm and sub-stream design | Blocking |
@@ -74,8 +71,6 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 | OP-HOUSE-01 | Tiers and prices | Balance |
 | OP-HOUSE-02 | Upgrade treatment of current house | Design |
 | OP-HOUSE-03 | Distribution within the ±20% range | Balance |
-| OP-HOUSE-04 | When the sale value is drawn; visible before committing? | Blocking |
-| OP-HOUSE-05 | Final evaluation reuses a drawn value or draws new | Blocking |
 | OP-HOUSE-06 | Anti-exploit mechanism for repeated buy/sell | Balance |
 
 ## Car
@@ -90,9 +85,9 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 | ID | Item | Type |
 |---|---|---|
-| OP-EVAL-01 | Price basis for final cargo valuation | Blocking |
 | OP-EVAL-02 | Starting cash | Balance |
 | OP-EVAL-03 | Win / rank thresholds or leaderboard | Design |
+| OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean | Balance |
 
 ## Data and content
 
@@ -132,4 +127,14 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 ## Resolved
 
-_None yet._
+All resolved 2026-11-17 by design decision of the project owner.
+
+| ID | Decision | Spec |
+|---|---|---|
+| OP-GAME-03 | Day 1 starts from initial base prices `P0`; Day 1 news, supply-chain, and random effects are applied before the player trades. | GAME_SPEC §3, ECONOMIC_ALGORITHM §2.1 |
+| OP-GAME-08 | No remote viewing of other countries' current prices or inventory; the player must travel there. Previously observed prices may be retained, labelled with the observation day. Standard agents obey the same constraint. | GAME_SPEC §3.1, §6; ECONOMIC_ALGORITHM §9 |
+| OP-ECON-05 | Market coefficients are defined per (country, commodity) pair, not one multiplier per country. | ECONOMIC_ALGORITHM §5 |
+| OP-ECON-10 | Player sales increase the current country's available inventory by the quantity sold. Inventory is regenerated at the start of the next day. | GAME_SPEC §5, ECONOMIC_ALGORITHM §6 |
+| OP-HOUSE-04 | Resale value is determined once when the player commits to selling, by a seeded adjustment in [−20%, +20%] of purchase price. No cancel or reroll after reveal. | GAME_SPEC §8.1 |
+| OP-HOUSE-05 | Final house valuation uses a single seeded adjustment in [−20%, +20%], drawn once and stored. Reopening the final report never rerolls it. | GAME_SPEC §8.1 |
+| OP-EVAL-01 | Cargo is valued at the unweighted arithmetic mean of Day 60 local prices across all countries that normally trade each commodity (zero-inventory markets included, non-trading countries excluded), times remaining quantity, summed. Not based on current country, max, or min price. No forced liquidation. | GAME_SPEC §9.1, ECONOMIC_ALGORITHM §10 |

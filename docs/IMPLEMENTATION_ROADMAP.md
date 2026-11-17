@@ -18,14 +18,15 @@ Phases are ordered by dependency. Only Phase 0 is in scope for repository initia
 
 ## Phase 2 — Rule freeze for engine
 
-Resolve the open items that block engine implementation:
+Resolved on 2026-11-17: `OP-ECON-10`, `OP-GAME-03`, `OP-EVAL-01`, `OP-GAME-08`, `OP-HOUSE-04`, `OP-HOUSE-05`, `OP-ECON-05` (see the Resolved section of [OPEN_PARAMETERS.md](OPEN_PARAMETERS.md)).
 
-- `OP-ECON-10` market inventory effect of player sales
-- `OP-GAME-03` Day 1 price state
+Still blocking engine implementation:
+
+- `OP-GAME-05` whether the player acts on Day 60 before evaluation
 - `OP-GAME-06` cargo capacity model
-- `OP-EVAL-01` final cargo valuation price basis
-- `OP-HOUSE-04`, `OP-HOUSE-05` house valuation timing
-- `OP-ECON-05` market coefficient granularity
+- `OP-GAME-07` selling a commodity in a country that does not list it
+- `OP-ECON-13` RNG algorithm and sub-stream design
+- `OP-DATA-09` data file format and layout
 - `OP-REPO-01` lab pinning mechanism
 
 ## Phase 3 — Headless engine

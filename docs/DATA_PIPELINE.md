@@ -44,6 +44,8 @@ Open: `OP-DATA-06` unit per commodity.
 - Design six fictional countries A–F.
 - Assign each country a set of commodities it sells, and market characteristics (producer, importer, hub) based on real-world specialization patterns.
 - Countries D, E, F unlock later in the game; their profiles should add new trading opportunities when they appear.
+- Set a base market coefficient `K0[i,c]` for **each (country, commodity) pair** the country trades, not one value per country. A country can be a cheap producer of one commodity and an expensive importer of another.
+- Every commodity must be traded in at least one country. The set of trading countries `T(i)` also defines which Day 60 prices enter final cargo valuation.
 
 Open: `OP-DATA-07` country names and themes, `OP-DATA-08` commodity-to-country assignment.
 

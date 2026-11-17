@@ -26,6 +26,7 @@ This document defines the rules of Industrial Merchant. Numeric values that are 
 - One news event occurs per day; 60 news events in total.
 - News events are shuffled randomly **within** each difficulty band (days 1–30, 31–40, 41–50, 51–60). Events never move between bands.
 - The shuffle is seed-based and reproducible.
+- Day 60 is the last day with all six countries active, so every commodity's full set of trading countries is active at final evaluation.
 
 Open: `OP-GAME-01` (whether a newly unlocked country's commodities can be the target of news before that country is active), `OP-GAME-02` (behaviour when news targets a commodity not sold in any active country).
 
@@ -36,6 +37,8 @@ At the **start of each day**, exactly once:
 1. The day's news event is revealed.
 2. Prices are updated (direct news effect, supply-chain effect, random drift, country market coefficients).
 3. A fresh market inventory is generated for every active country.
+
+**Day 1 (Confirmed, resolves `OP-GAME-03`):** the game starts from the initial base prices `P0`. Before the player can trade, Day 1's news effects, supply-chain effects, and random variation are applied to `P0`, exactly as on every other day. The player never trades at raw `P0`.
 
 During the day, the player may freely:
 
@@ -53,7 +56,14 @@ Rules for movement:
 - Prices do **not** change during the day; travelling does not trigger a price update.
 - Market inventory does **not** reset when revisiting a country on the same day.
 
-Open: `OP-GAME-03` (whether Day 1 starts from base prices or from prices already updated by Day 1 news), `OP-GAME-04` (starting country), `OP-GAME-05` (whether the player may act on Day 60 before final evaluation — assumed yes, to be confirmed).
+### 3.1 Market Visibility (Confirmed, resolves `OP-GAME-08`)
+
+- The player sees current prices and inventory **only for the country they are in**. There is no remote viewing of other countries' current markets.
+- To observe a country's current market, the player must travel there. Arriving in a country (including being in a country at the start of the day) counts as observing it for that day.
+- Previously observed prices may be kept as historical information. Every retained price is clearly labelled with the **day it was observed**. Stale observations are never presented as current.
+- Standard (non-oracle) agents in the labs follow exactly the same constraint.
+
+Open: `OP-GAME-04` (starting country), `OP-GAME-05` (whether the player may act on Day 60 before final evaluation — assumed yes, to be confirmed).
 
 ## 4. Player State (Confirmed)
 
@@ -79,17 +89,20 @@ The player manages:
 **Selling** is limited by the quantity of that commodity held in cargo.
 
 - Buying reduces the local market inventory.
+- Selling **increases** the current country's available market inventory by the quantity sold (resolves `OP-ECON-10`). Sold units can be bought back later the same day.
+- Neither buying nor selling changes prices; prices change only at the start of a day.
+- Market inventory is regenerated at the start of the next day; inventory changes from player trades do not carry over.
 - Average purchase price is tracked per commodity and updated on each purchase.
-- How player **sales** affect local market inventory is undecided: `OP-ECON-10`. This must be fixed before engine implementation.
 
-Open: `OP-GAME-06` (cargo capacity measured in units, or weighted by a per-commodity volume), `OP-GAME-07` (whether a commodity can be sold in a country that does not list it for sale), `OP-GAME-08` (whether other countries' prices and inventory are visible without travelling), `OP-GAME-09` (how much of a news event's effect data is shown to the player).
+Open: `OP-GAME-06` (cargo capacity measured in units, or weighted by a per-commodity volume), `OP-GAME-07` (whether a commodity can be sold in a country that does not list it for sale), `OP-GAME-09` (how much of a news event's effect data is shown to the player).
 
 ## 6. UI (Confirmed)
 
 - The default trading screen shows: current market price, local inventory, held cargo, and average purchase price.
 - Price graphs are **not** shown permanently on the main screen.
 - Clicking a commodity opens a popup with that commodity's price history graph.
-- The engine stores full price history internally.
+- The popup shows only prices the player has actually observed, per country, each labelled with its observation day (follows from §3.1). It never reveals unobserved prices.
+- The engine stores full price history internally, for the labs and for final evaluation; this full history is not shown to the player.
 
 ## 7. Business Systems
 
@@ -129,12 +142,21 @@ Personal assets are **not** an intended source of profit. They are a way to spen
 
 - Houses are bought and upgraded by tier.
 - Houses can be sold.
-- Sale price is a random value between **−20% and +20%** of the original purchase price.
 - No separate real-estate economy, no rental income, no link to industrial news.
 - Repeated buying and selling must not become a viable profit strategy.
-- At final evaluation, house value is also a value in the **±20%** range of purchase price.
 
-Open: `OP-HOUSE-01` tiers and prices, `OP-HOUSE-02` how upgrading treats the current house, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-04` when the sale value is drawn and whether the player sees it before committing, `OP-HOUSE-05` whether final evaluation reuses a previously drawn value or draws a new one, `OP-HOUSE-06` anti-exploit mechanism (to be validated in Balance Lab).
+**Resale (resolves `OP-HOUSE-04`):**
+
+- The resale value is determined **once**, at the moment the player commits to selling, as the original purchase price multiplied by `(1 + a)`, where `a` is a seeded random adjustment in **[−20%, +20%]**.
+- The player commits without knowing `a`. After the value is revealed, the sale cannot be cancelled or rerolled.
+
+**Final valuation (resolves `OP-HOUSE-05`):**
+
+- The house held at the end of Day 60 is valued at its original purchase price multiplied by `(1 + a_final)`, where `a_final` is a **single** seeded random adjustment in the same **[−20%, +20%]** range.
+- `a_final` is drawn once and stored. Reopening or re-rendering the final report shows the same value and never rerolls it.
+- If no house is held, `V_house = 0`.
+
+Open: `OP-HOUSE-01` tiers and prices, `OP-HOUSE-02` how upgrading treats the current house, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-06` anti-exploit validation (Balance Lab), `OP-GAME-10` save/load rules (affects whether a value can be rerolled by reloading).
 
 ### 8.2 Automobile (Confirmed rules)
 
@@ -155,16 +177,33 @@ N = C + V_cargo + V_house + V_car + V_ship − D
 | Term | Meaning |
 |---|---|
 | `C` | Cash held |
-| `V_cargo` | Held cargo valued at final-day market prices |
-| `V_house` | House value within ±20% of purchase price |
+| `V_cargo` | Cargo valuation (§9.1) |
+| `V_house` | House valuation (§8.1) |
 | `V_car` | Depreciated car value |
 | `V_ship` | Depreciated ship value |
-| `D` | Unpaid debt plus accrued interest |
+| `D` | Outstanding debt, including accrued interest |
 
-- Held cargo is **not** force-sold. Only its valuation is added.
+### 9.1 Cargo Valuation (Confirmed, resolves `OP-EVAL-01`)
 
-Open: `OP-EVAL-01` which country's price is used for `V_cargo` (current country, best active country, or an average), `OP-EVAL-02` starting cash, `OP-EVAL-03` win/rank thresholds or leaderboard, if any.
+Remaining cargo is valued independently of the player's final country.
+
+```
+T(i)      = set of countries where commodity i is normally traded
+Pbar[i]   = (1 / |T(i)|) × Σ_{c ∈ T(i)} P_local[i,c,60]
+V_cargo   = Σ_i  q_i × Pbar[i]
+```
+
+where `q_i` is the player's remaining quantity of commodity `i`.
+
+- "Normally traded" means the country lists the commodity in its market (country commodity assignment, `OP-DATA-08`). Countries that do not trade the commodity are excluded.
+- A country's Day 60 price is included even if its available inventory is zero.
+- Simple arithmetic mean: no weighting by inventory or production volume.
+- The player's current country, the maximum price, and the minimum price are **not** used as the valuation basis.
+- Cargo is **not** force-sold. Only its valuation is added.
+- Final evaluation is a scoring step, not an observation: it uses Day 60 prices of all trading countries regardless of which the player has visited.
+
+Open: `OP-EVAL-02` starting cash, `OP-EVAL-03` win/rank thresholds or leaderboard, if any, `OP-EVAL-04` Day-60 buy-and-hold valuation gap (buying below the mean on Day 60 and holding is valued at the mean; Balance Lab must measure whether this matters).
 
 ## 10. Reproducibility (Confirmed)
 
-Every random element (news order, price drift, market coefficients, inventory, transport accidents, house values) is driven by a reproducible seed.
+Every random element (news order, price drift, market coefficients, inventory, transport accidents, house values) is driven by a reproducible seed. Once a random outcome has been revealed to the player (e.g. a house resale value), it is fixed and is not redrawn.
