@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17",
+  "pipeline_stage": "Stages 6-8 - initial parameters (proposal)",
+  "status": "PROPOSED. These are starting values for Balance Lab, not resolved open parameters. OPEN_PARAMETERS.md items stay open until Balance Lab or a design decision resolves them.",
+  "hand_adjusted": true,
+  "price_model": {
+    "open_parameter_refs": [
+      "OP-ECON-01",
+      "OP-ECON-04",
+      "OP-ECON-08",
+      "OP-ECON-12"
+    ],
+    "random_drift_r": {
+      "distribution": "truncated_normal",
+      "mean": 0.0,
+      "sd": 0.012,
+      "bounds": [
+        -0.03,
+        0.03
+      ]
+    },
+    "price_bounds_multiplier": {
+      "L": 0.4,
+      "U": 2.6,
+      "scope": "global"
+    },
+    "single_day_change_sanity_threshold": 0.45,
+    "rounding": "local price rounded to the nearest whole credit; prices below 100 credits rounded to 0.1"
+  },
+  "market_coefficient": {
+    "open_parameter_refs": [
+      "OP-ECON-05",
+      "OP-ECON-06",
+      "OP-ECON-07"
+    ],
+    "granularity": "per (country, commodity) - see country_markets.json base_k",
+    "role_base_k_guide": {
+      "producer": [
+        0.78,
+        0.88
+      ],
+      "exporter_hub": [
+        0.88,
+        0.96
+      ],
+      "balanced": [
+        0.96,
+        1.04
+      ],
+      "importer": [
+        1.06,
+        1.16
+      ],
+      "scarce_importer": [
+        1.17,
+        1.3
+      ]
+    },
+    "daily_variation": {
+      "process": "bounded_random_walk_around_base",
+      "step_sd": 0.015,
+      "max_deviation_from_base": 0.06
+    }
+  },
+  "inventory": {
+    "open_parameter_refs": [
+      "OP-ECON-09"
+    ],
+    "u_distribution": {
+      "distribution": "uniform",
+      "bounds": [
+        -0.3,
+        0.3
+      ]
+    },
+    "role_stock_multiplier_guide": {
+      "producer": 1.6,
+      "exporter_hub": 1.2,
+      "balanced": 0.9,
+      "importer": 0.5,
+      "scarce_importer": 0.25
+    }
+  },
+  "supply_chain": {
+    "open_parameter_refs": [
+      "OP-ECON-02",
+      "OP-ECON-03"
+    ],
+    "weight_range": [
+      -0.35,
+      0.35
+    ],
+    "max_outgoing_edges": 5,
+    "max_total_abs_incoming_weight": 0.9,
+    "max_ripple_per_episode": 0.15,
+    "propagation_steps": 1,
+    "sign_convention": "positive weight: target moves in the same direction as the source's direct effect (inputs, energy, bottlenecks, substitutes, shared demand drivers); negative weight only for complement_demand_drag (a dearer complement cools demand for the target)"
+  },
+  "news": {
+    "open_parameter_refs": [
+      "OP-CONTENT-01",
+      "OP-CONTENT-02",
+      "OP-CONTENT-03"
+    ],
+    "direct_rate_range_by_tier": {
+      "1": [
+        0.05,
+        0.18
+      ],
+      "2": [
+        0.05,
+        0.22
+      ],
+      "3": [
+        0.05,
+        0.25
+      ],
+      "4": [
+        0.05,
+        0.28
+      ]
+    },
+    "effects_target_active_commodities_only": true,
+    "min_mixed_directions": "tier 1: may be one-directional; tiers 2-4: at least one up and one down effect"
+  }
+}

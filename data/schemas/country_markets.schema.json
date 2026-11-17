@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "country_markets.json",
+  "type": "object",
+  "required": [
+    "markets"
+  ],
+  "properties": {
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "country_id",
+          "commodity_id",
+          "role",
+          "base_k",
+          "base_stock",
+          "available_from_tier"
+        ],
+        "properties": {
+          "country_id": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          "commodity_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "role": {
+            "enum": [
+              "producer",
+              "exporter_hub",
+              "balanced",
+              "importer",
+              "scarce_importer"
+            ]
+          },
+          "base_k": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "base_stock": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string"
+          },
+          "available_from_tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "base_local_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

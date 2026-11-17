@@ -1,0 +1,1099 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-11-17",
+ "hand_adjusted": true,
+ "pipeline_stage": "Stages 5-7 - market coefficients and base inventory",
+ "formulas": {
+  "base_stock": "round(commodity.estimated_base_stock x role multiplier)",
+  "role_multipliers": {
+   "producer": 1.6,
+   "exporter_hub": 1.2,
+   "balanced": 0.9,
+   "importer": 0.5,
+   "scarce_importer": 0.25
+  },
+  "base_local_price": "commodity.estimated_base_price x base_k (illustrative; engine applies K to P[i,t])"
+ },
+ "markets": [
+  {
+   "country_id": "A",
+   "commodity_id": "ai_accelerators",
+   "role": "exporter_hub",
+   "base_k": 0.9,
+   "available_from_tier": 1,
+   "base_stock": 48,
+   "base_local_price": 216.0,
+   "note": "accelerators are fabbed and packaged here"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "ai_servers",
+   "role": "exporter_hub",
+   "base_k": 0.91,
+   "available_from_tier": 1,
+   "base_stock": 29,
+   "base_local_price": 282.1,
+   "note": "ODM server assembly"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "battery_cells",
+   "role": "importer",
+   "base_k": 1.08,
+   "available_from_tier": 1,
+   "base_stock": 60,
+   "base_local_price": 77.8,
+   "note": ""
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "chipmaking_equipment",
+   "role": "scarce_importer",
+   "base_k": 1.2,
+   "available_from_tier": 4,
+   "base_stock": 2,
+   "base_local_price": 624.0,
+   "note": "fabs queue for tools"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "coal",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 3,
+   "base_stock": 80,
+   "base_local_price": 123.2,
+   "note": "coal-fired backup plants"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "copper",
+   "role": "importer",
+   "base_k": 1.13,
+   "available_from_tier": 1,
+   "base_stock": 45,
+   "base_local_price": 129.9,
+   "note": ""
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "crude_oil",
+   "role": "scarce_importer",
+   "base_k": 1.22,
+   "available_from_tier": 1,
+   "base_stock": 55,
+   "base_local_price": 107.4,
+   "note": "imports every barrel"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "display_panels",
+   "role": "producer",
+   "base_k": 0.82,
+   "available_from_tier": 1,
+   "base_stock": 320,
+   "base_local_price": 26.2,
+   "note": "OLED panel makers"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "electric_vehicles",
+   "role": "balanced",
+   "base_k": 0.99,
+   "available_from_tier": 1,
+   "base_stock": 27,
+   "base_local_price": 346.5,
+   "note": "one national EV champion"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "industrial_robots",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 1,
+   "base_stock": 42,
+   "base_local_price": 184.0,
+   "note": "highest robot density in the world"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "laptops_pcs",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 1,
+   "base_stock": 72,
+   "base_local_price": 140.0,
+   "note": ""
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "lithium",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 2,
+   "base_stock": 30,
+   "base_local_price": 171.0,
+   "note": "cell makers start buying once Lodestone opens"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "lng",
+   "role": "scarce_importer",
+   "base_k": 1.24,
+   "available_from_tier": 1,
+   "base_stock": 30,
+   "base_local_price": 148.8,
+   "note": "imports every molecule"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "logic_chips",
+   "role": "producer",
+   "base_k": 0.83,
+   "available_from_tier": 1,
+   "base_stock": 416,
+   "base_local_price": 18.3,
+   "note": "foundry capital"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "memory_chips",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 1,
+   "base_stock": 240,
+   "base_local_price": 33.6,
+   "note": "home of the memory fabs"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "nickel",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 3,
+   "base_stock": 30,
+   "base_local_price": 179.2,
+   "note": ""
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "rare_earth_magnets",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 2,
+   "base_stock": 25,
+   "base_local_price": 97.7,
+   "note": ""
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "steel",
+   "role": "exporter_hub",
+   "base_k": 0.93,
+   "available_from_tier": 1,
+   "base_stock": 240,
+   "base_local_price": 69.8,
+   "note": "integrated mills"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "tungsten_antimony",
+   "role": "importer",
+   "base_k": 1.16,
+   "available_from_tier": 2,
+   "base_stock": 22,
+   "base_local_price": 67.3,
+   "note": "fabs need tungsten for contacts"
+  },
+  {
+   "country_id": "A",
+   "commodity_id": "wind_turbines",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 3,
+   "base_stock": 6,
+   "base_local_price": 418.0,
+   "note": "offshore wind build-out"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "ai_accelerators",
+   "role": "scarce_importer",
+   "base_k": 1.27,
+   "available_from_tier": 1,
+   "base_stock": 10,
+   "base_local_price": 304.8,
+   "note": "export controls keep accelerators scarce"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "ai_servers",
+   "role": "balanced",
+   "base_k": 1.02,
+   "available_from_tier": 1,
+   "base_stock": 22,
+   "base_local_price": 316.2,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "battery_cells",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 1,
+   "base_stock": 192,
+   "base_local_price": 56.2,
+   "note": "dominant cell maker"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "chipmaking_equipment",
+   "role": "scarce_importer",
+   "base_k": 1.28,
+   "available_from_tier": 4,
+   "base_stock": 2,
+   "base_local_price": 665.6,
+   "note": "tool imports restricted"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "coal",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 3,
+   "base_stock": 80,
+   "base_local_price": 121.0,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "construction_machinery",
+   "role": "exporter_hub",
+   "base_k": 0.9,
+   "available_from_tier": 4,
+   "base_stock": 24,
+   "base_local_price": 207.0,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "copper",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 1,
+   "base_stock": 45,
+   "base_local_price": 126.5,
+   "note": "smelters import concentrate"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "crude_oil",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 1,
+   "base_stock": 110,
+   "base_local_price": 98.6,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "display_panels",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 1,
+   "base_stock": 320,
+   "base_local_price": 25.6,
+   "note": "LCD capacity glut"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "electric_vehicles",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 1,
+   "base_stock": 48,
+   "base_local_price": 280.0,
+   "note": "price-war EV makers"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "humanoid_robots",
+   "role": "exporter_hub",
+   "base_k": 0.9,
+   "available_from_tier": 4,
+   "base_stock": 22,
+   "base_local_price": 108.0,
+   "note": "mass-produced humanoids"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "industrial_robots",
+   "role": "producer",
+   "base_k": 0.86,
+   "available_from_tier": 1,
+   "base_stock": 56,
+   "base_local_price": 172.0,
+   "note": "largest robot builder"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "laptops_pcs",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 1,
+   "base_stock": 128,
+   "base_local_price": 112.0,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "lithium",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 2,
+   "base_stock": 72,
+   "base_local_price": 138.0,
+   "note": "refines Lodestone ore"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "lng",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 1,
+   "base_stock": 60,
+   "base_local_price": 134.4,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "logic_chips",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 1,
+   "base_stock": 312,
+   "base_local_price": 20.2,
+   "note": "mature-node volume"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "memory_chips",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 1,
+   "base_stock": 135,
+   "base_local_price": 42.0,
+   "note": "assembly lines consume memory"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "nickel",
+   "role": "exporter_hub",
+   "base_k": 0.95,
+   "available_from_tier": 3,
+   "base_stock": 72,
+   "base_local_price": 152.0,
+   "note": "refines Straits ore"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "power_transformers",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 4,
+   "base_stock": 18,
+   "base_local_price": 368.0,
+   "note": ""
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "rare_earth_magnets",
+   "role": "exporter_hub",
+   "base_k": 0.9,
+   "available_from_tier": 2,
+   "base_stock": 60,
+   "base_local_price": 76.5,
+   "note": "magnet exports resume under licences"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "solar_panels",
+   "role": "producer",
+   "base_k": 0.76,
+   "available_from_tier": 1,
+   "base_stock": 256,
+   "base_local_price": 30.4,
+   "note": "module overcapacity"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "steel",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 1,
+   "base_stock": 320,
+   "base_local_price": 58.5,
+   "note": "half the world's steel"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "tungsten_antimony",
+   "role": "exporter_hub",
+   "base_k": 0.88,
+   "available_from_tier": 2,
+   "base_stock": 54,
+   "base_local_price": 51.0,
+   "note": "dominant refiner, licence-gated"
+  },
+  {
+   "country_id": "B",
+   "commodity_id": "wind_turbines",
+   "role": "exporter_hub",
+   "base_k": 0.88,
+   "available_from_tier": 3,
+   "base_stock": 14,
+   "base_local_price": 334.4,
+   "note": "giant turbine makers"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "ai_accelerators",
+   "role": "balanced",
+   "base_k": 0.99,
+   "available_from_tier": 1,
+   "base_stock": 36,
+   "base_local_price": 237.6,
+   "note": "designs the chips, does not fab them"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "ai_servers",
+   "role": "importer",
+   "base_k": 1.13,
+   "available_from_tier": 1,
+   "base_stock": 12,
+   "base_local_price": 350.3,
+   "note": "data-center build-out"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "battery_cells",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 1,
+   "base_stock": 60,
+   "base_local_price": 82.8,
+   "note": "grid storage boom, tariffs"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "chipmaking_equipment",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 4,
+   "base_stock": 9,
+   "base_local_price": 520.0,
+   "note": "domestic tool makers"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "coal",
+   "role": "producer",
+   "base_k": 0.86,
+   "available_from_tier": 3,
+   "base_stock": 256,
+   "base_local_price": 94.6,
+   "note": "coal export terminals"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "construction_machinery",
+   "role": "balanced",
+   "base_k": 0.98,
+   "available_from_tier": 4,
+   "base_stock": 18,
+   "base_local_price": 225.4,
+   "note": ""
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "copper",
+   "role": "producer",
+   "base_k": 0.88,
+   "available_from_tier": 1,
+   "base_stock": 144,
+   "base_local_price": 101.2,
+   "note": "domestic mines"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "crude_oil",
+   "role": "producer",
+   "base_k": 0.84,
+   "available_from_tier": 1,
+   "base_stock": 352,
+   "base_local_price": 73.9,
+   "note": "shale fields"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "display_panels",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 1,
+   "base_stock": 100,
+   "base_local_price": 36.5,
+   "note": ""
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "electric_vehicles",
+   "role": "importer",
+   "base_k": 1.16,
+   "available_from_tier": 1,
+   "base_stock": 15,
+   "base_local_price": 406.0,
+   "note": "tariff-walled"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "humanoid_robots",
+   "role": "importer",
+   "base_k": 1.18,
+   "available_from_tier": 4,
+   "base_stock": 9,
+   "base_local_price": 141.6,
+   "note": ""
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "industrial_robots",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 1,
+   "base_stock": 18,
+   "base_local_price": 224.0,
+   "note": "reshoring factories"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "laptops_pcs",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 1,
+   "base_stock": 40,
+   "base_local_price": 156.8,
+   "note": ""
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "lithium",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 2,
+   "base_stock": 54,
+   "base_local_price": 150.0,
+   "note": "small domestic output"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "lng",
+   "role": "producer",
+   "base_k": 0.82,
+   "available_from_tier": 1,
+   "base_stock": 192,
+   "base_local_price": 98.4,
+   "note": "export terminals"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "logic_chips",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 1,
+   "base_stock": 130,
+   "base_local_price": 24.2,
+   "note": ""
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "memory_chips",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 1,
+   "base_stock": 75,
+   "base_local_price": 47.0,
+   "note": "hyperscalers buy everything"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "power_transformers",
+   "role": "scarce_importer",
+   "base_k": 1.26,
+   "available_from_tier": 4,
+   "base_stock": 4,
+   "base_local_price": 504.0,
+   "note": "30-month lead times"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "rare_earth_magnets",
+   "role": "scarce_importer",
+   "base_k": 1.25,
+   "available_from_tier": 2,
+   "base_stock": 12,
+   "base_local_price": 106.2,
+   "note": "defense and EV demand"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "solar_panels",
+   "role": "scarce_importer",
+   "base_k": 1.22,
+   "available_from_tier": 1,
+   "base_stock": 40,
+   "base_local_price": 48.8,
+   "note": "tariffs on modules"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "steel",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 1,
+   "base_stock": 100,
+   "base_local_price": 86.2,
+   "note": "tariffs"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "tungsten_antimony",
+   "role": "scarce_importer",
+   "base_k": 1.24,
+   "available_from_tier": 2,
+   "base_stock": 11,
+   "base_local_price": 71.9,
+   "note": "defense stockpiling"
+  },
+  {
+   "country_id": "C",
+   "commodity_id": "wind_turbines",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 3,
+   "base_stock": 6,
+   "base_local_price": 433.2,
+   "note": ""
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "battery_cells",
+   "role": "balanced",
+   "base_k": 1.02,
+   "available_from_tier": 2,
+   "base_stock": 108,
+   "base_local_price": 73.4,
+   "note": "first local gigafactory"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "coal",
+   "role": "producer",
+   "base_k": 0.84,
+   "available_from_tier": 3,
+   "base_stock": 256,
+   "base_local_price": 92.4,
+   "note": "coal exports start with the Straits trade"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "construction_machinery",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 4,
+   "base_stock": 10,
+   "base_local_price": 264.5,
+   "note": "mine fleets"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "copper",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 2,
+   "base_stock": 144,
+   "base_local_price": 92.0,
+   "note": "copper belt"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "crude_oil",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 2,
+   "base_stock": 110,
+   "base_local_price": 100.3,
+   "note": "mining fleets run on diesel"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "electric_vehicles",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 2,
+   "base_stock": 15,
+   "base_local_price": 402.5,
+   "note": ""
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "laptops_pcs",
+   "role": "importer",
+   "base_k": 1.15,
+   "available_from_tier": 2,
+   "base_stock": 40,
+   "base_local_price": 161.0,
+   "note": ""
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "lithium",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 2,
+   "base_stock": 96,
+   "base_local_price": 117.0,
+   "note": "salt flats and spodumene"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "rare_earth_magnets",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 2,
+   "base_stock": 80,
+   "base_local_price": 68.0,
+   "note": "new magnet plants"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "solar_panels",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 2,
+   "base_stock": 80,
+   "base_local_price": 44.8,
+   "note": "mine-site solar"
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "steel",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 2,
+   "base_stock": 100,
+   "base_local_price": 82.5,
+   "note": ""
+  },
+  {
+   "country_id": "D",
+   "commodity_id": "tungsten_antimony",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 2,
+   "base_stock": 72,
+   "base_local_price": 45.2,
+   "note": "new tungsten and antimony mines"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "ai_servers",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 3,
+   "base_stock": 12,
+   "base_local_price": 353.4,
+   "note": "sovereign AI campuses"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "coal",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 3,
+   "base_stock": 256,
+   "base_local_price": 88.0,
+   "note": "coal jetties"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "construction_machinery",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 4,
+   "base_stock": 10,
+   "base_local_price": 257.6,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "copper",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 3,
+   "base_stock": 45,
+   "base_local_price": 126.5,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "crude_oil",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 3,
+   "base_stock": 264,
+   "base_local_price": 81.0,
+   "note": "storage and blending hub"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "display_panels",
+   "role": "exporter_hub",
+   "base_k": 0.92,
+   "available_from_tier": 3,
+   "base_stock": 240,
+   "base_local_price": 29.4,
+   "note": "module assembly"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "electric_vehicles",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 3,
+   "base_stock": 15,
+   "base_local_price": 392.0,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "lng",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 3,
+   "base_stock": 192,
+   "base_local_price": 96.0,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "logic_chips",
+   "role": "exporter_hub",
+   "base_k": 0.93,
+   "available_from_tier": 3,
+   "base_stock": 312,
+   "base_local_price": 20.5,
+   "note": "back-end packaging"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "nickel",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 3,
+   "base_stock": 96,
+   "base_local_price": 124.8,
+   "note": "laterite smelters"
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "power_transformers",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 4,
+   "base_stock": 8,
+   "base_local_price": 448.0,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "steel",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 3,
+   "base_stock": 180,
+   "base_local_price": 75.0,
+   "note": ""
+  },
+  {
+   "country_id": "E",
+   "commodity_id": "wind_turbines",
+   "role": "producer",
+   "base_k": 0.82,
+   "available_from_tier": 3,
+   "base_stock": 19,
+   "base_local_price": 311.6,
+   "note": "tower and blade factories"
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "battery_cells",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 4,
+   "base_stock": 60,
+   "base_local_price": 79.2,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "chipmaking_equipment",
+   "role": "producer",
+   "base_k": 0.78,
+   "available_from_tier": 4,
+   "base_stock": 16,
+   "base_local_price": 405.6,
+   "note": "lithography and etch tools"
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "coal",
+   "role": "importer",
+   "base_k": 1.08,
+   "available_from_tier": 4,
+   "base_stock": 80,
+   "base_local_price": 118.8,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "construction_machinery",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 4,
+   "base_stock": 32,
+   "base_local_price": 184.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "crude_oil",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 4,
+   "base_stock": 110,
+   "base_local_price": 98.6,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "electric_vehicles",
+   "role": "exporter_hub",
+   "base_k": 0.95,
+   "available_from_tier": 4,
+   "base_stock": 36,
+   "base_local_price": 332.5,
+   "note": "premium carmakers"
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "humanoid_robots",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 4,
+   "base_stock": 29,
+   "base_local_price": 96.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "industrial_robots",
+   "role": "producer",
+   "base_k": 0.8,
+   "available_from_tier": 4,
+   "base_stock": 56,
+   "base_local_price": 160.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "lng",
+   "role": "scarce_importer",
+   "base_k": 1.2,
+   "available_from_tier": 4,
+   "base_stock": 30,
+   "base_local_price": 144.0,
+   "note": "no domestic gas"
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "memory_chips",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 4,
+   "base_stock": 75,
+   "base_local_price": 46.2,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "nickel",
+   "role": "importer",
+   "base_k": 1.1,
+   "available_from_tier": 4,
+   "base_stock": 30,
+   "base_local_price": 176.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "power_transformers",
+   "role": "producer",
+   "base_k": 0.82,
+   "available_from_tier": 4,
+   "base_stock": 24,
+   "base_local_price": 328.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "rare_earth_magnets",
+   "role": "importer",
+   "base_k": 1.14,
+   "available_from_tier": 4,
+   "base_stock": 25,
+   "base_local_price": 96.9,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "steel",
+   "role": "balanced",
+   "base_k": 1.0,
+   "available_from_tier": 4,
+   "base_stock": 180,
+   "base_local_price": 75.0,
+   "note": ""
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "tungsten_antimony",
+   "role": "importer",
+   "base_k": 1.12,
+   "available_from_tier": 4,
+   "base_stock": 22,
+   "base_local_price": 65.0,
+   "note": "tool-steel and carbide makers"
+  },
+  {
+   "country_id": "F",
+   "commodity_id": "wind_turbines",
+   "role": "exporter_hub",
+   "base_k": 0.9,
+   "available_from_tier": 4,
+   "base_stock": 14,
+   "base_local_price": 342.0,
+   "note": "offshore wind pioneers"
+  }
+ ]
+}

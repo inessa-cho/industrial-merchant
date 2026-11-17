@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Stage 9: build data/news/*.json(l) and data/manifests/content_manifest.json from episode_source.py.
+
+Resolves each cited corpus record (article_id or URL) to its event cluster so every episode is
+traceable to collected headlines. Fails loudly if a citation is missing from the corpus.
+"""
+import datetime as dt, hashlib, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from episode_source import EPISODES  # noqa: E402
+
+BANDS = {1: ("1-30", 3), 2: ("31-40", 4), 3: ("41-50", 5), 4: ("51-60", 6)}
+STYLE = ("retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, "
+         "bold outlines, no real logos, no real people, no text other than short signs")
+
+
+def main():
+    arts = [json.loads(l) for l in (ROOT / "data/corpus/articles.jsonl").read_text().splitlines()]
+    by_id = {a["article_id"]: a for a in arts}
+    by_url = {a["url"]: a for a in arts}
+    clus = {c["event_cluster_id"]: c for c in map(json.loads, (ROOT / "data/corpus/event_clusters.jsonl").read_text().splitlines())}
+    out, missing = [], []
+    for e in EPISODES:
+        cited = []
+        for s in e["src"]:
+            a = by_id.get(s) or by_url.get(s)
+            if not a:
+                missing.append(f"{e['id']}: {s}")
+                continue
+            cited.append(a)
+        evts = list(dict.fromkeys(a["event_cluster_id"] for a in cited))
+        out.append({
+            "episode_id": e["id"], "tier": e["tier"], "days": BANDS[e["tier"]][0],
+            "source_event_ids": evts,
+            "source_article_ids": [a["article_id"] for a in cited],
+            "source_urls": [a["url"] for a in cited],
+            "source_refs": [{"outlet": a["source"], "published_at": a["published_at"], "headline": a["title"],
+                             "cluster_outlets": clus[a["event_cluster_id"]]["sources"]} for a in cited],
+            "factual_event_summary": e["fact"],
+            "fictional_headline": e["head"],
+            "fictional_body": e["body"],
+            "direct_effects": [{"commodity_id": c, "direction": "up" if r > 0 else "down", "rate": r} for c, r in e["fx"]],
+            "effect_rationale": e["why"] + " Rates are game estimates, not forecasts.",
+            "visual_concept": e["vis"],
+            "image_prompt_suggestion": f"{e['vis']} -- {STYLE}",
+            "image_asset_filename": f"{e['id']}.png",
+            "image_status": "pending_owner_midjourney",
+            "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+            "source_note": f"Inspired by {cited[0]['source']}, {(cited[0]['published_at'] or 'undated')[:10]}: {cited[0]['title']}" if cited else None,
+        })
+    if missing:
+        sys.exit("missing corpus citations:\n" + "\n".join(missing))
+    news = ROOT / "data/news"
+    news.mkdir(parents=True, exist_ok=True)
+    (news / "episodes.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out))
+    for t, (days, n) in BANDS.items():
+        (news / f"tier_{t}.json").write_text(json.dumps({"tier": t, "days": days, "direct_effects_per_episode": n,
+            "episode_count": sum(x["tier"] == t for x in out), "episodes": [x for x in out if x["tier"] == t]}, indent=1, ensure_ascii=False))
+
+    files = ["data/corpus/articles.jsonl", "data/corpus/event_clusters.jsonl", "data/corpus/source_registry.json",
+             "data/corpus/collection_manifest.json", "data/corpus/frequency_stats.json", "data/economy/commodity_ranking.json",
+             "data/economy/commodities.json", "data/economy/countries.json", "data/economy/country_markets.json",
+             "data/economy/supply_chain.json", "data/economy/initial_parameters.json", "data/news/episodes.jsonl"] + \
+            [f"data/news/tier_{t}.json" for t in BANDS]
+    man = {"generated_at": dt.date.today().isoformat(), "content_version": "0.1.0",
+           "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
+           "files": [{"path": f, "sha256": hashlib.sha256((ROOT / f).read_bytes()).hexdigest(), "bytes": (ROOT / f).stat().st_size} for f in files],
+           "counts": {"episodes": len(out), "by_tier": {t: sum(x["tier"] == t for x in out) for t in BANDS}},
+           "images": {"style_prompt_suffix": STYLE, "directory": "assets/news/ (not yet created)",
+                      "expected": [x["image_asset_filename"] for x in out], "status": "pending - generated manually by the owner (ASSET_SPEC.md)"},
+           "text_generation": {"mode": "mac_authored", "local_llm_candidates": "prepared, not run (see data/manifests/flip2_jobs.json)"}}
+    (ROOT / "data/manifests").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data/manifests/content_manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
+    print(f"{len(out)} episodes written")
+
+
+if __name__ == "__main__":
+    main()

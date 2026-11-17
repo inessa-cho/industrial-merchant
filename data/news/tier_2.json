@@ -1,0 +1,609 @@
+{
+ "tier": 2,
+ "days": "31-40",
+ "direct_effects_per_episode": 4,
+ "episode_count": 10,
+ "episodes": [
+  {
+   "episode_id": "news-031",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-1869"
+   ],
+   "source_article_ids": [
+    "art-0db753d6b5"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-09-30/lithium-plunges-25-in-china-on-fears-over-battery-demand-growth"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-09-30T12:00:00+00:00",
+     "headline": "Lithium Plunges 25% in China on Fears Over Battery Demand Growth",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported on 30 September 2026 that lithium prices plunged 25% in China on fears over battery demand growth.",
+   "fictional_headline": "Lithium Drops A Quarter In A Month; Salt Flats Report Feeling Undervalued",
+   "fictional_body": [
+    "Lithium futures in Kilnmark slumped 25% on worries that battery demand is cooling.",
+    "Lodestone's salt-flat ministers held an emergency meeting in hard hats.",
+    "Funds fleeing battery metals parked their money in copper instead."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "lithium",
+     "direction": "down",
+     "rate": -0.18
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.07
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "A lithium sell-off lowers cell and EV costs; money rotating out of battery metals supports copper. Rates are game estimates, not forecasts.",
+   "visual_concept": "A lithium crystal sliding down a salt-flat slope, ministers in hard hats around a tiny table, a copper coil sunbathing.",
+   "image_prompt_suggestion": "A lithium crystal sliding down a salt-flat slope, ministers in hard hats around a tiny table, a copper coil sunbathing. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-031.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-09-30: Lithium Plunges 25% in China on Fears Over Battery Demand Growth"
+  },
+  {
+   "episode_id": "news-032",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-1936"
+   ],
+   "source_article_ids": [
+    "art-0999f74532"
+   ],
+   "source_urls": [
+    "https://www.northernminer.com/news/brazil-court-order-idles-sigma-lithium-mine/1003895373/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Northern Miner",
+     "published_at": "2026-10-01T18:45:21+00:00",
+     "headline": "Brazil court shuts Sigma Lithium mine",
+     "cluster_outlets": [
+      "The Northern Miner"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Northern Miner reported on 1 October 2026 that a Brazilian court shut Sigma Lithium's mine.",
+   "fictional_headline": "Court Shuts Lodestone Lithium Mine; Miners Told To Put The Rocks Back",
+   "fictional_body": [
+    "A Lodestone court ordered a major lithium mine to halt operations.",
+    "Battery makers in Wafervale and Kilnmark started counting their stockpiles twice.",
+    "Solar developers who bundle storage quietly postponed a few projects."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "lithium",
+     "direction": "up",
+     "rate": 0.14
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Lost mine supply lifts lithium and battery costs; dearer storage delays some solar-plus-storage projects. Rates are game estimates, not forecasts.",
+   "visual_concept": "A judge's gavel coming down on a mine entrance, miners carrying rocks back inside, a stockpile counter clicking.",
+   "image_prompt_suggestion": "A judge's gavel coming down on a mine entrance, miners carrying rocks back inside, a stockpile counter clicking. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-032.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Northern Miner, 2026-10-01: Brazil court shuts Sigma Lithium mine"
+  },
+  {
+   "episode_id": "news-033",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-3970"
+   ],
+   "source_article_ids": [
+    "art-e5ccbfb6b0"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-11-10/rare-earth-strategic-metals-price-gap-flags-supply-strains-trump-xi-meet"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-11-10T12:00:00+00:00",
+     "headline": "Rare Earth Price Gap Flags Supply Strains Ahead of Trump-Xi Meet",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported on 10 November 2026 that a price gap in rare earths and strategic metals between China and the rest of the world flagged supply strains ahead of a Trump-Xi meeting.",
+   "fictional_headline": "Rare Earths Cost A Fortune Abroad; Magnets Start Asking For Raises",
+   "fictional_body": [
+    "Rare earths and minor metals outside Kilnmark now cost many times more than inside it, as export curbs bite.",
+    "Lodestone's new magnet plants have become the most popular venue for business dinners.",
+    "EV makers short on motors are ordering fewer battery packs for now."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "up",
+     "rate": 0.18
+    },
+    {
+     "commodity_id": "tungsten_antimony",
+     "direction": "up",
+     "rate": 0.08
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Export curbs widen scarcity premiums for magnets and minor metals; motor shortages slow EV builds and cell orders. Rates are game estimates, not forecasts.",
+   "visual_concept": "A horseshoe magnet in a business suit holding a sign 'PAY ME', a split price board showing cheap vs expensive.",
+   "image_prompt_suggestion": "A horseshoe magnet in a business suit holding a sign 'PAY ME', a split price board showing cheap vs expensive. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-033.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-11-10: Rare Earth Price Gap Flags Supply Strains Ahead of Trump-Xi Meet"
+  },
+  {
+   "episode_id": "news-034",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-0026"
+   ],
+   "source_article_ids": [
+    "art-e8384b95a6"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-04-21/lithium-rival-sodium-is-making-a-battery-breakthrough-for-evs-energy-storage"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-04-21T12:00:00+00:00",
+     "headline": "Lithium Rival Sodium Is Making a Battery Breakthrough For EVs, Energy Storage",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported in April 2026 that sodium-ion batteries were making a breakthrough as a lithium rival for EVs and energy storage.",
+   "fictional_headline": "Table Salt Battery Breakthrough Leaves Lithium Feeling Salty",
+   "fictional_body": [
+    "Kilnmark cell makers say sodium-ion batteries are finally good enough for cars and grid storage.",
+    "Lodestone's lithium miners were seen Googling 'how to mine table salt'.",
+    "Cheaper storage has solar developers dusting off shelved projects."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "lithium",
+     "direction": "down",
+     "rate": -0.1
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "up",
+     "rate": 0.06
+    }
+   ],
+   "effect_rationale": "A substitute chemistry cuts lithium demand and cell costs; cheaper storage revives solar demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "A salt shaker plugged into a car like a battery, a lithium rock frowning, solar panels unfolding happily.",
+   "image_prompt_suggestion": "A salt shaker plugged into a car like a battery, a lithium rock frowning, solar panels unfolding happily. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-034.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-04-21: Lithium Rival Sodium Is Making a Battery Breakthrough For EVs, Energy Storage"
+  },
+  {
+   "episode_id": "news-035",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-2855"
+   ],
+   "source_article_ids": [
+    "art-ea8f4cd4b7"
+   ],
+   "source_urls": [
+    "https://www.automotiveworld.com/news/gm-walks-away-from-us-rare-earth-magnet-plant-deal/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Automotive World",
+     "published_at": "2026-10-26T18:37:27+00:00",
+     "headline": "GM walks away from US rare-earth magnet plant deal",
+     "cluster_outlets": [
+      "Automotive World"
+     ]
+    }
+   ],
+   "factual_event_summary": "Automotive World reported on 26 October 2026 that GM walked away from a US rare-earth magnet plant deal.",
+   "fictional_headline": "Westhaven Carmaker Ghosts Magnet Factory; Magnets Feel Repelled",
+   "fictional_body": [
+    "A Westhaven automaker backed out of a deal to buy from a planned domestic magnet plant.",
+    "Magnet buyers fear fewer non-Kilnmark suppliers, so magnet prices ticked up.",
+    "The automaker is also trimming battery and lithium plans, saying 'we just need space'."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "up",
+     "rate": 0.08
+    },
+    {
+     "commodity_id": "lithium",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "A lost offtake deal threatens future magnet supply diversity, while cooling EV plans reduce battery-metal demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "A magnet sitting alone at a restaurant table with flowers, a car driving away, phone screen showing 'read 9:41'.",
+   "image_prompt_suggestion": "A magnet sitting alone at a restaurant table with flowers, a car driving away, phone screen showing 'read 9:41'. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-035.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Automotive World, 2026-10-26: GM walks away from US rare-earth magnet plant deal"
+  },
+  {
+   "episode_id": "news-036",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-0017"
+   ],
+   "source_article_ids": [
+    "art-e29ae23a61"
+   ],
+   "source_urls": [
+    "https://www.cnbc.com/2026/03/10/iran-war-semiconductor-memory-chip-impact.html"
+   ],
+   "source_refs": [
+    {
+     "outlet": "CNBC",
+     "published_at": "2026-03-10T12:00:00+00:00",
+     "headline": "How the Iran war and rising energy prices are threatening semiconductor demand",
+     "cluster_outlets": [
+      "CNBC"
+     ]
+    }
+   ],
+   "factual_event_summary": "CNBC reported in March 2026 that the Iran war and rising energy prices were threatening semiconductor demand.",
+   "fictional_headline": "Energy Shock Hits Chip Demand; Data Centers Switch To 'Eco Mode'",
+   "fictional_body": [
+    "War-driven energy prices are rising fast enough to scare chip buyers in every active market.",
+    "Westhaven drillers are delighted; Wafervale fabs are pricing electricity per electron.",
+    "Server buyers are delaying orders until their power bills stop shouting."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "crude_oil",
+     "direction": "up",
+     "rate": 0.12
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "up",
+     "rate": 0.1
+    },
+    {
+     "commodity_id": "memory_chips",
+     "direction": "down",
+     "rate": -0.07
+    },
+    {
+     "commodity_id": "ai_servers",
+     "direction": "down",
+     "rate": -0.06
+    }
+   ],
+   "effect_rationale": "An energy shock raises oil and gas while denting demand for memory and data-center servers. Rates are game estimates, not forecasts.",
+   "visual_concept": "A data center with a big green 'ECO MODE' leaf button, oil and gas price arrows shooting up past the window.",
+   "image_prompt_suggestion": "A data center with a big green 'ECO MODE' leaf button, oil and gas price arrows shooting up past the window. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-036.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by CNBC, 2026-03-10: How the Iran war and rising energy prices are threatening semiconductor demand"
+  },
+  {
+   "episode_id": "news-037",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-0966"
+   ],
+   "source_article_ids": [
+    "art-3e46bd2f8d"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-08-15/us-battery-storage-projects-stall-as-utilities-struggle-with-grid-upgrades"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-08-15T12:00:00+00:00",
+     "headline": "US Battery Storage Projects Stall as Utilities Struggle With Grid Upgrades",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported in August 2026 that US battery storage projects were stalling as utilities struggled with grid upgrades.",
+   "fictional_headline": "Battery Projects Stuck In Grid Traffic; Utilities Honk At Each Other",
+   "fictional_body": [
+    "Westhaven storage projects are waiting years for grid connections.",
+    "Battery and solar sellers are holding inventory like very heavy umbrellas.",
+    "Utilities are buying copper and steel to finally widen the road."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.08
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.07
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "Interconnection delays cut battery and solar demand while grid upgrades raise copper and steel demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "A traffic jam of battery containers on a highway leading to a tiny substation, utility trucks honking.",
+   "image_prompt_suggestion": "A traffic jam of battery containers on a highway leading to a tiny substation, utility trucks honking. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-037.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-08-15: US Battery Storage Projects Stall as Utilities Struggle With Grid Upgrades"
+  },
+  {
+   "episode_id": "news-038",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-1435"
+   ],
+   "source_article_ids": [
+    "art-7e20b01959"
+   ],
+   "source_urls": [
+    "https://www.northernminer.com/news/pentagon-backs-150m-blue-moon-tungsten-restart/1003894830/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Northern Miner",
+     "published_at": "2026-09-14T20:20:01+00:00",
+     "headline": "Pentagon backs $150M Blue Moon tungsten restart",
+     "cluster_outlets": [
+      "The Northern Miner"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Northern Miner reported in September 2026 that the Pentagon was backing a $150 million restart of Blue Moon's tungsten project.",
+   "fictional_headline": "Westhaven Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band",
+   "fictional_body": [
+    "Westhaven's defense ministry is backing a 150-million restart of a shuttered tungsten mine.",
+    "Traders expect more supply outside Kilnmark's tightly licensed refineries.",
+    "The reboot needs steel, diesel and roughly one thousand safety vests."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "tungsten_antimony",
+     "direction": "down",
+     "rate": -0.12
+    },
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "crude_oil",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "State-backed supply eases minor-metal and critical-mineral risk premiums; restart works consume steel and fuel. Rates are game estimates, not forecasts.",
+   "visual_concept": "A mine entrance with a power button being pressed by a general, a heavy-metal band poster crossed out.",
+   "image_prompt_suggestion": "A mine entrance with a power button being pressed by a general, a heavy-metal band poster crossed out. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-038.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Northern Miner, 2026-09-14: Pentagon backs $150M Blue Moon tungsten restart"
+  },
+  {
+   "episode_id": "news-039",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-0417"
+   ],
+   "source_article_ids": [
+    "art-af37217fe9"
+   ],
+   "source_urls": [
+    "https://www.cnbc.com/2026/06/26/ai-memory-chip-shortage-consumer-electronics-prices.html"
+   ],
+   "source_refs": [
+    {
+     "outlet": "CNBC",
+     "published_at": "2026-06-26T12:00:00+00:00",
+     "headline": "Rise in memory chip costs puts pressure on retailers of laptops and smartphones",
+     "cluster_outlets": [
+      "CNBC"
+     ]
+    }
+   ],
+   "factual_event_summary": "CNBC reported in June 2026 that rising memory chip costs were putting pressure on retailers of laptops and smartphones.",
+   "fictional_headline": "Laptop Prices Rise; Shoppers Asked To Remember The Good Old Days",
+   "fictional_body": [
+    "Memory costs are now showing up on laptop price tags across Westhaven.",
+    "Retailers are selling fewer units, so panel and processor orders are shrinking.",
+    "Lodestone shoppers report the cheapest laptop now costs one small copper ingot."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "laptops_pcs",
+     "direction": "up",
+     "rate": 0.08
+    },
+    {
+     "commodity_id": "memory_chips",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "display_panels",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Memory costs pass through to laptops, while lower unit sales trim panel and processor orders. Rates are game estimates, not forecasts.",
+   "visual_concept": "A laptop with a price tag growing like Pinocchio's nose, shoppers holding nostalgic photos.",
+   "image_prompt_suggestion": "A laptop with a price tag growing like Pinocchio's nose, shoppers holding nostalgic photos. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-039.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by CNBC, 2026-06-26: Rise in memory chip costs puts pressure on retailers of laptops and smartphones"
+  },
+  {
+   "episode_id": "news-040",
+   "tier": 2,
+   "days": "31-40",
+   "source_event_ids": [
+    "evt-2877"
+   ],
+   "source_article_ids": [
+    "art-95232a4908"
+   ],
+   "source_urls": [
+    "https://www.northernminer.com/news/australia-to-fund-rare-earths-project-with-a180m/1003896133/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Northern Miner",
+     "published_at": "2026-10-27T18:15:11+00:00",
+     "headline": "Australia to fund rare earths project with A$180M",
+     "cluster_outlets": [
+      "Mining Technology",
+      "The Northern Miner"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Northern Miner reported in October 2026 that Australia would fund a rare earths project with A$180 million.",
+   "fictional_headline": "Lodestone Bankrolls Rare-Earth Project; Magnets Breathe Easier",
+   "fictional_body": [
+    "Lodestone's government will put 180 million into a new rare-earth processing project.",
+    "Robot and EV makers expect a second source of magnets in a few years.",
+    "Construction crews are ordering steel by the shipload."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "down",
+     "rate": -0.07
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "New non-dominant supply eases magnet prices and motor costs; plant construction uses steel. Rates are game estimates, not forecasts.",
+   "visual_concept": "A treasury vault door opening onto a rare-earth plant, a magnet doing breathing exercises on a yoga mat.",
+   "image_prompt_suggestion": "A treasury vault door opening onto a rare-earth plant, a magnet doing breathing exercises on a yoga mat. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-040.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Northern Miner, 2026-10-27: Australia to fund rare earths project with A$180M"
+  }
+ ]
+}

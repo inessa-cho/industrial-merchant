@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corpus article record (one line of articles.jsonl)",
+  "type": "object",
+  "required": [
+    "article_id",
+    "event_cluster_id",
+    "source",
+    "title",
+    "published_at",
+    "url",
+    "short_summary",
+    "industry_categories",
+    "mentioned_commodities",
+    "mentioned_countries",
+    "event_type",
+    "supply_chain_entities",
+    "evidence_status"
+  ],
+  "properties": {
+    "article_id": {
+      "type": "string",
+      "pattern": "^art-[0-9a-f]{10}$"
+    },
+    "event_cluster_id": {
+      "type": "string",
+      "pattern": "^evt-\\d{4}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "short_summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "industry_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mentioned_commodities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "commodities_in_headline": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mentioned_countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "supply_chain_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "access_mode": {
+      "enum": [
+        "rss_direct",
+        "search_metadata_only"
+      ]
+    }
+  }
+}

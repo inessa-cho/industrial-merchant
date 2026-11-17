@@ -1,0 +1,277 @@
+{
+ "generated_at": "2026-11-17T09:12:12+00:00",
+ "pipeline_stage": "Stages 1-2 - collection and deduplication",
+ "collection_window": {
+  "start": "2026-01-01",
+  "end": "2026-11-17",
+  "note": "RSS feeds reach back only as far as each feed's own history/pagination; per-source coverage below."
+ },
+ "methods": [
+  "RSS/Atom feed metadata (scripts/corpus/collect_rss.py)",
+  "Web search result metadata for crawl-blocked priority outlets (recorded in data/raw/search/search_results.tsv)"
+ ],
+ "rss_runs": [
+  {
+   "started_at": "2026-11-17T07:56:52.346448+00:00",
+   "finished_at": "2026-11-17T08:37:00.702834+00:00",
+   "since": "2026-05-17",
+   "sources": null
+  },
+  {
+   "started_at": "2026-11-17T08:41:16.432214+00:00",
+   "finished_at": "2026-11-17T08:49:42.915905+00:00",
+   "since": "2026-05-17",
+   "sources": [
+    "mining_technology",
+    "power_technology",
+    "investing_news",
+    "northern_miner",
+    "electrive",
+    "automotive_world",
+    "loadstar",
+    "seatrade_maritime"
+   ]
+  }
+ ],
+ "rss_requests": 497,
+ "rss_failures": [
+  {
+   "source_id": "yonhap",
+   "url": "https://en.yna.co.kr/RSS/economy.xml",
+   "error": "HTTP 404"
+  },
+  {
+   "source_id": "yonhap",
+   "url": "https://en.yna.co.kr/RSS/industry.xml",
+   "error": "HTTP 404"
+  }
+ ],
+ "robots_skips": [
+  {
+   "source_id": "gcaptain",
+   "url": "https://gcaptain.com/feed/?paged=2"
+  }
+ ],
+ "processing_counts": {
+  "raw_records": 9596,
+  "not_relevant": 4653,
+  "dup_same_source_title": 12,
+  "outside_window": 1,
+  "kept_articles": 4930
+ },
+ "event_cluster_count": 4759,
+ "multi_source_clusters": 47,
+ "multi_article_clusters": 98,
+ "per_source": {
+  "automotive_world": {
+   "raw": 499,
+   "kept": 202,
+   "earliest": "2026-10-16",
+   "latest": "2026-11-16"
+  },
+  "bloomberg": {
+   "raw": 41,
+   "kept": 39,
+   "earliest": "2026-01-02",
+   "latest": "2026-11-17"
+  },
+  "cnbc": {
+   "raw": 30,
+   "kept": 25,
+   "earliest": "2026-01-06",
+   "latest": "2026-11-17"
+  },
+  "dcd": {
+   "raw": 20,
+   "kept": 8,
+   "earliest": "2026-11-16",
+   "latest": "2026-11-16"
+  },
+  "digitimes": {
+   "raw": 57,
+   "kept": 31,
+   "earliest": "2026-11-16",
+   "latest": "2026-11-17"
+  },
+  "economic_times": {
+   "raw": 138,
+   "kept": 68,
+   "earliest": "2026-10-27",
+   "latest": "2026-11-17"
+  },
+  "eetimes": {
+   "raw": 600,
+   "kept": 267,
+   "earliest": "2026-05-18",
+   "latest": "2026-11-16"
+  },
+  "electrive": {
+   "raw": 750,
+   "kept": 368,
+   "earliest": "2026-09-02",
+   "latest": "2026-11-17"
+  },
+  "freightwaves": {
+   "raw": 2092,
+   "kept": 932,
+   "earliest": "2026-05-18",
+   "latest": "2026-11-16"
+  },
+  "gcaptain": {
+   "raw": 12,
+   "kept": 11,
+   "earliest": "2026-11-16",
+   "latest": "2026-11-16"
+  },
+  "hellenic_shipping": {
+   "raw": 1200,
+   "kept": 627,
+   "earliest": "2026-10-29",
+   "latest": "2026-11-16"
+  },
+  "investing_news": {
+   "raw": 30,
+   "kept": 14,
+   "earliest": "2026-11-11",
+   "latest": "2026-11-16"
+  },
+  "just_auto": {
+   "raw": 599,
+   "kept": 252,
+   "earliest": "2026-08-13",
+   "latest": "2026-11-16"
+  },
+  "light_reading": {
+   "raw": 50,
+   "kept": 17,
+   "earliest": "2026-11-09",
+   "latest": "2026-11-16"
+  },
+  "loadstar": {
+   "raw": 250,
+   "kept": 130,
+   "earliest": "2026-10-12",
+   "latest": "2026-11-16"
+  },
+  "manufacturing_dive": {
+   "raw": 10,
+   "kept": 4,
+   "earliest": "2026-11-12",
+   "latest": "2026-11-16"
+  },
+  "mining_technology": {
+   "raw": 248,
+   "kept": 141,
+   "earliest": "2026-09-15",
+   "latest": "2026-11-16"
+  },
+  "nikkei_asia": {
+   "raw": 6,
+   "kept": 6,
+   "earliest": null,
+   "latest": null
+  },
+  "northern_miner": {
+   "raw": 500,
+   "kept": 252,
+   "earliest": "2026-09-03",
+   "latest": "2026-11-16"
+  },
+  "offshore_energy": {
+   "raw": 50,
+   "kept": 26,
+   "earliest": "2026-11-06",
+   "latest": "2026-11-16"
+  },
+  "oilprice": {
+   "raw": 15,
+   "kept": 10,
+   "earliest": "2026-11-16",
+   "latest": "2026-11-17"
+  },
+  "power_technology": {
+   "raw": 249,
+   "kept": 147,
+   "earliest": "2026-09-17",
+   "latest": "2026-11-16"
+  },
+  "pv_magazine": {
+   "raw": 600,
+   "kept": 437,
+   "earliest": "2026-10-02",
+   "latest": "2026-11-17"
+  },
+  "rigzone": {
+   "raw": 20,
+   "kept": 11,
+   "earliest": "2026-11-13",
+   "latest": "2026-11-16"
+  },
+  "robot_report": {
+   "raw": 485,
+   "kept": 387,
+   "earliest": "2026-05-17",
+   "latest": "2026-11-16"
+  },
+  "scmp": {
+   "raw": 92,
+   "kept": 29,
+   "earliest": "2026-11-09",
+   "latest": "2026-11-17"
+  },
+  "seatrade_maritime": {
+   "raw": 50,
+   "kept": 33,
+   "earliest": "2026-11-08",
+   "latest": "2026-11-17"
+  },
+  "semiconductor_digest": {
+   "raw": 640,
+   "kept": 394,
+   "earliest": "2026-05-18",
+   "latest": "2026-11-16"
+  },
+  "straits_times": {
+   "raw": 45,
+   "kept": 9,
+   "earliest": "2026-11-15",
+   "latest": "2026-11-17"
+  },
+  "supply_chain_dive": {
+   "raw": 10,
+   "kept": 5,
+   "earliest": "2026-11-13",
+   "latest": "2026-11-16"
+  },
+  "the_register": {
+   "raw": 51,
+   "kept": 13,
+   "earliest": "2026-11-04",
+   "latest": "2026-11-17"
+  },
+  "tomshardware": {
+   "raw": 50,
+   "kept": 22,
+   "earliest": "2026-11-14",
+   "latest": "2026-11-16"
+  },
+  "utility_dive": {
+   "raw": 10,
+   "kept": 5,
+   "earliest": "2026-11-12",
+   "latest": "2026-11-16"
+  },
+  "yonhap": {
+   "raw": 97,
+   "kept": 8,
+   "earliest": "2026-11-16",
+   "latest": "2026-11-17"
+  }
+ },
+ "missing_metadata": {
+  "articles_without_date": 7,
+  "articles_with_url_inferred_date": 70,
+  "articles_commodity_only_in_snippet": 743
+ },
+ "excluded_or_unavailable_sources": "see data/corpus/source_registry.json (access_mode == excluded, unreachable_candidates)"
+}

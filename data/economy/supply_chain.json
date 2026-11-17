@@ -1,0 +1,562 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-11-17",
+ "hand_adjusted": true,
+ "pipeline_stage": "Stage 8 - supply-chain graph",
+ "convention": "Edge source -> target means W[target, source] = signed_weight in s[i,t] = sum_j W[i,j] x d[j,t]. One propagation step.",
+ "edges": [
+  {
+   "source_commodity_id": "memory_chips",
+   "target_commodity_id": "ai_servers",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.22,
+   "rationale": "HBM and DRAM are a large share of AI server bill of materials. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-1505",
+    "evt-0927",
+    "evt-0865"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "memory_chips",
+   "target_commodity_id": "laptops_pcs",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.16,
+   "rationale": "Corpus headlines report DRAM price doubling squeezing PC makers. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0417",
+    "evt-4759",
+    "evt-4565"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "ai_accelerators",
+   "target_commodity_id": "ai_servers",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.28,
+   "rationale": "Accelerators are the single largest AI server component. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4715",
+    "evt-4615",
+    "evt-0746"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "ai_accelerators",
+   "target_commodity_id": "memory_chips",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.1,
+   "rationale": "Each accelerator ships with stacks of HBM, so accelerator demand pulls memory. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4565",
+    "evt-0404",
+    "evt-4740"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "logic_chips",
+   "target_commodity_id": "electric_vehicles",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.12,
+   "rationale": "Mature-node microcontrollers and power chips gate vehicle output. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-1153",
+    "evt-0870"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "logic_chips",
+   "target_commodity_id": "laptops_pcs",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.1,
+   "rationale": "CPUs and controllers are core PC components. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4477",
+    "evt-4472",
+    "evt-4463"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "logic_chips",
+   "target_commodity_id": "industrial_robots",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.06,
+   "rationale": "Motion controllers and drives rely on mature-node chips. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4380",
+    "evt-4257",
+    "evt-4142"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "chipmaking_equipment",
+   "target_commodity_id": "memory_chips",
+   "relationship_type": "production_bottleneck",
+   "signed_weight": 0.08,
+   "rationale": "Tool availability limits new memory capacity. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4601",
+    "evt-4712",
+    "evt-2977"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "chipmaking_equipment",
+   "target_commodity_id": "logic_chips",
+   "relationship_type": "production_bottleneck",
+   "signed_weight": 0.08,
+   "rationale": "Tool availability limits foundry capacity. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2353",
+    "evt-1587"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "chipmaking_equipment",
+   "target_commodity_id": "ai_accelerators",
+   "relationship_type": "production_bottleneck",
+   "signed_weight": 0.08,
+   "rationale": "Advanced-node and packaging tools gate accelerator supply. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2387",
+    "evt-0404",
+    "evt-0390"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "ai_servers",
+   "target_commodity_id": "power_transformers",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.1,
+   "rationale": "Data-center build-outs drive transformer orders and lead times. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4735",
+    "evt-0023"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "ai_servers",
+   "target_commodity_id": "copper",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.04,
+   "rationale": "Data centers add copper demand for power and cabling. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4735",
+    "evt-3620"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "power_transformers",
+   "target_commodity_id": "ai_servers",
+   "relationship_type": "complement_demand_drag",
+   "signed_weight": -0.05,
+   "rationale": "When grid equipment is scarce or dear, data-center projects slip and server demand cools. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0023",
+    "evt-4735"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "copper",
+   "target_commodity_id": "power_transformers",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.16,
+   "rationale": "Transformer windings are copper-intensive. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-3620",
+    "evt-0023"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "copper",
+   "target_commodity_id": "electric_vehicles",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.05,
+   "rationale": "EVs use several times more copper than combustion cars. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4758"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "copper",
+   "target_commodity_id": "battery_cells",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.04,
+   "rationale": "Copper foil is the anode current collector. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4530",
+    "evt-4328",
+    "evt-4197"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "copper",
+   "target_commodity_id": "construction_machinery",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.04,
+   "rationale": "High copper prices fund mine expansion and heavy-equipment orders. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2180"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "lithium",
+   "target_commodity_id": "battery_cells",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.2,
+   "rationale": "Lithium salts are the key cathode and electrolyte input. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-1869",
+    "evt-1154",
+    "evt-0026"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "nickel",
+   "target_commodity_id": "battery_cells",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.09,
+   "rationale": "High-nickel cathodes link nickel to cell costs. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4530",
+    "evt-4328",
+    "evt-3718"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "nickel",
+   "target_commodity_id": "steel",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.05,
+   "rationale": "Stainless steel is the largest nickel use. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2049",
+    "evt-4678"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "battery_cells",
+   "target_commodity_id": "electric_vehicles",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.18,
+   "rationale": "The battery pack is the largest EV cost item. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0026",
+    "evt-4068",
+    "evt-3831"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "battery_cells",
+   "target_commodity_id": "humanoid_robots",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.05,
+   "rationale": "Humanoids carry battery packs. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-1447",
+    "evt-3423",
+    "evt-2388"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "battery_cells",
+   "target_commodity_id": "solar_panels",
+   "relationship_type": "complement_demand_drag",
+   "signed_weight": -0.04,
+   "rationale": "Dearer storage batteries delay solar-plus-storage projects, cooling module demand. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4575",
+    "evt-4455",
+    "evt-4317"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "solar_panels",
+   "target_commodity_id": "battery_cells",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.04,
+   "rationale": "Solar build-outs bundle storage batteries. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4575",
+    "evt-4455",
+    "evt-4317"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "rare_earth_magnets",
+   "target_commodity_id": "electric_vehicles",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.08,
+   "rationale": "Traction motors use NdFeB magnets; magnet shortages idled car plants. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0010",
+    "evt-3480",
+    "evt-1524"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "rare_earth_magnets",
+   "target_commodity_id": "industrial_robots",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.09,
+   "rationale": "Servo motors in robot joints use permanent magnets. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0551"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "rare_earth_magnets",
+   "target_commodity_id": "humanoid_robots",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.12,
+   "rationale": "Humanoids use dozens of magnet-based actuators. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-3472",
+    "evt-2837"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "steel",
+   "target_commodity_id": "power_transformers",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.07,
+   "rationale": "Grain-oriented electrical steel forms transformer cores. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4678",
+    "evt-0023"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "steel",
+   "target_commodity_id": "industrial_robots",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.04,
+   "rationale": "Robot structures and bases use steel castings. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4678",
+    "evt-0604"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "steel",
+   "target_commodity_id": "construction_machinery",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.08,
+   "rationale": "Excavator booms, frames and tracks are steel-heavy. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4678",
+    "evt-4569"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "coal",
+   "target_commodity_id": "steel",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.08,
+   "rationale": "Coking coal feeds blast furnaces; coal price swings move steel costs. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-3824",
+    "evt-3329",
+    "evt-1223"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "lng",
+   "target_commodity_id": "coal",
+   "relationship_type": "substitute",
+   "signed_weight": 0.1,
+   "rationale": "Utilities switch from gas to coal when LNG spikes, lifting coal prices. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4610",
+    "evt-4450",
+    "evt-3908"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "coal",
+   "target_commodity_id": "lng",
+   "relationship_type": "substitute",
+   "signed_weight": 0.05,
+   "rationale": "Expensive coal pushes some generation back to gas. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4610",
+    "evt-4450",
+    "evt-3908"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "crude_oil",
+   "target_commodity_id": "lng",
+   "relationship_type": "energy_dependency",
+   "signed_weight": 0.1,
+   "rationale": "Many long-term LNG contracts are oil-indexed. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4643",
+    "evt-3925",
+    "evt-4253"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "lng",
+   "target_commodity_id": "steel",
+   "relationship_type": "energy_dependency",
+   "signed_weight": 0.03,
+   "rationale": "Gas-based reheating and DRI raise steel costs when gas spikes. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2783"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "display_panels",
+   "target_commodity_id": "laptops_pcs",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.08,
+   "rationale": "The panel is one of the costliest laptop components. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0208"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "logic_chips",
+   "target_commodity_id": "display_panels",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.05,
+   "rationale": "Display driver ICs and timing controllers are mature-node chips. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2247"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "tungsten_antimony",
+   "target_commodity_id": "solar_panels",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.04,
+   "rationale": "Antimony is used in solar glass. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2959",
+    "evt-2841"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "tungsten_antimony",
+   "target_commodity_id": "construction_machinery",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.04,
+   "rationale": "Tungsten carbide wear parts and cutting edges. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2959",
+    "evt-4569"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "tungsten_antimony",
+   "target_commodity_id": "logic_chips",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.03,
+   "rationale": "Tungsten fills chip contacts and vias. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2959",
+    "evt-4698"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "steel",
+   "target_commodity_id": "wind_turbines",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.1,
+   "rationale": "Towers and nacelle frames are steel-heavy. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-4678",
+    "evt-4581"
+   ],
+   "confidence": "high"
+  },
+  {
+   "source_commodity_id": "copper",
+   "target_commodity_id": "wind_turbines",
+   "relationship_type": "raw_material_dependency",
+   "signed_weight": 0.05,
+   "rationale": "Generators and array cables use copper. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-3620",
+    "evt-4581"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "rare_earth_magnets",
+   "target_commodity_id": "wind_turbines",
+   "relationship_type": "component_dependency",
+   "signed_weight": 0.07,
+   "rationale": "Direct-drive generators use permanent magnets. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-3480"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "source_commodity_id": "wind_turbines",
+   "target_commodity_id": "power_transformers",
+   "relationship_type": "shared_demand_driver",
+   "signed_weight": 0.05,
+   "rationale": "Wind farm grid connections need step-up transformers. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-2496"
+   ],
+   "confidence": "low"
+  },
+  {
+   "source_commodity_id": "humanoid_robots",
+   "target_commodity_id": "industrial_robots",
+   "relationship_type": "substitute",
+   "signed_weight": 0.04,
+   "rationale": "Humanoids compete for some factory tasks, so their price moves spill over to conventional robots. Weight is a game heuristic, not an estimated elasticity.",
+   "supporting_source_ids": [
+    "evt-0782",
+    "evt-4639",
+    "evt-4257"
+   ],
+   "confidence": "low"
+  }
+ ]
+}

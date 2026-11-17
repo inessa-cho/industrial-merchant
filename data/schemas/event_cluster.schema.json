@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event cluster (one line of event_clusters.jsonl)",
+  "type": "object",
+  "required": [
+    "event_cluster_id",
+    "representative_title",
+    "article_count",
+    "source_count",
+    "sources",
+    "article_ids",
+    "urls",
+    "event_type",
+    "mentioned_commodities",
+    "evidence_status"
+  ],
+  "properties": {
+    "event_cluster_id": {
+      "type": "string",
+      "pattern": "^evt-\\d{4}$"
+    },
+    "representative_title": {
+      "type": "string"
+    },
+    "article_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1
+    },
+    "article_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "urls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      }
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "mentioned_commodities": {
+      "type": "array"
+    },
+    "evidence_status": {
+      "enum": [
+        "single_article",
+        "multi_article_single_source",
+        "multi_source"
+      ]
+    }
+  }
+}

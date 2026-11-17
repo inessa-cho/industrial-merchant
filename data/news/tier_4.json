@@ -1,0 +1,708 @@
+{
+ "tier": 4,
+ "days": "51-60",
+ "direct_effects_per_episode": 6,
+ "episode_count": 10,
+ "episodes": [
+  {
+   "episode_id": "news-051",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-0643"
+   ],
+   "source_article_ids": [
+    "art-a93f768661"
+   ],
+   "source_urls": [
+    "https://www.eetimes.com/asml-raises-outlook-plans-more-euv-capacity/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "EE Times",
+     "published_at": "2026-07-17T14:00:00+00:00",
+     "headline": "ASML Raises Outlook, Plans More EUV Capacity",
+     "cluster_outlets": [
+      "EE Times"
+     ]
+    }
+   ],
+   "factual_event_summary": "EE Times reported in July 2026 that ASML raised its outlook and planned more EUV capacity.",
+   "fictional_headline": "Gearhold Lithography Maker Raises Outlook; Chip Tools Now Booked Like Concert Tickets",
+   "fictional_body": [
+    "Gearhold's lithography champion raised its forecast and will build more extreme-ultraviolet machines.",
+    "Tool prices firmed while chip buyers expect more supply once the new fabs light up.",
+    "Fabs need tungsten for wiring and transformers for power, so those rose too."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "chipmaking_equipment",
+     "direction": "up",
+     "rate": 0.12
+    },
+    {
+     "commodity_id": "memory_chips",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "ai_accelerators",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "tungsten_antimony",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "power_transformers",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "Strong tool demand lifts equipment prices; expected chip capacity eases chip prices; fab build-outs pull tungsten and grid gear. Rates are game estimates, not forecasts.",
+   "visual_concept": "A giant lithography machine on a concert stage with fans holding glow-sticks, a ticket booth labelled SOLD OUT.",
+   "image_prompt_suggestion": "A giant lithography machine on a concert stage with fans holding glow-sticks, a ticket booth labelled SOLD OUT. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-051.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by EE Times, 2026-07-17: ASML Raises Outlook, Plans More EUV Capacity"
+  },
+  {
+   "episode_id": "news-052",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-1285"
+   ],
+   "source_article_ids": [
+    "art-30036a2080"
+   ],
+   "source_urls": [
+    "https://www.therobotreport.com/agility-robotics-reports-18m-revenue-ahead-of-humanoid-spac/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Robot Report",
+     "published_at": "2026-09-07T13:17:45+00:00",
+     "headline": "Agility Robotics reports $1.8M revenue ahead of humanoid SPAC",
+     "cluster_outlets": [
+      "The Robot Report"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Robot Report reported in September 2026 that Agility Robotics reported $1.8 million in revenue ahead of its humanoid SPAC.",
+   "fictional_headline": "Humanoid Startup Reveals Revenue; Investors Count It Twice To Be Sure",
+   "fictional_body": [
+    "A celebrated humanoid maker disclosed revenue smaller than its marketing budget.",
+    "Factory buyers in every active market went back to trusty robot arms.",
+    "Magnet, battery and AI-chip suppliers trimmed their humanoid forecasts."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "humanoid_robots",
+     "direction": "down",
+     "rate": -0.12
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "ai_accelerators",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "A hype check lowers humanoid prices and their component demand; buyers favor proven industrial robots. Rates are game estimates, not forecasts.",
+   "visual_concept": "A humanoid robot holding a tiny coin on stage, investors with magnifying glasses, a robot arm smugly folding arms.",
+   "image_prompt_suggestion": "A humanoid robot holding a tiny coin on stage, investors with magnifying glasses, a robot arm smugly folding arms. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-052.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Robot Report, 2026-09-07: Agility Robotics reports $1.8M revenue ahead of humanoid SPAC"
+  },
+  {
+   "episode_id": "news-053",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-1600"
+   ],
+   "source_article_ids": [
+    "art-45a449e4c8"
+   ],
+   "source_urls": [
+    "https://www.just-auto.com/news/toyota-to-deploy-humanoid-robots-at-its-global-plants-from-2028/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Just Auto",
+     "published_at": "2026-09-21T07:53:34+00:00",
+     "headline": "Toyota to deploy humanoid robots at its global plants from 2028",
+     "cluster_outlets": [
+      "Just Auto"
+     ]
+    }
+   ],
+   "factual_event_summary": "Just Auto reported in September 2026 that Toyota planned to deploy humanoid robots at its global plants from 2028.",
+   "fictional_headline": "Gearhold Carmaker Hires Humanoids; Union Asks If They Want Dental",
+   "fictional_body": [
+    "A leading carmaker will put humanoid robots on assembly lines in every plant.",
+    "Humanoid makers in Gearhold and Kilnmark expect a long order book.",
+    "Classic robot-arm orders wobbled as planners redrew factory floors."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "humanoid_robots",
+     "direction": "up",
+     "rate": 0.15
+    },
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "ai_accelerators",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "down",
+     "rate": -0.06
+    }
+   ],
+   "effect_rationale": "A large humanoid program lifts humanoid and component demand while displacing some conventional robot orders. Rates are game estimates, not forecasts.",
+   "visual_concept": "Humanoid robots in hard hats lined up on a car assembly line, a union rep handing one a dental plan brochure.",
+   "image_prompt_suggestion": "Humanoid robots in hard hats lined up on a car assembly line, a union rep handing one a dental plan brochure. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-053.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Just Auto, 2026-09-21: Toyota to deploy humanoid robots at its global plants from 2028"
+  },
+  {
+   "episode_id": "news-054",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-4754"
+   ],
+   "source_article_ids": [
+    "art-2c1315f121"
+   ],
+   "source_urls": [
+    "https://asia.nikkei.com/business/energy/wait-times-for-hitachi-energy-transformers-hit-more-than-30-months"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Nikkei Asia",
+     "published_at": null,
+     "headline": "Wait times for Hitachi Energy transformers hit more than 30 months",
+     "cluster_outlets": [
+      "Nikkei Asia"
+     ]
+    }
+   ],
+   "factual_event_summary": "Nikkei Asia reported that wait times for Hitachi Energy transformers had hit more than 30 months.",
+   "fictional_headline": "Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks",
+   "fictional_body": [
+    "Gearhold's biggest transformer maker now quotes waits of more than two and a half years.",
+    "Copper and electrical steel are booked as fast as the factories can coil them.",
+    "Data centers and wind farms are stuck waiting for a plug, and their excavators sit idle."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "power_transformers",
+     "direction": "up",
+     "rate": 0.18
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "ai_servers",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "construction_machinery",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Transformer scarcity raises transformer, copper and steel prices and delays grid-connected projects and their construction work. Rates are game estimates, not forecasts.",
+   "visual_concept": "A long queue of data centers and wind turbines holding numbered tickets at a transformer counter, snacks in hand.",
+   "image_prompt_suggestion": "A long queue of data centers and wind turbines holding numbered tickets at a transformer counter, snacks in hand. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-054.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Nikkei Asia, undated: Wait times for Hitachi Energy transformers hit more than 30 months"
+  },
+  {
+   "episode_id": "news-055",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-4228"
+   ],
+   "source_article_ids": [
+    "art-dea6d43afb"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-11-12/brazil-s-weg-plans-250-million-mexico-investment-through-2030"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-11-12T12:00:00+00:00",
+     "headline": "Brazil’s WEG to Invest $250 Million in Mexico for Data Center Infrastructure",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported on 12 November 2026 that Brazil's WEG plans to invest $250 million in Mexico for data center infrastructure through 2030.",
+   "fictional_headline": "Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born",
+   "fictional_body": [
+    "A large electrical-equipment maker will spend 250 million on new transformer and generator lines.",
+    "Transformer buyers expect shorter queues, if not shorter tempers.",
+    "The build-out needs copper, steel, excavators and gas-fired backup for the data centers it serves."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "power_transformers",
+     "direction": "down",
+     "rate": -0.08
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "ai_servers",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "construction_machinery",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "New capacity eases transformer prices; the build-out and data-center backup power lift copper, steel, machinery, servers and gas. Rates are game estimates, not forecasts.",
+   "visual_concept": "A factory conveyor belt producing baby transformers in tiny cribs, excavators digging foundations nearby.",
+   "image_prompt_suggestion": "A factory conveyor belt producing baby transformers in tiny cribs, excavators digging foundations nearby. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-055.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-11-12: Brazil’s WEG to Invest $250 Million in Mexico for Data Center Infrastructure"
+  },
+  {
+   "episode_id": "news-056",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-2862"
+   ],
+   "source_article_ids": [
+    "art-c0542a5e69"
+   ],
+   "source_urls": [
+    "https://www.therobotreport.com/bedrock-robotics-nears-1b-in-total-funding-as-demand-for-autonomous-heavy-equipment-surges/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Robot Report",
+     "published_at": "2026-10-26T21:15:00+00:00",
+     "headline": "Bedrock Robotics nears $1B in total funding as demand for autonomous heavy equipment surges",
+     "cluster_outlets": [
+      "The Robot Report"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Robot Report reported in October 2026 that Bedrock Robotics neared $1 billion in total funding as demand for autonomous heavy equipment surged.",
+   "fictional_headline": "Driverless Excavators Raise A Billion; Shovels Feel Underqualified",
+   "fictional_body": [
+    "A startup turning excavators into self-driving diggers has raised nearly a billion.",
+    "Construction-machinery sellers in Gearhold and Kilnmark report surging orders.",
+    "The new diggers run on batteries, and investors cooled on humanoids: 'robots with buckets are more relatable'."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "construction_machinery",
+     "direction": "up",
+     "rate": 0.12
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "crude_oil",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "humanoid_robots",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Autonomy demand lifts excavator prices and their chips and batteries; electric diggers trim diesel demand; capital shifts away from humanoids. Rates are game estimates, not forecasts.",
+   "visual_concept": "A yellow excavator wearing VR goggles digging alone, a shovel leaning on a wall reading a self-help book.",
+   "image_prompt_suggestion": "A yellow excavator wearing VR goggles digging alone, a shovel leaning on a wall reading a self-help book. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-056.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Robot Report, 2026-10-26: Bedrock Robotics nears $1B in total funding as demand for autonomous heavy equipment surges"
+  },
+  {
+   "episode_id": "news-057",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-0265"
+   ],
+   "source_article_ids": [
+    "art-5e3bfa111a"
+   ],
+   "source_urls": [
+    "https://www.semiconductor-digest.com/applied-materials-expands-singapore-manufacturing-to-support-ai-chip-demand/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Semiconductor Digest",
+     "published_at": "2026-06-10T17:53:19+00:00",
+     "headline": "Applied Materials Expands Singapore Manufacturing to Support AI Chip Demand",
+     "cluster_outlets": [
+      "Semiconductor Digest"
+     ]
+    }
+   ],
+   "factual_event_summary": "Semiconductor Digest reported in June 2026 that Applied Materials expanded its Singapore manufacturing to support AI chip demand.",
+   "fictional_headline": "Chip-Tool Maker Expands Factory; Tools Now Making Tools That Make Chips",
+   "fictional_body": [
+    "A Westhaven equipment giant is expanding its Straits factory to make more chip tools.",
+    "More tools now means more chips later, so chip prices eased a touch.",
+    "The expansion needs excavators for the foundations and a substation's worth of transformers."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "chipmaking_equipment",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "ai_accelerators",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "memory_chips",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "power_transformers",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "construction_machinery",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "More tool capacity eases equipment and future chip prices; factory construction lifts machinery and grid equipment. Rates are game estimates, not forecasts.",
+   "visual_concept": "A robot tool building a smaller robot tool which builds a chip, Russian-doll style, under a factory roof.",
+   "image_prompt_suggestion": "A robot tool building a smaller robot tool which builds a chip, Russian-doll style, under a factory roof. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-057.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Semiconductor Digest, 2026-06-10: Applied Materials Expands Singapore Manufacturing to Support AI Chip Demand"
+  },
+  {
+   "episode_id": "news-058",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-0025"
+   ],
+   "source_article_ids": [
+    "art-05e90169e5"
+   ],
+   "source_urls": [
+    "https://www.cnbc.com/2026/04/21/china-humanoid-robots-us-investors.html"
+   ],
+   "source_refs": [
+    {
+     "outlet": "CNBC",
+     "published_at": "2026-04-21T12:00:00+00:00",
+     "headline": "China ships more humanoid robots than the U.S.",
+     "cluster_outlets": [
+      "CNBC"
+     ]
+    }
+   ],
+   "factual_event_summary": "CNBC reported in April 2026 that China shipped more humanoid robots than the US.",
+   "fictional_headline": "Kilnmark Ships Humanoids By The Boatload; Prices Fall, Magnets Rise",
+   "fictional_body": [
+    "Kilnmark factories are now shipping more humanoids than anyone else.",
+    "Mass production is pushing humanoid prices down fast.",
+    "Each one needs magnets, batteries, chips and memory, so those suppliers cheered."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "humanoid_robots",
+     "direction": "down",
+     "rate": -0.08
+    },
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "logic_chips",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "memory_chips",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Scale lowers humanoid prices while raising demand for their components; cheap humanoids compete with robot arms. Rates are game estimates, not forecasts.",
+   "visual_concept": "A cargo ship stacked with humanoid robots waving from the containers, a magnet cheering on the dock.",
+   "image_prompt_suggestion": "A cargo ship stacked with humanoid robots waving from the containers, a magnet cheering on the dock. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-058.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by CNBC, 2026-04-21: China ships more humanoid robots than the U.S."
+  },
+  {
+   "episode_id": "news-059",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-1790"
+   ],
+   "source_article_ids": [
+    "art-7ba0d63c4e"
+   ],
+   "source_urls": [
+    "https://www.power-technology.com/news/hitachi-signs-398m-transformer-deal-to-support-frances-grid-expansion/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Power Technology",
+     "published_at": "2026-09-28T08:57:52+00:00",
+     "headline": "Hitachi signs $398m transformer deal to support France’s grid expansion",
+     "cluster_outlets": [
+      "Power Technology"
+     ]
+    }
+   ],
+   "factual_event_summary": "Power Technology reported in September 2026 that Hitachi signed a $398 million transformer deal to support France's grid expansion.",
+   "fictional_headline": "Grid Upgrade Orders 398 Million In Transformers; Electrons Get A Wider Highway",
+   "fictional_body": [
+    "A national grid operator signed a 398-million deal for new transformers.",
+    "Copper, steel, wind and solar suppliers all expect to plug into the expansion.",
+    "Gas peaker plants were told the grid may need them a little less."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "power_transformers",
+     "direction": "up",
+     "rate": 0.08
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Grid orders lift transformers, copper and steel and enable renewables, trimming expected gas peaker demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "Electrons in tiny cars driving on a widened highway built of transformers, wind turbines and solar panels cheering.",
+   "image_prompt_suggestion": "Electrons in tiny cars driving on a widened highway built of transformers, wind turbines and solar panels cheering. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-059.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Power Technology, 2026-09-28: Hitachi signs $398m transformer deal to support France’s grid expansion"
+  },
+  {
+   "episode_id": "news-060",
+   "tier": 4,
+   "days": "51-60",
+   "source_event_ids": [
+    "evt-4423"
+   ],
+   "source_article_ids": [
+    "art-a8e2a4d627"
+   ],
+   "source_urls": [
+    "https://www.hellenicshippingnews.com/goldman-sees-copper-climbing-to-15600-per-ton-by-december-2027/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Hellenic Shipping News",
+     "published_at": "2026-11-13T22:00:00+00:00",
+     "headline": "Goldman sees copper climbing to $15,600 per ton by December 2027",
+     "cluster_outlets": [
+      "Hellenic Shipping News"
+     ]
+    }
+   ],
+   "factual_event_summary": "Hellenic Shipping News reported in November 2026 that Goldman Sachs sees copper climbing to $15,600 per ton by December 2027.",
+   "fictional_headline": "Big Bank Predicts Copper To Fifteen Thousand; Copper Begins Shopping For Yachts",
+   "fictional_body": [
+    "A major bank forecasts copper climbing well above today's prices by the end of next year.",
+    "Miners ordered more excavators; grid and wind builders braced for pricier wire.",
+    "The bank says electrons are the new barrels, which oil did not appreciate."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.1
+    },
+    {
+     "commodity_id": "construction_machinery",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "power_transformers",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "crude_oil",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "A bullish copper outlook lifts copper and copper-intensive goods and mine equipment; the electrification narrative weighs on oil. Rates are game estimates, not forecasts.",
+   "visual_concept": "A copper ingot in sunglasses browsing a yacht catalogue, an oil barrel looking offended in the background.",
+   "image_prompt_suggestion": "A copper ingot in sunglasses browsing a yacht catalogue, an oil barrel looking offended in the background. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-060.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Hellenic Shipping News, 2026-11-13: Goldman sees copper climbing to $15,600 per ton by December 2027"
+  }
+ ]
+}

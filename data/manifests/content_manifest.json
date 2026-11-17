@@ -1,0 +1,167 @@
+{
+ "generated_at": "2026-11-17",
+ "content_version": "0.1.0",
+ "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
+ "files": [
+  {
+   "path": "data/corpus/articles.jsonl",
+   "sha256": "2b31acad0026d2f918b8ab301dd8c8eb5f8901edef84ea0922824107ffc32d71",
+   "bytes": 4541335
+  },
+  {
+   "path": "data/corpus/event_clusters.jsonl",
+   "sha256": "3a0d6ee0d35347fbd7093f08e699d2d508b3a1c2294a55a8321d92cff0b0f867",
+   "bytes": 4207338
+  },
+  {
+   "path": "data/corpus/source_registry.json",
+   "sha256": "aba7373da3f218b16f9839a867107a63797304c1555eb4c3bdca18b889e2e59f",
+   "bytes": 18185
+  },
+  {
+   "path": "data/corpus/collection_manifest.json",
+   "sha256": "16ea4fee9f75781729de92d0d4a93fd953d8e172fcb760f84e54d44b76886a34",
+   "bytes": 5604
+  },
+  {
+   "path": "data/corpus/frequency_stats.json",
+   "sha256": "25634e2ae6c389975bbeca3dae21779e1f1b627f3f8435de8369a2b214f4b99f",
+   "bytes": 17697
+  },
+  {
+   "path": "data/economy/commodity_ranking.json",
+   "sha256": "f3d049a1b83004f1aa4547e06c9d4ee2fecb27bc0dd76faf9acdb4b82af451ab",
+   "bytes": 19027
+  },
+  {
+   "path": "data/economy/commodities.json",
+   "sha256": "d8f88bf7c0ed02a49f7d9d986bb5cf5c69ec6984d665d9e6fcf316b0d2047f22",
+   "bytes": 19529
+  },
+  {
+   "path": "data/economy/countries.json",
+   "sha256": "5f9decceaa189c918eea25d0bc494ca7048cd41049a9737cd4d75f27e6ec4472",
+   "bytes": 8044
+  },
+  {
+   "path": "data/economy/country_markets.json",
+   "sha256": "fe20a4153970b27b4104856cebd9251d83b3b1cdf445f64e37e9b44ab9e4fc4e",
+   "bytes": 23971
+  },
+  {
+   "path": "data/economy/supply_chain.json",
+   "sha256": "fd240c1117fde4cf7bb44a6b2070f7cae7735719bda3c9c2ef5108ba28a21022",
+   "bytes": 18066
+  },
+  {
+   "path": "data/economy/initial_parameters.json",
+   "sha256": "0eafb7cc507c313f94357b19e71fa782b97f14d4ac13aa0042a3209cde6766af",
+   "bytes": 3010
+  },
+  {
+   "path": "data/news/episodes.jsonl",
+   "sha256": "3e8d188c231e761d02339ed70a0ec3f37dcf7984c8a0f34040d24418e3994af3",
+   "bytes": 130244
+  },
+  {
+   "path": "data/news/tier_1.json",
+   "sha256": "7e5774672dfc4ec754df1b67088ea174e35aed933a94a8522dfbf4c8ebcc59de",
+   "bytes": 69716
+  },
+  {
+   "path": "data/news/tier_2.json",
+   "sha256": "2aaae0de1665f724fd412fc0147cdda0cebf41dfc1fb888deba5aac8b22228e4",
+   "bytes": 24393
+  },
+  {
+   "path": "data/news/tier_3.json",
+   "sha256": "87adc0edd782e7ad9b7e711264ae19034620d89105b3d731d399738f3fcbe68e",
+   "bytes": 25373
+  },
+  {
+   "path": "data/news/tier_4.json",
+   "sha256": "bee3109e738666bf6bf22677f691a68aeb71e563d40037c7aa923c9bb3bd943b",
+   "bytes": 26677
+  }
+ ],
+ "counts": {
+  "episodes": 60,
+  "by_tier": {
+   "1": 30,
+   "2": 10,
+   "3": 10,
+   "4": 10
+  }
+ },
+ "images": {
+  "style_prompt_suffix": "retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+  "directory": "assets/news/ (not yet created)",
+  "expected": [
+   "news-001.png",
+   "news-002.png",
+   "news-003.png",
+   "news-004.png",
+   "news-005.png",
+   "news-006.png",
+   "news-007.png",
+   "news-008.png",
+   "news-009.png",
+   "news-010.png",
+   "news-011.png",
+   "news-012.png",
+   "news-013.png",
+   "news-014.png",
+   "news-015.png",
+   "news-016.png",
+   "news-017.png",
+   "news-018.png",
+   "news-019.png",
+   "news-020.png",
+   "news-021.png",
+   "news-022.png",
+   "news-023.png",
+   "news-024.png",
+   "news-025.png",
+   "news-026.png",
+   "news-027.png",
+   "news-028.png",
+   "news-029.png",
+   "news-030.png",
+   "news-031.png",
+   "news-032.png",
+   "news-033.png",
+   "news-034.png",
+   "news-035.png",
+   "news-036.png",
+   "news-037.png",
+   "news-038.png",
+   "news-039.png",
+   "news-040.png",
+   "news-041.png",
+   "news-042.png",
+   "news-043.png",
+   "news-044.png",
+   "news-045.png",
+   "news-046.png",
+   "news-047.png",
+   "news-048.png",
+   "news-049.png",
+   "news-050.png",
+   "news-051.png",
+   "news-052.png",
+   "news-053.png",
+   "news-054.png",
+   "news-055.png",
+   "news-056.png",
+   "news-057.png",
+   "news-058.png",
+   "news-059.png",
+   "news-060.png"
+  ],
+  "status": "pending - generated manually by the owner (ASSET_SPEC.md)"
+ },
+ "text_generation": {
+  "mode": "mac_authored",
+  "local_llm_candidates": "prepared, not run (see data/manifests/flip2_jobs.json)"
+ }
+}

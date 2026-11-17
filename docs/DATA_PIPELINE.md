@@ -90,7 +90,20 @@ All pipeline outputs are committed as static data files in this repository and l
 ### 4.2 Layout
 
 - Data files live under `data/` in this repository. `data/raw/` holds unprocessed collection output and is excluded from Git (already in `.gitignore`) because it may contain copyrighted article text.
-- No other data directories exist yet. The sub-layout of `data/` and the location of the schema files are fixed when the first data files are committed, and documented here at that time: `OP-DATA-10`.
+- The sub-layout of `data/` and the location of the schema files are fixed when the first data files are committed, and documented here at that time: `OP-DATA-10`.
+
+Layout of the first data commit (2026-11-17; proposed for owner sign-off of `OP-DATA-10`, details in [data/README.md](../data/README.md)):
+
+| Path | Contents | Format |
+|---|---|---|
+| `data/corpus/` | `articles.jsonl`, `event_clusters.jsonl`, `source_registry.json`, `collection_manifest.json`, `frequency_stats.json` | JSONL / JSON |
+| `data/economy/` | `commodities.json`, `countries.json`, `country_markets.json`, `supply_chain.json`, `initial_parameters.json`, `commodity_ranking.json` | JSON |
+| `data/news/` | `episodes.jsonl`, `tier_1.json` ... `tier_4.json` | JSONL / JSON |
+| `data/schemas/` | One JSON Schema per data file type | JSON Schema |
+| `data/manifests/` | `content_manifest.json` (file hashes), `flip2_jobs.json`, `flip/` (prepared local-LLM inputs) | JSON / JSONL |
+| `data/raw/` | Collection cache, git-ignored | - |
+
+Pipeline scripts live in `scripts/` (one folder per stage) and reports in `reports/`.
 
 ## 5. Provenance
 

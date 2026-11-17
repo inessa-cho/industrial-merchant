@@ -4,7 +4,7 @@ A 60-day industrial commodity trading simulation with retro 8-bit pixel art.
 
 Buy real industrial goods, ship them between fictional countries, and sell them where the news has pushed prices up. Each day brings one news event that moves prices directly and ripples through supply chains. After 60 days, your net worth is your score.
 
-> **Status:** Specification phase. No engine, UI, or content has been implemented yet.
+> **Status:** Specification phase with first content data. A news corpus, 24 commodities, six fictional countries, a supply-chain graph and 60 news episodes are in [`data/`](data/README.md), with reports in [`reports/`](reports/). No engine or UI has been implemented yet.
 
 ## At a glance
 

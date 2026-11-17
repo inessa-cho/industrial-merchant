@@ -1,0 +1,659 @@
+{
+ "tier": 3,
+ "days": "41-50",
+ "direct_effects_per_episode": 5,
+ "episode_count": 10,
+ "episodes": [
+  {
+   "episode_id": "news-041",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-2637"
+   ],
+   "source_article_ids": [
+    "art-9f133878e6"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-10-21/nickel-extends-rebound-on-prospect-of-indonesian-production-cuts"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-10-21T12:00:00+00:00",
+     "headline": "Nickel Rallies Past $16,000 on Prospect of Indonesia Output Cuts",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported in October 2026 that nickel rallied past $16,000 a ton on the prospect of Indonesian output cuts.",
+   "fictional_headline": "Monsoon Straits Hints At Nickel Cuts; Smelters Turn Down The Volume",
+   "fictional_body": [
+    "The Straits may curb nickel output, sending prices past a nine-month range.",
+    "Smelters there burn coal for power, so less smelting means less coal demand.",
+    "Battery, stainless-steel and EV makers checked their budgets nervously."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "nickel",
+     "direction": "up",
+     "rate": 0.16
+    },
+    {
+     "commodity_id": "coal",
+     "direction": "down",
+     "rate": -0.06
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "Output cuts lift nickel and nickel-using goods; captive coal-fired smelting demand falls. Rates are game estimates, not forecasts.",
+   "visual_concept": "A nickel smelter with a giant volume knob being turned down, coal carts rolling away unused.",
+   "image_prompt_suggestion": "A nickel smelter with a giant volume knob being turned down, coal carts rolling away unused. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-041.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-10-21: Nickel Rallies Past $16,000 on Prospect of Indonesia Output Cuts"
+  },
+  {
+   "episode_id": "news-042",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-2361"
+   ],
+   "source_article_ids": [
+    "art-dd072e103e"
+   ],
+   "source_urls": [
+    "https://www.northernminer.com/news/nickel-shortage-forecast-flips-to-surplus/1003895713/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Northern Miner",
+     "published_at": "2026-10-14T19:55:05+00:00",
+     "headline": "Nickel shortage forecast flips to surplus",
+     "cluster_outlets": [
+      "The Northern Miner"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Northern Miner reported in October 2026 that a forecast nickel shortage had flipped to a surplus.",
+   "fictional_headline": "Nickel Shortage Cancelled; Surplus Arrives Wearing The Same Hat",
+   "fictional_body": [
+    "Forecasters now expect too much nickel instead of too little.",
+    "Battery and stainless buyers stopped panic-buying and started haggling.",
+    "Funds dumped nickel for scarcer minor metals, which enjoyed the attention."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "nickel",
+     "direction": "down",
+     "rate": -0.12
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "tungsten_antimony",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "A surplus outlook lowers nickel and nickel-using goods; speculative money rotates into tighter minor metals. Rates are game estimates, not forecasts.",
+   "visual_concept": "A forecaster flipping a sign from SHORTAGE to SURPLUS, both words wearing the same top hat.",
+   "image_prompt_suggestion": "A forecaster flipping a sign from SHORTAGE to SURPLUS, both words wearing the same top hat. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-042.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Northern Miner, 2026-10-14: Nickel shortage forecast flips to surplus"
+  },
+  {
+   "episode_id": "news-043",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-3484"
+   ],
+   "source_article_ids": [
+    "art-08a0e3c1df"
+   ],
+   "source_urls": [
+    "https://www.hellenicshippingnews.com/indonesia-thermal-coal-tightness-shifts-from-underground-to-above-ground/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Hellenic Shipping News",
+     "published_at": "2026-11-04T11:00:37+00:00",
+     "headline": "Indonesia thermal coal tightness shifts from underground to above ground",
+     "cluster_outlets": [
+      "Hellenic Shipping News"
+     ]
+    }
+   ],
+   "factual_event_summary": "Hellenic Shipping News reported in November 2026 that Indonesian thermal coal tightness was shifting from underground to above ground.",
+   "fictional_headline": "Straits Coal Gets Tight; Even The Coal Is Holding Its Breath",
+   "fictional_body": [
+    "Coal supply from the Straits is tightening as stockpiles and loading slow.",
+    "Utilities are switching to gas and hurrying solar orders, nudging both up.",
+    "Straits data campuses delayed openings until their power bills calm down."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "coal",
+     "direction": "up",
+     "rate": 0.12
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "nickel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "ai_servers",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Tight coal lifts coal and gas (fuel switching) and coal-powered nickel smelting costs, pushes utilities toward solar, and delays power-hungry servers. Rates are game estimates, not forecasts.",
+   "visual_concept": "A lump of coal holding its breath with puffed cheeks, a jetty with only a few loaders moving.",
+   "image_prompt_suggestion": "A lump of coal holding its breath with puffed cheeks, a jetty with only a few loaders moving. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-043.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Hellenic Shipping News, 2026-11-04: Indonesia thermal coal tightness shifts from underground to above ground"
+  },
+  {
+   "episode_id": "news-044",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-3486"
+   ],
+   "source_article_ids": [
+    "art-a032fe3410"
+   ],
+   "source_urls": [
+    "https://www.hellenicshippingnews.com/india-coal-imports-decline-5-83-to-104-57-mt-blending-purchases-fall-35-23/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Hellenic Shipping News",
+     "published_at": "2026-11-04T11:00:41+00:00",
+     "headline": "India: Coal Imports Decline 5.83% To 104.57 MT, Blending Purchases Fall 35.23%",
+     "cluster_outlets": [
+      "Hellenic Shipping News"
+     ]
+    }
+   ],
+   "factual_event_summary": "Hellenic Shipping News reported in November 2026 that India's coal imports declined 5.83% to 104.57 million tonnes, with blending purchases down 35.23%.",
+   "fictional_headline": "Kilnmark Buys Less Imported Coal; Coal Ships Take A Long Lunch",
+   "fictional_body": [
+    "Kilnmark's coal imports fell as more domestic power came from the sun.",
+    "Coal carriers from the Straits are idling at anchor, playing cards.",
+    "Solar and battery suppliers were invited to the next energy ministry meeting."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "coal",
+     "direction": "down",
+     "rate": -0.08
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "Weaker import demand lowers coal and gas; renewables gain share, lifting solar and storage demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "Coal ships anchored in a row with sailors playing cards on deck, a solar panel holding a meeting invitation.",
+   "image_prompt_suggestion": "Coal ships anchored in a row with sailors playing cards on deck, a solar panel holding a meeting invitation. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-044.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Hellenic Shipping News, 2026-11-04: India: Coal Imports Decline 5.83% To 104.57 MT, Blending Purchases Fall 35.23%"
+  },
+  {
+   "episode_id": "news-045",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-4099"
+   ],
+   "source_article_ids": [
+    "art-36e7747669"
+   ],
+   "source_urls": [
+    "https://www.power-technology.com/news/rwe-kkr-16bn-investment-uk-offshore-wind/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Power Technology",
+     "published_at": "2026-11-11T11:17:34+00:00",
+     "headline": "RWE, KKR finalise $16bn investment for UK offshore wind projects",
+     "cluster_outlets": [
+      "Power Technology"
+     ]
+    }
+   ],
+   "factual_event_summary": "Power Technology reported in November 2026 that RWE and KKR finalised a $16 billion investment in UK offshore wind projects.",
+   "fictional_headline": "Sixteen Billion For Offshore Wind; Seagulls Demand Royalties",
+   "fictional_body": [
+    "Investors finalised a 16-billion plan for giant offshore wind farms.",
+    "Turbine, tower-steel and cable makers are booking orders into next decade.",
+    "Coal and gas plants were asked to start thinking about retirement hobbies."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "up",
+     "rate": 0.1
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "coal",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "lng",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "A large wind pipeline lifts turbine, steel and copper demand while displacing future fossil generation. Rates are game estimates, not forecasts.",
+   "visual_concept": "A row of offshore wind turbines at sunset with seagulls holding royalty invoices, a coal plant knitting.",
+   "image_prompt_suggestion": "A row of offshore wind turbines at sunset with seagulls holding royalty invoices, a coal plant knitting. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-045.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Power Technology, 2026-11-11: RWE, KKR finalise $16bn investment for UK offshore wind projects"
+  },
+  {
+   "episode_id": "news-046",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-4362"
+   ],
+   "source_article_ids": [
+    "art-bed46def9d"
+   ],
+   "source_urls": [
+    "https://www.scmp.com/economy/global-economy/article/3374328/china-could-tighten-rare-earths-exports-if-us-escalates-chip-curbs-over-nvidia-analysts"
+   ],
+   "source_refs": [
+    {
+     "outlet": "South China Morning Post",
+     "published_at": "2026-11-13T13:00:08+00:00",
+     "headline": "China could tighten rare earths exports if US escalates chip curbs over Nvidia: analysts",
+     "cluster_outlets": [
+      "South China Morning Post"
+     ]
+    }
+   ],
+   "factual_event_summary": "South China Morning Post reported in November 2026 that analysts said China could tighten rare earth exports if the US escalated chip curbs over Nvidia.",
+   "fictional_headline": "Kilnmark Hints It Could Squeeze Magnets If Westhaven Squeezes Chips",
+   "fictional_body": [
+    "Analysts say Kilnmark may tighten rare-earth exports if Westhaven escalates chip curbs.",
+    "Magnet and minor-metal prices jumped on the mere hint.",
+    "Westhaven, worried, is said to be softening talk of new chip restrictions."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "rare_earth_magnets",
+     "direction": "up",
+     "rate": 0.14
+    },
+    {
+     "commodity_id": "tungsten_antimony",
+     "direction": "up",
+     "rate": 0.1
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "ai_accelerators",
+     "direction": "down",
+     "rate": -0.06
+    }
+   ],
+   "effect_rationale": "Retaliation risk lifts magnets and minor metals plus magnet-using goods; expected easing of chip curbs trims accelerator scarcity. Rates are game estimates, not forecasts.",
+   "visual_concept": "Two giant hands arm-wrestling over a table, one holding a magnet, the other a chip, nervous traders watching.",
+   "image_prompt_suggestion": "Two giant hands arm-wrestling over a table, one holding a magnet, the other a chip, nervous traders watching. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-046.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by South China Morning Post, 2026-11-13: China could tighten rare earths exports if US escalates chip curbs over Nvidia: analysts"
+  },
+  {
+   "episode_id": "news-047",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-2049"
+   ],
+   "source_article_ids": [
+    "art-7db8eebbe8"
+   ],
+   "source_urls": [
+    "https://www.northernminer.com/news/westwin-to-build-502m-nickel-refinery-in-mississippi/1003895478/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "The Northern Miner",
+     "published_at": "2026-10-06T20:55:06+00:00",
+     "headline": "Westwin to build $502M nickel refinery in Mississippi",
+     "cluster_outlets": [
+      "Mining Technology",
+      "The Northern Miner"
+     ]
+    }
+   ],
+   "factual_event_summary": "The Northern Miner and Mining Technology reported in October 2026 that Westwin plans a $502 million Class 1 nickel refinery in Mississippi.",
+   "fictional_headline": "Westhaven Gets Its Own Nickel Refinery; Straits Smelters Raise An Eyebrow",
+   "fictional_body": [
+    "A 502-million nickel refinery is planned in Westhaven to cut reliance on imports.",
+    "Battery and EV makers expect cheaper, closer nickel in a few years.",
+    "Builders ordered steel before the ink dried; coal jetties that feed Straits smelters sighed."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "nickel",
+     "direction": "down",
+     "rate": -0.07
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "steel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "coal",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "New refining capacity eases nickel and cell costs; construction uses steel; less reliance on coal-powered smelting trims coal demand. Rates are game estimates, not forecasts.",
+   "visual_concept": "A shiny nickel refinery with a ribbon, a Straits smelter raising one pixel eyebrow across the sea.",
+   "image_prompt_suggestion": "A shiny nickel refinery with a ribbon, a Straits smelter raising one pixel eyebrow across the sea. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-047.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by The Northern Miner, 2026-10-06: Westwin to build $502M nickel refinery in Mississippi"
+  },
+  {
+   "episode_id": "news-048",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-0331"
+   ],
+   "source_article_ids": [
+    "art-0276170c33"
+   ],
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-06-18/lithium-bulls-eye-demand-support-as-china-heads-for-busy-season"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Bloomberg",
+     "published_at": "2026-06-18T12:00:00+00:00",
+     "headline": "Lithium Bulls Eye Demand Support as China Heads For Busy Season",
+     "cluster_outlets": [
+      "Bloomberg"
+     ]
+    }
+   ],
+   "factual_event_summary": "Bloomberg reported in June 2026 that lithium bulls were eyeing demand support as China headed into its busy season.",
+   "fictional_headline": "Battery Busy Season Arrives; Lithium Bulls Polish Their Horns",
+   "fictional_body": [
+    "Kilnmark battery factories are heading into their busiest months.",
+    "Lithium and nickel sellers in Lodestone and the Straits raised prices to match.",
+    "Solar developers paying more for storage put a few projects back in the drawer."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "lithium",
+     "direction": "up",
+     "rate": 0.1
+    },
+    {
+     "commodity_id": "battery_cells",
+     "direction": "up",
+     "rate": 0.06
+    },
+    {
+     "commodity_id": "nickel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "down",
+     "rate": -0.05
+    }
+   ],
+   "effect_rationale": "Seasonal cell demand lifts lithium, nickel and cells; dearer storage delays some solar projects. Rates are game estimates, not forecasts.",
+   "visual_concept": "A bull with lithium-crystal horns being polished in front of a busy battery factory.",
+   "image_prompt_suggestion": "A bull with lithium-crystal horns being polished in front of a busy battery factory. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-048.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Bloomberg, 2026-06-18: Lithium Bulls Eye Demand Support as China Heads For Busy Season"
+  },
+  {
+   "episode_id": "news-049",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-1742"
+   ],
+   "source_article_ids": [
+    "art-6417e3e82a"
+   ],
+   "source_urls": [
+    "https://www.just-auto.com/news/catl-starts-trial-battery-cell-production-at-new-plant-in-hungary/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "Just Auto",
+     "published_at": "2026-09-25T08:00:25+00:00",
+     "headline": "CATL starts trial battery cell production at new plant in Hungary",
+     "cluster_outlets": [
+      "Just Auto"
+     ]
+    }
+   ],
+   "factual_event_summary": "Just Auto reported in September 2026 that CATL started trial battery cell production at its new plant in Hungary.",
+   "fictional_headline": "Kilnmark Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport",
+   "fictional_body": [
+    "Kilnmark's largest cell maker started trial production at a new overseas plant.",
+    "More cells mean cheaper packs for carmakers, who pretended to be unsurprised.",
+    "The plant is buying lithium, nickel and a small army of robot arms."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "battery_cells",
+     "direction": "down",
+     "rate": -0.07
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "lithium",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "nickel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "industrial_robots",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "New cell capacity lowers cell and EV costs while raising demand for battery metals and automation. Rates are game estimates, not forecasts.",
+   "visual_concept": "A battery cell holding a tiny passport at an airport gate, robot arms waving from a new factory.",
+   "image_prompt_suggestion": "A battery cell holding a tiny passport at an airport gate, robot arms waving from a new factory. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-049.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by Just Auto, 2026-09-25: CATL starts trial battery cell production at new plant in Hungary"
+  },
+  {
+   "episode_id": "news-050",
+   "tier": 3,
+   "days": "41-50",
+   "source_event_ids": [
+    "evt-4568"
+   ],
+   "source_article_ids": [
+    "art-98bffea8a3"
+   ],
+   "source_urls": [
+    "https://www.pv-magazine.com/2026/11/16/silver-prices-find-50-floor-as-solar-industry-seeks-to-accelerate-shift-toward-copper/"
+   ],
+   "source_refs": [
+    {
+     "outlet": "pv magazine",
+     "published_at": "2026-11-16T11:37:58+00:00",
+     "headline": "Silver prices find $50 floor as solar industry seeks to accelerate shift toward copper",
+     "cluster_outlets": [
+      "pv magazine"
+     ]
+    }
+   ],
+   "factual_event_summary": "pv magazine reported in November 2026 that silver prices found a $50 floor as the solar industry sought to accelerate a shift toward copper.",
+   "fictional_headline": "Solar Industry Breaks Up With Silver, Starts Dating Copper",
+   "fictional_body": [
+    "Panel makers are racing to replace pricey silver contacts with copper and nickel.",
+    "Copper demand ticked up; nickel got a surprise invitation too.",
+    "Cheaper contacts mean cheaper panels, which the panels find flattering."
+   ],
+   "direct_effects": [
+    {
+     "commodity_id": "copper",
+     "direction": "up",
+     "rate": 0.08
+    },
+    {
+     "commodity_id": "nickel",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "solar_panels",
+     "direction": "down",
+     "rate": -0.05
+    },
+    {
+     "commodity_id": "wind_turbines",
+     "direction": "up",
+     "rate": 0.05
+    },
+    {
+     "commodity_id": "electric_vehicles",
+     "direction": "up",
+     "rate": 0.05
+    }
+   ],
+   "effect_rationale": "Solar metallization shifts to copper and nickel, lifting their prices and copper-heavy goods while trimming module costs. Rates are game estimates, not forecasts.",
+   "visual_concept": "A solar panel handing back a silver ring and holding hands with a copper wire, a nickel coin photobombing.",
+   "image_prompt_suggestion": "A solar panel handing back a silver ring and holding hands with a copper wire, a nickel coin photobombing. -- retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+   "image_asset_filename": "news-050.png",
+   "image_status": "pending_owner_midjourney",
+   "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
+   "source_note": "Inspired by pv magazine, 2026-11-16: Silver prices find $50 floor as solar industry seeks to accelerate shift toward copper"
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-11-17",
+ "hand_adjusted": true,
+ "pipeline_stage": "Stages 3-4, 6-7 - commodity selection, trade units, base prices and stock",
+ "price_unit": "credits (game currency; 1 credit is roughly USD 1,000 of real-world value, rounded)",
+ "selection_note": "See reports/COMMODITY_RANKING.md for the candidate ranking and selection reasoning.",
+ "commodities": [
+  {
+   "commodity_id": "memory_chips",
+   "display_name": "Memory Chips",
+   "category": "semiconductor",
+   "aliases": [
+    "dram",
+    "hbmde",
+    "nand",
+    "memory chips",
+    "memory",
+    "ssds",
+    "flash memory",
+    "ddrd"
+   ],
+   "frequency_rank": 8,
+   "independent_event_count": 109,
+   "article_mentions": 109,
+   "source_balanced_share": 0.0412,
+   "trading_unit": "tray lot of 2,000 DRAM/HBM chips",
+   "estimated_base_price": 42,
+   "estimated_base_stock": 150,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-0868",
+    "evt-0417",
+    "evt-0006",
+    "evt-0003"
+   ],
+   "estimation_rationale": "Blended DRAM/HBM lot; headlines in the corpus report 2026 DRAM prices roughly doubling, so the base sits above a 2025 commodity-DRAM level. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "logic_chips",
+   "display_name": "Logic Chips",
+   "category": "semiconductor",
+   "aliases": [
+    "cpus",
+    "processors",
+    "socs",
+    "logic chips",
+    "mature-node",
+    "legacy chips",
+    "automotive chips",
+    "auto chips",
+    "microcontrollers",
+    "mcus"
+   ],
+   "frequency_rank": 17,
+   "independent_event_count": 113,
+   "article_mentions": 113,
+   "source_balanced_share": 0.01756,
+   "trading_unit": "reel lot of 10,000 mature-node chips",
+   "estimated_base_price": 22,
+   "estimated_base_stock": 260,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-4698",
+    "evt-4477",
+    "evt-4472",
+    "evt-4463"
+   ],
+   "estimation_rationale": "Microcontrollers and power/analog chips sell for low single-digit dollars each; cheapest, highest-volume good in the game. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "ai_accelerators",
+   "display_name": "AI Accelerator Chips",
+   "category": "ai_hardware",
+   "aliases": [
+    "gpus",
+    "ai chips",
+    "ai accelerators",
+    "accelerator chips",
+    "tpus",
+    "blackwell",
+    "h20",
+    "h200",
+    "mid{3}",
+    "advanced chips"
+   ],
+   "frequency_rank": 7,
+   "independent_event_count": 88,
+   "article_mentions": 90,
+   "source_balanced_share": 0.04177,
+   "trading_unit": "crate of 8 AI accelerator cards",
+   "estimated_base_price": 240,
+   "estimated_base_stock": 40,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-4572",
+    "evt-2449",
+    "evt-4728",
+    "evt-4706"
+   ],
+   "estimation_rationale": "Data-center accelerator cards sell for tens of thousands of dollars each; scarce, high-value cargo. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "ai_servers",
+   "display_name": "AI Servers",
+   "category": "ai_hardware",
+   "aliases": [
+    "ai servers",
+    "servers",
+    "server racks",
+    "nvld+",
+    "supercomputers",
+    "gpu clusters"
+   ],
+   "frequency_rank": 12,
+   "independent_event_count": 33,
+   "article_mentions": 33,
+   "source_balanced_share": 0.02187,
+   "trading_unit": "one 8-accelerator AI server node",
+   "estimated_base_price": 310,
+   "estimated_base_stock": 24,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-4735",
+    "evt-4714",
+    "evt-4690",
+    "evt-4666"
+   ],
+   "estimation_rationale": "Server node priced above an accelerator crate because it contains one plus memory, networking and chassis. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "laptops_pcs",
+   "display_name": "Laptops & PCs",
+   "category": "electronics",
+   "aliases": [
+    "laptops",
+    "pcs",
+    "notebooks",
+    "desktops",
+    "macbooks",
+    "personal computers"
+   ],
+   "frequency_rank": 14,
+   "independent_event_count": 24,
+   "article_mentions": 24,
+   "source_balanced_share": 0.0209,
+   "trading_unit": "pallet of 200 laptops",
+   "estimated_base_price": 140,
+   "estimated_base_stock": 80,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-0417",
+    "evt-4759",
+    "evt-4610",
+    "evt-4565"
+   ],
+   "estimation_rationale": "Mainstream laptop near USD 700 wholesale; tracks memory costs (corpus: PC makers squeezed by DRAM prices). Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "battery_cells",
+   "display_name": "Battery Cells",
+   "category": "battery_storage",
+   "aliases": [
+    "battery cells",
+    "lithium-ion",
+    "lfp",
+    "sodium-ion",
+    "solid-state batter",
+    "battery packs",
+    "bess",
+    "energy storage systems",
+    "storage batter"
+   ],
+   "frequency_rank": 3,
+   "independent_event_count": 419,
+   "article_mentions": 428,
+   "source_balanced_share": 0.05438,
+   "trading_unit": "container of 1 MWh of lithium-ion cells",
+   "estimated_base_price": 72,
+   "estimated_base_stock": 120,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-3841",
+    "evt-2410",
+    "evt-1607",
+    "evt-1536"
+   ],
+   "estimation_rationale": "LFP/NMC cell prices near USD 70/kWh after 2024-2025 declines; storage demand reported rising in 2026. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "electric_vehicles",
+   "display_name": "Electric Vehicles",
+   "category": "automotive",
+   "aliases": [
+    "evs",
+    "electric vehicles",
+    "electric cars",
+    "bevs",
+    "plug-in hybrids",
+    "phevs",
+    "e-trucks",
+    "electric trucks"
+   ],
+   "frequency_rank": 4,
+   "independent_event_count": 441,
+   "article_mentions": 447,
+   "source_balanced_share": 0.05382,
+   "trading_unit": "car-carrier lot of 10 EVs",
+   "estimated_base_price": 350,
+   "estimated_base_stock": 30,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-3920",
+    "evt-3381",
+    "evt-2873",
+    "evt-0026"
+   ],
+   "estimation_rationale": "Average EV at about USD 35k; bulky, high-value cargo with strong tariff sensitivity. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "solar_panels",
+   "display_name": "Solar Panels",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "modules",
+    "cells",
+    "photovoltaic",
+    "pv modules",
+    "solar"
+   ],
+   "frequency_rank": 11,
+   "independent_event_count": 391,
+   "article_mentions": 403,
+   "source_balanced_share": 0.03334,
+   "trading_unit": "container of 700 solar modules (~0.4 MW)",
+   "estimated_base_price": 40,
+   "estimated_base_stock": 160,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-2841",
+    "evt-2808",
+    "evt-2506",
+    "evt-1902"
+   ],
+   "estimation_rationale": "Module prices near USD 0.10/W after overcapacity; cheap per lot, abundant in the producer country. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "display_panels",
+   "display_name": "Display Panels",
+   "category": "electronics",
+   "aliases": [
+    "display panels",
+    "oled",
+    "lcd",
+    "panels makers",
+    "microled",
+    "display makers"
+   ],
+   "frequency_rank": 32,
+   "independent_event_count": 12,
+   "article_mentions": 12,
+   "source_balanced_share": 0.00814,
+   "trading_unit": "pallet of 500 LCD/OLED display panels",
+   "estimated_base_price": 32,
+   "estimated_base_stock": 200,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-4717",
+    "evt-4711",
+    "evt-4546",
+    "evt-2843"
+   ],
+   "estimation_rationale": "Average notebook/monitor panel around USD 60; cheap per lot, abundant in panel-making countries. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "lithium",
+   "display_name": "Lithium",
+   "category": "critical_minerals",
+   "aliases": [
+    "lithium",
+    "lithium carbonate",
+    "lithium hydroxide",
+    "spodumene"
+   ],
+   "frequency_rank": 16,
+   "independent_event_count": 69,
+   "article_mentions": 72,
+   "source_balanced_share": 0.01883,
+   "trading_unit": "10 t lot of lithium carbonate",
+   "estimated_base_price": 150,
+   "estimated_base_stock": 60,
+   "unlock_tier": 2,
+   "supporting_source_ids": [
+    "evt-3053",
+    "evt-1657",
+    "evt-1869",
+    "evt-1298"
+   ],
+   "estimation_rationale": "Carbonate near USD 15k/t; corpus shows 2026 swings (rallies, a 25% September plunge), so it is a volatile mineral. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "copper",
+   "display_name": "Copper",
+   "category": "industrial_metals",
+   "aliases": [
+    "copper"
+   ],
+   "frequency_rank": 6,
+   "independent_event_count": 158,
+   "article_mentions": 161,
+   "source_balanced_share": 0.04382,
+   "trading_unit": "10 t lot of copper cathode",
+   "estimated_base_price": 115,
+   "estimated_base_stock": 90,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-3620",
+    "evt-1628",
+    "evt-1299",
+    "evt-0848"
+   ],
+   "estimation_rationale": "Copper near USD 11-14k/t with record highs reported in 2026; core grid and electronics metal. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "steel",
+   "display_name": "Steel",
+   "category": "industrial_metals",
+   "aliases": [
+    "steel",
+    "hot-rolled",
+    "hrc",
+    "rebar",
+    "stainless"
+   ],
+   "frequency_rank": 30,
+   "independent_event_count": 54,
+   "article_mentions": 65,
+   "source_balanced_share": 0.00836,
+   "trading_unit": "100 t lot of hot-rolled coil",
+   "estimated_base_price": 75,
+   "estimated_base_stock": 200,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-4678",
+    "evt-4557",
+    "evt-4556",
+    "evt-4499"
+   ],
+   "estimation_rationale": "Hot-rolled coil around USD 700-1,000/t depending on tariffs; bulk, low value density. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "crude_oil",
+   "display_name": "Crude Oil",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "crude",
+    "oil",
+    "brent",
+    "wti",
+    "barrels",
+    "opec+"
+   ],
+   "frequency_rank": 1,
+   "independent_event_count": 250,
+   "article_mentions": 269,
+   "source_balanced_share": 0.10929,
+   "trading_unit": "parcel of 1,000 barrels of crude",
+   "estimated_base_price": 88,
+   "estimated_base_stock": 220,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-0402",
+    "evt-4253",
+    "evt-3470",
+    "evt-2082"
+   ],
+   "estimation_rationale": "Brent around USD 85-95/bbl in late 2026 after a war-driven spike; the most news-sensitive energy good. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "lng",
+   "display_name": "LNG",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "lng",
+    "liquefied natural gas",
+    "natural gas",
+    "gas prices",
+    "ttf",
+    "henry hub",
+    "exports",
+    "imports"
+   ],
+   "frequency_rank": 10,
+   "independent_event_count": 110,
+   "article_mentions": 124,
+   "source_balanced_share": 0.03664,
+   "trading_unit": "cargo slice of 10,000 MMBtu of LNG",
+   "estimated_base_price": 120,
+   "estimated_base_stock": 120,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-1670",
+    "evt-0241",
+    "evt-0021",
+    "evt-0015"
+   ],
+   "estimation_rationale": "Asian spot LNG roughly USD 12/MMBtu in calm markets, with 2026 spikes above USD 25 reported. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "industrial_robots",
+   "display_name": "Industrial Robots",
+   "category": "robotics",
+   "aliases": [
+    "industrial robots",
+    "robot arms",
+    "robotic arms",
+    "cobots",
+    "amrs",
+    "autonomous mobile robots",
+    "warehouse robots",
+    "robots",
+    "robotics"
+   ],
+   "frequency_rank": 9,
+   "independent_event_count": 413,
+   "article_mentions": 417,
+   "source_balanced_share": 0.04043,
+   "trading_unit": "lot of 4 robot arms with controllers",
+   "estimated_base_price": 200,
+   "estimated_base_stock": 35,
+   "unlock_tier": 1,
+   "supporting_source_ids": [
+    "evt-0604",
+    "evt-0007",
+    "evt-4728",
+    "evt-4724"
+   ],
+   "estimation_rationale": "Six-axis arm with controller near USD 50k; the most frequent robotics good in the corpus. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "tungsten_antimony",
+   "display_name": "Tungsten & Antimony",
+   "category": "critical_minerals",
+   "aliases": [
+    "tungsten",
+    "antimony"
+   ],
+   "frequency_rank": 25,
+   "independent_event_count": 35,
+   "article_mentions": 38,
+   "source_balanced_share": 0.00999,
+   "trading_unit": "1 t lot of tungsten concentrate / antimony ingot",
+   "estimated_base_price": 58,
+   "estimated_base_stock": 45,
+   "unlock_tier": 2,
+   "supporting_source_ids": [
+    "evt-2959",
+    "evt-1677",
+    "evt-1608",
+    "evt-4582"
+   ],
+   "estimation_rationale": "Minor metals whose prices jumped under export controls; corpus mining headlines cover new supply projects outside the dominant producer. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "rare_earth_magnets",
+   "display_name": "Rare Earth Magnets",
+   "category": "critical_minerals",
+   "aliases": [
+    "rare-earths",
+    "ndpr",
+    "neodymium",
+    "dysprosium",
+    "terbium",
+    "permanent magnets",
+    "magnets",
+    "yttrium",
+    "samarium"
+   ],
+   "frequency_rank": 15,
+   "independent_event_count": 52,
+   "article_mentions": 55,
+   "source_balanced_share": 0.0206,
+   "trading_unit": "1 t lot of NdFeB permanent magnets",
+   "estimated_base_price": 85,
+   "estimated_base_stock": 50,
+   "unlock_tier": 2,
+   "supporting_source_ids": [
+    "evt-3472",
+    "evt-2877",
+    "evt-2601",
+    "evt-3970"
+   ],
+   "estimation_rationale": "NdFeB magnets tens of USD per kg; corpus reports large price gaps between supply regions, so it is scarce and volatile. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "nickel",
+   "display_name": "Nickel",
+   "category": "critical_minerals",
+   "aliases": [
+    "nickel"
+   ],
+   "frequency_rank": 21,
+   "independent_event_count": 27,
+   "article_mentions": 29,
+   "source_balanced_share": 0.01082,
+   "trading_unit": "10 t lot of class-1 nickel",
+   "estimated_base_price": 160,
+   "estimated_base_stock": 60,
+   "unlock_tier": 3,
+   "supporting_source_ids": [
+    "evt-2049",
+    "evt-2637",
+    "evt-4758",
+    "evt-4328"
+   ],
+   "estimation_rationale": "Nickel near USD 15-16k/t, weak versus copper; supply driven by output cuts in one producer region. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "wind_turbines",
+   "display_name": "Wind Turbines",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "wind turbines",
+    "offshore wind",
+    "onshore wind",
+    "turbine blades",
+    "project"
+   ],
+   "frequency_rank": 18,
+   "independent_event_count": 56,
+   "article_mentions": 57,
+   "source_balanced_share": 0.01719,
+   "trading_unit": "one turbine blade set (3 blades)",
+   "estimated_base_price": 380,
+   "estimated_base_stock": 12,
+   "unlock_tier": 3,
+   "supporting_source_ids": [
+    "evt-4581",
+    "evt-4579",
+    "evt-4577",
+    "evt-4333"
+   ],
+   "estimation_rationale": "A blade set for a multi-MW turbine costs several hundred thousand USD; bulky, project-driven cargo. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "coal",
+   "display_name": "Thermal Coal",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "coal"
+   ],
+   "frequency_rank": 19,
+   "independent_event_count": 47,
+   "article_mentions": 47,
+   "source_balanced_share": 0.01664,
+   "trading_unit": "bulk lot of 1,000 t of thermal coal",
+   "estimated_base_price": 110,
+   "estimated_base_stock": 160,
+   "unlock_tier": 3,
+   "supporting_source_ids": [
+    "evt-4595",
+    "evt-4542",
+    "evt-4501",
+    "evt-4450"
+   ],
+   "estimation_rationale": "Seaborne thermal coal near USD 100-120/t; corpus headlines report tight supply in a major exporter and swings with gas prices. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "humanoid_robots",
+   "display_name": "Humanoid Robots",
+   "category": "robotics",
+   "aliases": [
+    "humanoids",
+    "optimus",
+    "atlas robot",
+    "figure 0d",
+    "bipedal"
+   ],
+   "frequency_rank": 13,
+   "independent_event_count": 136,
+   "article_mentions": 137,
+   "source_balanced_share": 0.02153,
+   "trading_unit": "one humanoid robot",
+   "estimated_base_price": 120,
+   "estimated_base_stock": 18,
+   "unlock_tier": 4,
+   "supporting_source_ids": [
+    "evt-2837",
+    "evt-0230",
+    "evt-0025",
+    "evt-0024"
+   ],
+   "estimation_rationale": "Early commercial humanoids priced around USD 100k+; corpus shows high hype but thin orders, so it is speculative. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "chipmaking_equipment",
+   "display_name": "Chipmaking Equipment",
+   "category": "semiconductor",
+   "aliases": [
+    "lithography",
+    "euv",
+    "semiconductor equipment",
+    "wafer fab equipment",
+    "wfe",
+    "deposition"
+   ],
+   "frequency_rank": 22,
+   "independent_event_count": 56,
+   "article_mentions": 56,
+   "source_balanced_share": 0.01075,
+   "trading_unit": "chip-tool subsystem module",
+   "estimated_base_price": 520,
+   "estimated_base_stock": 10,
+   "unlock_tier": 4,
+   "supporting_source_ids": [
+    "evt-4601",
+    "evt-4319",
+    "evt-3729",
+    "evt-2977"
+   ],
+   "estimation_rationale": "Represents a deposition/etch tool module (~USD 0.5M); most expensive, lowest-stock good; export-control sensitive. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "power_transformers",
+   "display_name": "Power Transformers",
+   "category": "energy_infrastructure",
+   "aliases": [
+    "transformers",
+    "substations",
+    "switchgear",
+    "grid equipment",
+    "electrical equipment"
+   ],
+   "frequency_rank": 27,
+   "independent_event_count": 15,
+   "article_mentions": 15,
+   "source_balanced_share": 0.00948,
+   "trading_unit": "lot of 10 distribution transformers",
+   "estimated_base_price": 400,
+   "estimated_base_stock": 15,
+   "unlock_tier": 4,
+   "supporting_source_ids": [
+    "evt-0023",
+    "evt-0022",
+    "evt-4754",
+    "evt-3834"
+   ],
+   "estimation_rationale": "Transformer lead times reported above 30 months in 2026; expensive and scarce in importing markets. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  },
+  {
+   "commodity_id": "construction_machinery",
+   "display_name": "Construction Machinery",
+   "category": "industrial_machinery",
+   "aliases": [
+    "excavators",
+    "bulldozers",
+    "cranes",
+    "heavy equipment"
+   ],
+   "frequency_rank": 28,
+   "independent_event_count": 15,
+   "article_mentions": 15,
+   "source_balanced_share": 0.00932,
+   "trading_unit": "one 20-30 t hydraulic excavator",
+   "estimated_base_price": 230,
+   "estimated_base_stock": 20,
+   "unlock_tier": 4,
+   "supporting_source_ids": [
+    "evt-4569",
+    "evt-4264",
+    "evt-4258",
+    "evt-4185"
+   ],
+   "estimation_rationale": "Mid-size excavator near USD 200-250k; demand tied to construction, mining and steel prices. Game-scale estimate (1 credit ~ USD 1,000), not a market quote."
+  }
+ ]
+}

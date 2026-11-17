@@ -1,0 +1,66 @@
+{
+ "generated_at": "2026-11-17",
+ "file_name_note": "Named flip2_jobs.json per the content task; the target node is flip1 because Flip-2 has no LLM runtime by farm policy.",
+ "purpose": "Optional expansion: 3 alternative headline/body candidates per episode from the local LLM, for editorial comparison only.",
+ "status": "prepared_not_submitted",
+ "why_not_submitted": [
+  "Flip-2, the node named in the task, is excluded from LLM work by the farm's own policy and has no ~/farm/llm runtime; running an LLM there would change the existing system.",
+  "Flip-1, the only LLM node, is busy with an approved AHF Secondary job (concurrency 1), so there is no free slot under the existing scheduler.",
+  "The farm LLM worker is project-specific (ahf_worker.py loads only the AHF project config). Running Industrial Merchant work needs im_news_worker.py and a project config deployed into ~/farm/llm via `farm llm-deploy`, which changes the farm and needs the owner's approval.",
+  "The 60 episodes are already complete and validated on the Mac, so nothing is blocked on this job."
+ ],
+ "observed_farm_state": {
+  "observed_at": "2026-11-17T18:08+09:00",
+  "flip1": {
+   "role": "only LLM node (Qwen3.5-4B Q4_K_M, llama.cpp) per hugging-face-farm docs/LOCAL_LLM.md",
+   "mode": "secondary",
+   "worker": "running",
+   "running_job": "t14-flip1-stageA-B05-ws (AHF blind test Stage A, approved, local only)",
+   "llm_concurrency": 1
+  },
+  "flip2": {
+   "role": "low-power CPU simulation node; excluded from LLM work (Android /moderate cpuset, 4 little cores)",
+   "mode": "secondary",
+   "worker": "idle",
+   "battery_temp_c": 24.5,
+   "llm_home_present": false
+  },
+  "queue_totals": {
+   "pending": 0,
+   "running": 1,
+   "paused": 0,
+   "completed": 37,
+   "failed": 7,
+   "cancelled": 8
+  }
+ },
+ "jobs": [
+  {
+   "job_name": "im-news-candidates-01",
+   "node": "flip1",
+   "class": "secondary",
+   "project": "industrial-merchant",
+   "cpu_workers": 4,
+   "units": 60,
+   "input": "data/manifests/flip/im_news_candidates.jsonl",
+   "worker": "scripts/flip/im_news_worker.py",
+   "project_config": "data/manifests/flip/industrial_merchant.json",
+   "estimated_runtime": "about 60 units x ~2-4 min each at Qwen3.5-4B Q4_K_M speeds on flip1, i.e. 2-4 h, spread over at least two 180-minute sessions with a 30-minute cooldown",
+   "output": "candidates.jsonl (status candidate_local), collected to ~/HuggingFaceFarm/results/<job_id>/"
+  }
+ ],
+ "execution_conditions": [
+  "Owner approves adding im_news_worker.py and industrial_merchant.json to the farm LLM home (farm llm-deploy).",
+  "flip1 has no running or assigned job of higher priority; AHF Stage A work has drained.",
+  "flip1 in Secondary mode, battery <= 35 C (start), thermal policy not in cooldown/sensor_check/fault, model registry verify OK.",
+  "Only one model loaded at a time (active.json guard)."
+ ],
+ "commands_after_approval": [
+  "cp scripts/flip/im_news_worker.py ~/Development/hugging-face-farm/node/llm/ && cp data/manifests/flip/industrial_merchant.json ~/Development/hugging-face-farm/node/llm/projects/",
+  "farm llm-deploy",
+  "scp data/manifests/flip/im_news_candidates.jsonl flip1:farm/llm/inputs/",
+  "farm queue submit --class secondary --project industrial-merchant --node flip1 --cpu-workers 4 -- python ~/farm/llm/im_news_worker.py --input ~/farm/llm/inputs/im_news_candidates.jsonl",
+  "farm queue collect && python3 scripts/flip/review_candidates.py ~/HuggingFaceFarm/results/<job_id>/out/candidates.jsonl"
+ ],
+ "adoption_policy": "Local LLM output is never adopted automatically. review_candidates.py structure-checks it; any adoption is a separate reviewed edit to scripts/news/episode_source.py followed by build_episodes.py and validate_data.py."
+}

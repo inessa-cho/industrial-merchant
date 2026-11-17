@@ -1,0 +1,362 @@
+{
+ "total": 71,
+ "passed": 71,
+ "failed": [],
+ "results": [
+  {
+   "check": "schema: articles.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: event_clusters.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "corpus: article_id unique",
+   "passed": true,
+   "detail": "4930 records, 4930 unique"
+  },
+  {
+   "check": "corpus: url unique",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "corpus: every article belongs to an existing cluster",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "corpus: cluster membership consistent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "corpus: no full article text stored",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: commodities.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "commodity IDs unique",
+   "passed": true,
+   "detail": "24 commodities"
+  },
+  {
+   "check": "commodity prices positive",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "commodity base stock non-negative",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "trading unit present",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "commodity supporting sources exist",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: countries.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "country IDs are exactly A-F",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "country unlock schedule matches spec",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "country commodity references valid",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "countries do not all sell the same list",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: country_markets.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "market commodity references valid",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "market base_k positive",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "market base stock non-negative",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "markets match country sell lists",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "market availability never precedes its country unlock",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "commodity unlock tier = first tier with >=2 open markets",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no commodity is open in any market before its unlock tier (no single-market dead ends)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "each commodity has a base-K spread >= 0.08 when it unlocks",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier 1: every active country has >= 6 open markets",
+   "passed": true,
+   "detail": "{'A': 13, 'B': 14, 'C': 14}"
+  },
+  {
+   "check": "tier 1: tradable commodity set equals commodities with unlock_tier <= 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier 2: every active country has >= 6 open markets",
+   "passed": true,
+   "detail": "{'A': 16, 'B': 17, 'C': 17, 'D': 10}"
+  },
+  {
+   "check": "tier 2: tradable commodity set equals commodities with unlock_tier <= 2",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier 3: every active country has >= 6 open markets",
+   "passed": true,
+   "detail": "{'A': 19, 'B': 20, 'C': 19, 'D': 11, 'E': 11}"
+  },
+  {
+   "check": "tier 3: tradable commodity set equals commodities with unlock_tier <= 3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier 4: every active country has >= 6 open markets",
+   "passed": true,
+   "detail": "{'A': 20, 'B': 24, 'C': 23, 'D': 12, 'E': 13, 'F': 16}"
+  },
+  {
+   "check": "tier 4: tradable commodity set equals commodities with unlock_tier <= 4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: supply_chain.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "supply chain references valid",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "supply chain has no self-reference",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "supply chain has no duplicate edges",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "supply chain weights within configured range and non-zero",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "supply chain outgoing edges <= 5",
+   "passed": true,
+   "detail": "[('copper', 5), ('logic_chips', 4), ('rare_earth_magnets', 4)]"
+  },
+  {
+   "check": "supply chain total |incoming weight| <= 0.9",
+   "passed": true,
+   "detail": "[('ai_servers', 0.55), ('electric_vehicles', 0.43), ('power_transformers', 0.38)]"
+  },
+  {
+   "check": "supply chain sign convention (negative only for complement_demand_drag)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "supply chain sources exist",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: episodes.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episode IDs unique",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episode count = 60",
+   "passed": true,
+   "detail": "60"
+  },
+  {
+   "check": "tier counts 30/10/10/10",
+   "passed": true,
+   "detail": "{1: 30, 2: 10, 3: 10, 4: 10}"
+  },
+  {
+   "check": "direct effect counts 3/4/5/6 per tier",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no commodity repeated within an episode",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episode commodity references valid",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episodes only affect commodities tradable in their tier",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "effect direction matches rate sign",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "effect magnitudes within tier range",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier 2-4 episodes mix up and down effects",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fictional body has exactly 3 lines",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episodes traceable to corpus events",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "episode source URLs belong to the cited events",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no source event reused across episodes",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "supply-chain ripple per episode <= 0.15 (max observed 0.045)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "direct + ripple + max drift stays under sanity threshold 0.45",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "image filenames unique",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "image filename matches episode id",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fictional text names no real countries, companies or people (spot list)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "fictional text names only countries active in the episode's tier",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier_1.json matches episodes.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier_2.json matches episodes.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier_3.json matches episodes.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tier_4.json matches episodes.jsonl",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no commodity exceeds 12% of all direct effects",
+   "passed": true,
+   "detail": "[('battery_cells', 22), ('electric_vehicles', 20), ('steel', 19)]"
+  },
+  {
+   "check": "every commodity is directly affected by at least one episode",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

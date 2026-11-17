@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "supply_chain.json",
+  "type": "object",
+  "required": [
+    "edges"
+  ],
+  "properties": {
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_commodity_id",
+          "target_commodity_id",
+          "relationship_type",
+          "signed_weight",
+          "rationale",
+          "supporting_source_ids",
+          "confidence"
+        ],
+        "properties": {
+          "source_commodity_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "target_commodity_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "relationship_type": {
+            "enum": [
+              "component_dependency",
+              "raw_material_dependency",
+              "energy_dependency",
+              "production_bottleneck",
+              "substitute",
+              "shared_demand_driver",
+              "complement_demand_drag"
+            ]
+          },
+          "signed_weight": {
+            "type": "number",
+            "minimum": -0.5,
+            "maximum": 0.5
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 15
+          },
+          "supporting_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

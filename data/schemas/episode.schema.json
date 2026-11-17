@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "News episode (one line of episodes.jsonl)",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "tier",
+    "source_event_ids",
+    "source_urls",
+    "factual_event_summary",
+    "fictional_headline",
+    "fictional_body",
+    "direct_effects",
+    "effect_rationale",
+    "visual_concept",
+    "image_asset_filename"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "pattern": "^news-\\d{3}$"
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "source_event_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^evt-\\d{4}$"
+      }
+    },
+    "source_urls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      }
+    },
+    "factual_event_summary": {
+      "type": "string",
+      "minLength": 30
+    },
+    "fictional_headline": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 110
+    },
+    "fictional_body": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 160
+      }
+    },
+    "direct_effects": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "commodity_id",
+          "direction",
+          "rate"
+        ],
+        "properties": {
+          "commodity_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "direction": {
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "rate": {
+            "type": "number",
+            "minimum": -0.4,
+            "maximum": 0.4
+          }
+        }
+      }
+    },
+    "effect_rationale": {
+      "type": "string",
+      "minLength": 20
+    },
+    "visual_concept": {
+      "type": "string",
+      "minLength": 20
+    },
+    "image_asset_filename": {
+      "type": "string",
+      "pattern": "^news-\\d{3}\\.png$"
+    }
+  }
+}

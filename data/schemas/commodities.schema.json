@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "commodities.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "commodities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "commodities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "commodity_id",
+          "display_name",
+          "category",
+          "aliases",
+          "frequency_rank",
+          "independent_event_count",
+          "trading_unit",
+          "estimated_base_price",
+          "estimated_base_stock",
+          "unlock_tier",
+          "supporting_source_ids",
+          "estimation_rationale"
+        ],
+        "properties": {
+          "commodity_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "frequency_rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "independent_event_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "trading_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimated_base_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "estimated_base_stock": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unlock_tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "supporting_source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(art-[0-9a-f]{10}|evt-\\d{4})$"
+            }
+          },
+          "estimation_rationale": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,646 @@
+{
+ "generated_at": "2026-11-17",
+ "pipeline_stage": "Stage 3 - commodity extraction (frequency counts)",
+ "counting_rule": "article_mentions counts headline or feed-snippet mentions after alias normalization; independent_event_count counts distinct event clusters.",
+ "balancing_rule": "source_balanced_share = mean over outlets of (events from that outlet mentioning the commodity / all events from that outlet).",
+ "commodities": {
+  "crude_oil": {
+   "display_name": "Crude Oil",
+   "industry": "energy_infrastructure",
+   "article_mentions": 269,
+   "headline_mentions": 178,
+   "independent_event_count": 250,
+   "source_diversity": 17,
+   "priority_outlet_events": 11,
+   "source_balanced_share": 0.10929
+  },
+  "marine_vessels": {
+   "display_name": "Marine Vessels",
+   "industry": "shipping_logistics",
+   "article_mentions": 464,
+   "headline_mentions": 192,
+   "independent_event_count": 445,
+   "source_diversity": 13,
+   "priority_outlet_events": 7,
+   "source_balanced_share": 0.08528
+  },
+  "battery_cells": {
+   "display_name": "Battery Cells",
+   "industry": "battery_storage",
+   "article_mentions": 428,
+   "headline_mentions": 272,
+   "independent_event_count": 419,
+   "source_diversity": 17,
+   "priority_outlet_events": 5,
+   "source_balanced_share": 0.05438
+  },
+  "electric_vehicles": {
+   "display_name": "Electric Vehicles",
+   "industry": "automotive",
+   "article_mentions": 447,
+   "headline_mentions": 287,
+   "independent_event_count": 441,
+   "source_diversity": 14,
+   "priority_outlet_events": 3,
+   "source_balanced_share": 0.05382
+  },
+  "shipping_containers": {
+   "display_name": "Shipping Containers",
+   "industry": "shipping_logistics",
+   "article_mentions": 304,
+   "headline_mentions": 130,
+   "independent_event_count": 297,
+   "source_diversity": 13,
+   "priority_outlet_events": 4,
+   "source_balanced_share": 0.04577
+  },
+  "copper": {
+   "display_name": "Copper",
+   "industry": "industrial_metals",
+   "article_mentions": 161,
+   "headline_mentions": 130,
+   "independent_event_count": 158,
+   "source_diversity": 13,
+   "priority_outlet_events": 5,
+   "source_balanced_share": 0.04382
+  },
+  "ai_accelerators": {
+   "display_name": "AI Accelerator Chips",
+   "industry": "ai_hardware",
+   "article_mentions": 90,
+   "headline_mentions": 46,
+   "independent_event_count": 88,
+   "source_diversity": 13,
+   "priority_outlet_events": 2,
+   "source_balanced_share": 0.04177
+  },
+  "memory_chips": {
+   "display_name": "Memory Chips",
+   "industry": "semiconductor",
+   "article_mentions": 109,
+   "headline_mentions": 76,
+   "independent_event_count": 109,
+   "source_diversity": 13,
+   "priority_outlet_events": 6,
+   "source_balanced_share": 0.0412
+  },
+  "industrial_robots": {
+   "display_name": "Industrial Robots",
+   "industry": "robotics",
+   "article_mentions": 417,
+   "headline_mentions": 306,
+   "independent_event_count": 413,
+   "source_diversity": 15,
+   "priority_outlet_events": 2,
+   "source_balanced_share": 0.04043
+  },
+  "lng": {
+   "display_name": "LNG",
+   "industry": "energy_infrastructure",
+   "article_mentions": 124,
+   "headline_mentions": 91,
+   "independent_event_count": 110,
+   "source_diversity": 16,
+   "priority_outlet_events": 7,
+   "source_balanced_share": 0.03664
+  },
+  "solar_panels": {
+   "display_name": "Solar Panels",
+   "industry": "energy_infrastructure",
+   "article_mentions": 403,
+   "headline_mentions": 331,
+   "independent_event_count": 391,
+   "source_diversity": 11,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.03334
+  },
+  "ai_servers": {
+   "display_name": "AI Servers",
+   "industry": "ai_hardware",
+   "article_mentions": 33,
+   "headline_mentions": 23,
+   "independent_event_count": 33,
+   "source_diversity": 8,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.02187
+  },
+  "humanoid_robots": {
+   "display_name": "Humanoid Robots",
+   "industry": "robotics",
+   "article_mentions": 137,
+   "headline_mentions": 76,
+   "independent_event_count": 136,
+   "source_diversity": 8,
+   "priority_outlet_events": 7,
+   "source_balanced_share": 0.02153
+  },
+  "laptops_pcs": {
+   "display_name": "Laptops & PCs",
+   "industry": "electronics",
+   "article_mentions": 24,
+   "headline_mentions": 15,
+   "independent_event_count": 24,
+   "source_diversity": 9,
+   "priority_outlet_events": 2,
+   "source_balanced_share": 0.0209
+  },
+  "rare_earth_magnets": {
+   "display_name": "Rare Earth Magnets",
+   "industry": "critical_minerals",
+   "article_mentions": 55,
+   "headline_mentions": 47,
+   "independent_event_count": 52,
+   "source_diversity": 14,
+   "priority_outlet_events": 4,
+   "source_balanced_share": 0.0206
+  },
+  "lithium": {
+   "display_name": "Lithium",
+   "industry": "critical_minerals",
+   "article_mentions": 72,
+   "headline_mentions": 54,
+   "independent_event_count": 69,
+   "source_diversity": 10,
+   "priority_outlet_events": 6,
+   "source_balanced_share": 0.01883
+  },
+  "logic_chips": {
+   "display_name": "Logic Chips",
+   "industry": "semiconductor",
+   "article_mentions": 113,
+   "headline_mentions": 40,
+   "independent_event_count": 113,
+   "source_diversity": 9,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01756
+  },
+  "wind_turbines": {
+   "display_name": "Wind Turbines",
+   "industry": "energy_infrastructure",
+   "article_mentions": 57,
+   "headline_mentions": 46,
+   "independent_event_count": 56,
+   "source_diversity": 6,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01719
+  },
+  "coal": {
+   "display_name": "Thermal Coal",
+   "industry": "energy_infrastructure",
+   "article_mentions": 47,
+   "headline_mentions": 36,
+   "independent_event_count": 47,
+   "source_diversity": 8,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01664
+  },
+  "uranium": {
+   "display_name": "Uranium",
+   "industry": "energy_infrastructure",
+   "article_mentions": 23,
+   "headline_mentions": 18,
+   "independent_event_count": 23,
+   "source_diversity": 3,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01109
+  },
+  "nickel": {
+   "display_name": "Nickel",
+   "industry": "critical_minerals",
+   "article_mentions": 29,
+   "headline_mentions": 15,
+   "independent_event_count": 27,
+   "source_diversity": 9,
+   "priority_outlet_events": 2,
+   "source_balanced_share": 0.01082
+  },
+  "chipmaking_equipment": {
+   "display_name": "Chipmaking Equipment",
+   "industry": "semiconductor",
+   "article_mentions": 56,
+   "headline_mentions": 30,
+   "independent_event_count": 56,
+   "source_diversity": 7,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01075
+  },
+  "refined_fuels": {
+   "display_name": "Refined Fuels",
+   "industry": "energy_infrastructure",
+   "article_mentions": 149,
+   "headline_mentions": 109,
+   "independent_event_count": 144,
+   "source_diversity": 9,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01058
+  },
+  "silicon_wafers": {
+   "display_name": "Silicon Wafers",
+   "industry": "semiconductor",
+   "article_mentions": 90,
+   "headline_mentions": 45,
+   "independent_event_count": 89,
+   "source_diversity": 8,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.01038
+  },
+  "tungsten_antimony": {
+   "display_name": "Tungsten & Antimony",
+   "industry": "critical_minerals",
+   "article_mentions": 38,
+   "headline_mentions": 31,
+   "independent_event_count": 35,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00999
+  },
+  "aircraft_engines": {
+   "display_name": "Aircraft & Engines",
+   "industry": "aerospace_defense",
+   "article_mentions": 59,
+   "headline_mentions": 19,
+   "independent_event_count": 56,
+   "source_diversity": 11,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00976
+  },
+  "power_transformers": {
+   "display_name": "Power Transformers",
+   "industry": "energy_infrastructure",
+   "article_mentions": 15,
+   "headline_mentions": 8,
+   "independent_event_count": 15,
+   "source_diversity": 8,
+   "priority_outlet_events": 3,
+   "source_balanced_share": 0.00948
+  },
+  "construction_machinery": {
+   "display_name": "Construction Machinery",
+   "industry": "industrial_machinery",
+   "article_mentions": 15,
+   "headline_mentions": 8,
+   "independent_event_count": 15,
+   "source_diversity": 7,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00932
+  },
+  "hydrogen": {
+   "display_name": "Hydrogen",
+   "industry": "energy_infrastructure",
+   "article_mentions": 49,
+   "headline_mentions": 41,
+   "independent_event_count": 45,
+   "source_diversity": 10,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.0084
+  },
+  "steel": {
+   "display_name": "Steel",
+   "industry": "industrial_metals",
+   "article_mentions": 65,
+   "headline_mentions": 26,
+   "independent_event_count": 54,
+   "source_diversity": 10,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00836
+  },
+  "servo_motors": {
+   "display_name": "Servo Motors & Actuators",
+   "industry": "robotics",
+   "article_mentions": 59,
+   "headline_mentions": 19,
+   "independent_event_count": 59,
+   "source_diversity": 7,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00822
+  },
+  "display_panels": {
+   "display_name": "Display Panels",
+   "industry": "electronics",
+   "article_mentions": 12,
+   "headline_mentions": 10,
+   "independent_event_count": 12,
+   "source_diversity": 6,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00814
+  },
+  "telecom_equipment": {
+   "display_name": "Telecom Equipment",
+   "industry": "telecommunications",
+   "article_mentions": 14,
+   "headline_mentions": 7,
+   "independent_event_count": 14,
+   "source_diversity": 6,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00777
+  },
+  "smartphones": {
+   "display_name": "Smartphones",
+   "industry": "electronics",
+   "article_mentions": 17,
+   "headline_mentions": 8,
+   "independent_event_count": 17,
+   "source_diversity": 9,
+   "priority_outlet_events": 1,
+   "source_balanced_share": 0.00612
+  },
+  "fiber_optic_cable": {
+   "display_name": "Fiber Optic Cable",
+   "industry": "telecommunications",
+   "article_mentions": 11,
+   "headline_mentions": 7,
+   "independent_event_count": 11,
+   "source_diversity": 5,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00589
+  },
+  "optical_transceivers": {
+   "display_name": "Optical Transceivers",
+   "industry": "telecommunications",
+   "article_mentions": 56,
+   "headline_mentions": 26,
+   "independent_event_count": 56,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00485
+  },
+  "cobalt": {
+   "display_name": "Cobalt",
+   "industry": "critical_minerals",
+   "article_mentions": 12,
+   "headline_mentions": 8,
+   "independent_event_count": 12,
+   "source_diversity": 5,
+   "priority_outlet_events": 5,
+   "source_balanced_share": 0.00449
+  },
+  "fertilizer": {
+   "display_name": "Fertilizer",
+   "industry": "chemicals_materials",
+   "article_mentions": 24,
+   "headline_mentions": 20,
+   "independent_event_count": 21,
+   "source_diversity": 7,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.0044
+  },
+  "auto_parts": {
+   "display_name": "Auto Parts",
+   "industry": "automotive",
+   "article_mentions": 37,
+   "headline_mentions": 20,
+   "independent_event_count": 36,
+   "source_diversity": 5,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00367
+  },
+  "iron_ore": {
+   "display_name": "Iron Ore",
+   "industry": "industrial_metals",
+   "article_mentions": 59,
+   "headline_mentions": 53,
+   "independent_event_count": 44,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00365
+  },
+  "printed_circuit_boards": {
+   "display_name": "Printed Circuit Boards",
+   "industry": "electronics",
+   "article_mentions": 29,
+   "headline_mentions": 13,
+   "independent_event_count": 29,
+   "source_diversity": 5,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00327
+  },
+  "aluminum": {
+   "display_name": "Aluminum",
+   "industry": "industrial_metals",
+   "article_mentions": 25,
+   "headline_mentions": 14,
+   "independent_event_count": 25,
+   "source_diversity": 9,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00253
+  },
+  "zinc_tin": {
+   "display_name": "Zinc & Tin",
+   "industry": "industrial_metals",
+   "article_mentions": 20,
+   "headline_mentions": 12,
+   "independent_event_count": 19,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00243
+  },
+  "graphite": {
+   "display_name": "Graphite",
+   "industry": "critical_minerals",
+   "article_mentions": 22,
+   "headline_mentions": 15,
+   "independent_event_count": 22,
+   "source_diversity": 6,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00239
+  },
+  "tires_rubber": {
+   "display_name": "Tires & Rubber",
+   "industry": "automotive",
+   "article_mentions": 16,
+   "headline_mentions": 14,
+   "independent_event_count": 16,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00192
+  },
+  "cathode_materials": {
+   "display_name": "Cathode Materials",
+   "industry": "battery_storage",
+   "article_mentions": 20,
+   "headline_mentions": 12,
+   "independent_event_count": 20,
+   "source_diversity": 7,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00187
+  },
+  "specialty_gases": {
+   "display_name": "Specialty Gases",
+   "industry": "chemicals_materials",
+   "article_mentions": 5,
+   "headline_mentions": 1,
+   "independent_event_count": 5,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00127
+  },
+  "gallium_germanium": {
+   "display_name": "Gallium & Germanium",
+   "industry": "critical_minerals",
+   "article_mentions": 13,
+   "headline_mentions": 5,
+   "independent_event_count": 13,
+   "source_diversity": 6,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00122
+  },
+  "polysilicon": {
+   "display_name": "Polysilicon",
+   "industry": "chemicals_materials",
+   "article_mentions": 17,
+   "headline_mentions": 8,
+   "independent_event_count": 16,
+   "source_diversity": 2,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.0011
+  },
+  "gas_turbines": {
+   "display_name": "Gas Turbines",
+   "industry": "energy_infrastructure",
+   "article_mentions": 7,
+   "headline_mentions": 2,
+   "independent_event_count": 7,
+   "source_diversity": 3,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00089
+  },
+  "bearings": {
+   "display_name": "Industrial Bearings",
+   "industry": "industrial_machinery",
+   "article_mentions": 5,
+   "headline_mentions": 0,
+   "independent_event_count": 5,
+   "source_diversity": 4,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00079
+  },
+  "machine_tools": {
+   "display_name": "Machine Tools",
+   "industry": "industrial_machinery",
+   "article_mentions": 5,
+   "headline_mentions": 1,
+   "independent_event_count": 5,
+   "source_diversity": 1,
+   "priority_outlet_events": 0,
+   "source_balanced_share": 0.00038
+  }
+ },
+ "industries": {
+  "shipping_logistics": {
+   "article_count": 1926,
+   "independent_event_count": 1871
+  },
+  "energy_infrastructure": {
+   "article_count": 1164,
+   "independent_event_count": 1118
+  },
+  "manufacturing": {
+   "article_count": 981,
+   "independent_event_count": 966
+  },
+  "automotive": {
+   "article_count": 930,
+   "independent_event_count": 878
+  },
+  "semiconductor": {
+   "article_count": 757,
+   "independent_event_count": 752
+  },
+  "robotics": {
+   "article_count": 573,
+   "independent_event_count": 567
+  },
+  "critical_minerals": {
+   "article_count": 533,
+   "independent_event_count": 518
+  },
+  "battery_storage": {
+   "article_count": 469,
+   "independent_event_count": 459
+  },
+  "industrial_metals": {
+   "article_count": 388,
+   "independent_event_count": 370
+  },
+  "data_center": {
+   "article_count": 346,
+   "independent_event_count": 342
+  },
+  "electronics": {
+   "article_count": 328,
+   "independent_event_count": 326
+  },
+  "telecommunications": {
+   "article_count": 256,
+   "independent_event_count": 256
+  },
+  "ai_hardware": {
+   "article_count": 210,
+   "independent_event_count": 208
+  },
+  "aerospace_defense": {
+   "article_count": 164,
+   "independent_event_count": 160
+  },
+  "chemicals_materials": {
+   "article_count": 98,
+   "independent_event_count": 94
+  },
+  "industrial_machinery": {
+   "article_count": 50,
+   "independent_event_count": 50
+  }
+ },
+ "event_types": {
+  "capacity_expansion": 1384,
+  "general_report": 866,
+  "technology_milestone": 512,
+  "demand_shift": 353,
+  "corporate_deal": 270,
+  "supply_disruption": 252,
+  "price_move": 234,
+  "earnings_results": 232,
+  "policy_regulation": 229,
+  "conflict_disruption": 139,
+  "tariff_trade_policy": 105,
+  "shortage": 97,
+  "labor": 73,
+  "export_control": 13
+ },
+ "articles_by_source": {
+  "FreightWaves": 932,
+  "Hellenic Shipping News": 627,
+  "pv magazine": 437,
+  "Semiconductor Digest": 394,
+  "The Robot Report": 387,
+  "electrive": 368,
+  "EE Times": 267,
+  "Just Auto": 252,
+  "The Northern Miner": 252,
+  "Automotive World": 202,
+  "Power Technology": 147,
+  "Mining Technology": 141,
+  "The Loadstar": 130,
+  "The Economic Times": 68,
+  "Bloomberg": 39,
+  "Seatrade Maritime News": 33,
+  "DIGITIMES Asia": 31,
+  "South China Morning Post": 29,
+  "Offshore Energy": 26,
+  "CNBC": 25,
+  "Tom's Hardware": 22,
+  "Light Reading": 17,
+  "Investing News Network (resources)": 14,
+  "The Register": 13,
+  "Rigzone": 11,
+  "gCaptain": 11,
+  "OilPrice.com": 10,
+  "The Straits Times": 9,
+  "DatacenterDynamics": 8,
+  "Yonhap News Agency (English)": 8,
+  "Nikkei Asia": 6,
+  "Utility Dive": 5,
+  "Supply Chain Dive": 5,
+  "Manufacturing Dive": 4
+ }
+}
