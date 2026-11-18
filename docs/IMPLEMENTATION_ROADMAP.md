@@ -45,7 +45,8 @@ No open item is currently marked Blocking. Numeric Balance items are filled with
 - [x] Write 60 news episodes with structured effects (v1.0.x, `data/news/`)
 - [x] Owner reviews the 60 episodes in `reports/EPISODE_REVIEW.md` (all approved, v1.0.2)
 - [x] Prepare Midjourney prompts in the editorial cartoon style (v1.0.3, `prompts/midjourney/`)
-- [ ] **Next:** owner generates and selects the 60 news images manually in Midjourney (`prompts/midjourney/generation_tracker.csv`)
+- [x] Owner generated and approved news images 001-053 in Midjourney; imported to `assets/news/` and validated (2026-11-18, ASSET_SPEC §2.3)
+- [ ] **Next:** news images 054-060 after the Midjourney allowance resets on 2026-12-10 (procedure: ASSET_SPEC §2.5; UI missing-image fallback: §2.4)
 
 ## Phase 5 — Agent Lab (next, awaiting owner authorization)
 

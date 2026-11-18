@@ -1,61 +1,61 @@
-episode_id,tier,image_asset_filename,fictional_headline,status,selected_variant,midjourney_job_url,generated_on,notes
-news-001,1,news-001.png,Arvenia Memory Fabs Sold Out Until The Heat Death Of The Universe,not_started,,,,
-news-002,1,news-002.png,"Arvenia Chipmaker Pours 38 Billion Into Two Fabs, Neighbors Ask For Quieter Concrete",not_started,,,,
-news-003,1,news-003.png,Belvaria Phone Makers Squeezed So Hard They Now Ship In Smaller Boxes,not_started,,,,
-news-004,1,news-004.png,Corvantis PC Giant Reports 'Plunge'; Laptops Seen Diving Off Desks Nationwide,not_started,,,,
-news-005,1,news-005.png,Arvenia Adds AI Chips To Its 'Do Not Ship To Belvaria' List,not_started,,,,
-news-006,1,news-006.png,Corvantis Bans Renting AI Brains By The Hour; Chip Stocks Take A Nap,not_started,,,,
-news-007,1,news-007.png,Tankers Attacked In The Narrows; Oil Traders Spill Their Coffee,not_started,,,,
-news-008,1,news-008.png,"Forecasters Spot Oil Glut On The Horizon, Possibly Just A Very Large Puddle",not_started,,,,
-news-009,1,news-009.png,World's Largest Gas Plant Hits Pause; Corvantis Exporters Hit Refresh On Prices,not_started,,,,
-news-010,1,news-010.png,Gas Hub Price Crosses 100 Per MWh; Shopkeepers Start Pricing Bread In Therms,not_started,,,,
-news-011,1,news-011.png,Copper Hits All-Time High; Pennies Demand To Be Called 'Assets',not_started,,,,
-news-012,1,news-012.png,Copper Slumps To Five-Month Low As Traders Remember Gravity,not_started,,,,
-news-013,1,news-013.png,"Arvenia Steelmaker Builds Giant Mill In Corvantis, Brings Own Sense Of Punctuality",not_started,,,,
-news-014,1,news-014.png,Factory Backlogs Pile Up So High They Need Their Own Forklift,not_started,,,,
-news-015,1,news-015.png,Corvantis Solar Gets Pricier As Tariffs Shade The Panels,not_started,,,,
-news-016,1,news-016.png,Solar Price War Breaks Out; Casualties Include Margins And One Inflatable Sun,not_started,,,,
-news-017,1,news-017.png,Grid Batteries Become The Hottest Gadget Nobody Can Fit In Their Pocket,not_started,,,,
-news-018,1,news-018.png,"Corvantis Carmaker Shutters Battery Plant, Leaves Note Saying 'Gone Charging'",not_started,,,,
-news-019,1,news-019.png,EV Tariff Deadline Delayed Again; Calendar Manufacturers Thrilled,not_started,,,,
-news-020,1,news-020.png,"Online Retail Titan Spends 10 Billion On Robots, Promises Humans Can Keep The Break Room",not_started,,,,
-news-021,1,news-021.png,Robot Orders Jump A Quarter; Robots Reportedly 'Not Surprised',not_started,,,,
-news-022,1,news-022.png,Experts Warn Power Chips May Be The Next Shortage; Power Chips Agree,not_started,,,,
-news-023,1,news-023.png,World's Biggest Power-Chip Fab Opens; Ribbon Cut With Very Precise Scissors,not_started,,,,
-news-024,1,news-024.png,Corvantis Data Centers Short On Power; Engineers Consider Hamster Wheels,not_started,,,,
-news-025,1,news-025.png,"Companies Rediscover Owning Servers, Say It's 'Like Vinyl, But Louder'",not_started,,,,
-news-026,1,news-026.png,"Social Media Giant Recycles Old Memory, Forgets To Buy New Servers",not_started,,,,
-news-027,1,news-027.png,"Everything Store Now Sells AI Chips, Includes Free Two-Day Shipping",not_started,,,,
-news-028,1,news-028.png,Big OLED Screens Boom; Living Rooms Report Feeling Watched,not_started,,,,
-news-029,1,news-029.png,Corvantis Approves Floating Gas Factory; Seagulls File Noise Complaint,not_started,,,,
-news-030,1,news-030.png,Belvaria Tech Titan Launches Yet Another Phone Brand; Marketing Team Runs Out Of Names,not_started,,,,
-news-031,2,news-031.png,Lithium Drops A Quarter In A Month; Salt Flats Report Feeling Undervalued,not_started,,,,
-news-032,2,news-032.png,Court Shuts Dalmora Lithium Mine; Miners Told To Put The Rocks Back,not_started,,,,
-news-033,2,news-033.png,Rare Earths Cost A Fortune Abroad; Magnets Start Asking For Raises,not_started,,,,
-news-034,2,news-034.png,Table Salt Battery Breakthrough Leaves Lithium Feeling Salty,not_started,,,,
-news-035,2,news-035.png,Corvantis Carmaker Ghosts Magnet Factory; Magnets Feel Repelled,not_started,,,,
-news-036,2,news-036.png,Energy Shock Hits Chip Demand; Data Centers Switch To 'Eco Mode',not_started,,,,
-news-037,2,news-037.png,Battery Projects Stuck In Grid Traffic; Utilities Honk At Each Other,not_started,,,,
-news-038,2,news-038.png,"Corvantis Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band",not_started,,,,
-news-039,2,news-039.png,Laptop Prices Rise; Shoppers Asked To Remember The Good Old Days,not_started,,,,
-news-040,2,news-040.png,Dalmora Bankrolls Rare-Earth Project; Magnets Breathe Easier,not_started,,,,
-news-041,3,news-041.png,Estovia Hints At Nickel Cuts; Smelters Turn Down The Volume,not_started,,,,
-news-042,3,news-042.png,Nickel Shortage Cancelled; Surplus Arrives Wearing The Same Hat,not_started,,,,
-news-043,3,news-043.png,Estovian Coal Gets Tight; Even The Coal Is Holding Its Breath,not_started,,,,
-news-044,3,news-044.png,Belvaria Buys Less Imported Coal; Coal Ships Take A Long Lunch,not_started,,,,
-news-045,3,news-045.png,Sixteen Billion For Offshore Wind; Seagulls Demand Royalties,not_started,,,,
-news-046,3,news-046.png,Belvaria Hints It Could Squeeze Magnets If Corvantis Squeezes Chips,not_started,,,,
-news-047,3,news-047.png,Corvantis Gets Its Own Nickel Refinery; Estovian Smelters Raise An Eyebrow,not_started,,,,
-news-048,3,news-048.png,Battery Busy Season Arrives; Lithium Bulls Polish Their Horns,not_started,,,,
-news-049,3,news-049.png,Belvaria Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport,not_started,,,,
-news-050,3,news-050.png,"Solar Industry Breaks Up With Silver, Starts Dating Copper",not_started,,,,
-news-051,4,news-051.png,Feronica Lithography Maker Raises Outlook; Chip Tools Now Booked Like Concert Tickets,not_started,,,,
-news-052,4,news-052.png,Humanoid Startup Reveals Revenue; Investors Count It Twice To Be Sure,not_started,,,,
-news-053,4,news-053.png,Feronica Carmaker Hires Humanoids; Union Asks If They Want Dental,not_started,,,,
-news-054,4,news-054.png,Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks,not_started,,,,
-news-055,4,news-055.png,Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born,not_started,,,,
-news-056,4,news-056.png,Driverless Excavators Raise A Billion; Shovels Feel Underqualified,not_started,,,,
-news-057,4,news-057.png,Chip-Tool Maker Expands Factory; Tools Now Making Tools That Make Chips,not_started,,,,
-news-058,4,news-058.png,"Belvaria Ships Humanoids By The Boatload; Prices Fall, Magnets Rise",not_started,,,,
-news-059,4,news-059.png,Grid Upgrade Orders 398 Million In Transformers; Electrons Get A Wider Highway,not_started,,,,
-news-060,4,news-060.png,Big Bank Predicts Copper To Fifteen Thousand; Copper Begins Shopping For Yachts,not_started,,,,
+episode_id,tier,image_asset_filename,fictional_headline,status,selected_variant,midjourney_job_url,generated_on,imported_on,validated_on,ui_integrated,expected_on,source_file,sha256,notes
+news-001,1,news-001.png,Arvenia Memory Fabs Sold Out Until The Heat Death Of The Universe,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-001.png,f1485e5d8181a9180f4b6272dbb75cd0421f2930621fa5c92fecb5bad9a2aca9,Midjourney image GUID e0aab765-94be-43a3-a596-9c9c9901b140
+news-002,1,news-002.png,"Arvenia Chipmaker Pours 38 Billion Into Two Fabs, Neighbors Ask For Quieter Concrete",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-002.png,29f9c89f4a59f3dba4b1a2a668a6e1128e6c43a353387bed5c3a436c25bf9a79,Midjourney image GUID d2a33ac4-16f5-4a12-afdf-0c1cf84509b3
+news-003,1,news-003.png,Belvaria Phone Makers Squeezed So Hard They Now Ship In Smaller Boxes,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-003.png,048c39bdd8220ea0097ff2784201ae3eb374b3770c6202883d0ee8ff47b7c6d1,Midjourney image GUID 5e479041-9f28-4b2e-a29d-fbf8fafab81a
+news-004,1,news-004.png,Corvantis PC Giant Reports 'Plunge'; Laptops Seen Diving Off Desks Nationwide,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-004.png,c53541e2972acd1d7331c25a45478d39c8a386d309a1753aee45d452ad363dd6,Midjourney image GUID cb24d6c3-c82c-42a6-a349-2ffa958722d6
+news-005,1,news-005.png,Arvenia Adds AI Chips To Its 'Do Not Ship To Belvaria' List,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-005.png,8f46b0749a0db6773a17a710efdcddfcfa63c14574c141d9acd0775c4acf6d91,Midjourney image GUID 85726a97-4500-458e-8530-a3516327f51f
+news-006,1,news-006.png,Corvantis Bans Renting AI Brains By The Hour; Chip Stocks Take A Nap,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-006.png,d26e3dee11a1dd8785ad322ab2c1c20fafdb27ae073164ffa3a22fc93a25ca32,Midjourney image GUID e2364d60-f0c2-4158-ab65-df6f70ba7eac
+news-007,1,news-007.png,Tankers Attacked In The Narrows; Oil Traders Spill Their Coffee,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-007.png,b18a27f8e5042a08d29edac7777a13c575172ee7615bef1f5c5c97224df19508,Midjourney image GUID 46be0f8b-2a9b-4d79-9b2d-e52cf919fe56
+news-008,1,news-008.png,"Forecasters Spot Oil Glut On The Horizon, Possibly Just A Very Large Puddle",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-008.png,f4500139a1251707a24461a6b83feb59ded2c2392f7dd4fd64a9577ffe894a5f,Midjourney image GUID 15bf6192-beea-406a-a748-f07b8572d23d
+news-009,1,news-009.png,World's Largest Gas Plant Hits Pause; Corvantis Exporters Hit Refresh On Prices,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-009.png,4899534b6b6d6ce31e81f6aa4eccd59367e2f41b06f2a2de153c6eb998088966,Midjourney image GUID ddea7b95-0c86-4da2-9753-54680899f983
+news-010,1,news-010.png,Gas Hub Price Crosses 100 Per MWh; Shopkeepers Start Pricing Bread In Therms,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-010.png,1fb64e569d9f9dd937c3594c5f2ac784ab2bb0d960950b843f50b0aad4adbad2,Midjourney image GUID 4e6fbc15-e368-4f04-9057-e682fb32ff20
+news-011,1,news-011.png,Copper Hits All-Time High; Pennies Demand To Be Called 'Assets',approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-011.png,bf35345f7f4def475a503716ccdf5082f5591fa4b916e0759c6ea8bf4fea6e36,Midjourney image GUID cdc6f6e4-5f45-428d-abdf-15d9a9521f7b
+news-012,1,news-012.png,Copper Slumps To Five-Month Low As Traders Remember Gravity,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-012.png,9e2400f881e1d239d74a6de18a61b35d8f430c7bce58e5deace6db899324f8a7,Midjourney image GUID a91fd687-6e8b-47af-aa40-e5c42374fec7
+news-013,1,news-013.png,"Arvenia Steelmaker Builds Giant Mill In Corvantis, Brings Own Sense Of Punctuality",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-013.png,f6638e182d0d4b830844be45d17a8b304b3f6d151b71133b08f8aebb2e71bcb0,Midjourney image GUID f6799e8e-3d1e-42f3-be78-f7574adb95b8
+news-014,1,news-014.png,Factory Backlogs Pile Up So High They Need Their Own Forklift,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-014.png,099004f12f9b2a361d8176a726ed2fd56b7fb46ddace20814afa740e0f3adec8,Midjourney image GUID b7c6ee3c-7038-4c97-8d40-fc3ac68a6381
+news-015,1,news-015.png,Corvantis Solar Gets Pricier As Tariffs Shade The Panels,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-015.png,c565590f95f1e4e3b2783a0bb4f4934e7395329b75714c0583053462ac4fc493,Midjourney image GUID d8173d47-282a-4e25-932a-73d100c07562
+news-016,1,news-016.png,Solar Price War Breaks Out; Casualties Include Margins And One Inflatable Sun,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-016.png,c92f178753354e1458f7289e4b4eb32a82f0efd2234d44340bbaac5a6e7e88c9,Midjourney image GUID e92be42d-c05d-4f91-b349-4cf7a1252bf4
+news-017,1,news-017.png,Grid Batteries Become The Hottest Gadget Nobody Can Fit In Their Pocket,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-17.png,a116ddffc84899f3a24cded7442f2b362cc8f8fdcb17fd4019f39273e165c615,Supplied as news-17.png; renamed to canonical name after visual check against the episode concept. Midjourney image GUID 2909b31c-275c-41a1-8804-eda2c688b9b6
+news-018,1,news-018.png,"Corvantis Carmaker Shutters Battery Plant, Leaves Note Saying 'Gone Charging'",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-018.png,82a247607c198897345230792dd54e2a32690fe8b144e9879793d9fb6aede900,Midjourney image GUID 68ef7c64-85c3-484c-93f2-fbea841901a7
+news-019,1,news-019.png,EV Tariff Deadline Delayed Again; Calendar Manufacturers Thrilled,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-019.png,a1b14f70d0801a598b81064523f80f672627e604063dd93e813843131cbf52d6,Midjourney image GUID 1c4a1abc-2dcb-4d1a-91d4-df6d03a43c2d
+news-020,1,news-020.png,"Online Retail Titan Spends 10 Billion On Robots, Promises Humans Can Keep The Break Room",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-020.png,777dd87a215777330f15345ea51dda5a5404f18c40461c17b5d0a521c7c9df80,Midjourney image GUID c1b5bdd7-b5cd-433c-9772-6d18d4e50aeb
+news-021,1,news-021.png,Robot Orders Jump A Quarter; Robots Reportedly 'Not Surprised',approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-021.png,e52dd20344e94e24f888188a20c52675005794d0525f868adfe38cdac72320b7,Midjourney image GUID 59335e80-0785-437d-a530-3fbeb5f0cac7
+news-022,1,news-022.png,Experts Warn Power Chips May Be The Next Shortage; Power Chips Agree,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-022.png,9b1b2c9f15378fa15db272d882cd09bf61bc70e0359df147d33e84209796010f,Midjourney image GUID e5f9a9ad-c6cc-49f5-b83d-a1de8f3f5961
+news-023,1,news-023.png,World's Biggest Power-Chip Fab Opens; Ribbon Cut With Very Precise Scissors,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-023.png,0ddf6b54caf35fda91823a0998de14865fc7be51956347f2540d59718a09cd2f,Midjourney image GUID 4d90c169-4cd8-4acf-ab16-1bb37ce51897
+news-024,1,news-024.png,Corvantis Data Centers Short On Power; Engineers Consider Hamster Wheels,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-024.png,c9d120044e58ba4b8268abef3c03858ad08c21ca5727f62569d45b920b88debd,Midjourney image GUID 98b270fc-9ebb-4cf9-a7f0-e01e90c9a14d
+news-025,1,news-025.png,"Companies Rediscover Owning Servers, Say It's 'Like Vinyl, But Louder'",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-025.png,b7b9af99da51daa2a4878b65852e3701268375c41c6b089f00fad8df2cfd8f86,Midjourney image GUID f83528b8-81a7-404a-9168-9930063b4472
+news-026,1,news-026.png,"Social Media Giant Recycles Old Memory, Forgets To Buy New Servers",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-026.png,6f86b65b8c667d61e519f292a1cb4fda456ed23ee224ee34989a43a47bbf30f2,Midjourney image GUID 8b326847-8ac6-4ae1-9605-8e4daed2565c
+news-027,1,news-027.png,"Everything Store Now Sells AI Chips, Includes Free Two-Day Shipping",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-027.png,2462481add6b547e82f80c8e5faf7c8fc3133ec0766645833cdff6f043ce2ba0,Midjourney image GUID e9a165bf-15b7-46c9-9d0d-a3cb7bfb450c
+news-028,1,news-028.png,Big OLED Screens Boom; Living Rooms Report Feeling Watched,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-028.png,c3b4adb36dc604344fd9fd1d9cbf72c0656016f4daafd4a0dce55f7cac65c73d,Midjourney image GUID d5ce1cb4-0df3-4d9e-aecf-53086229d4a1
+news-029,1,news-029.png,Corvantis Approves Floating Gas Factory; Seagulls File Noise Complaint,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-029.png,66c4f3aa87c7ceddbc4c259275a277d7f197e9f61dd323d0843b80544bbe5944,Midjourney image GUID e73e0b65-b137-42a7-9f54-80123a927d89
+news-030,1,news-030.png,Belvaria Tech Titan Launches Yet Another Phone Brand; Marketing Team Runs Out Of Names,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-030.png,a092f3d6307b4cea82de437d903d475cd9ee2c716e16c4ec285499414d845bc0,Midjourney image GUID 9f335950-66a8-492a-a89c-3fe79fc12cc4
+news-031,2,news-031.png,Lithium Drops A Quarter In A Month; Salt Flats Report Feeling Undervalued,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-031.png,2eec5c00bf30f7d0cf6d235d9689a2f9ff046a03aae770128351befaeccf9dc3,Midjourney image GUID e57a74d7-8853-49f1-b8c1-5a643540a186
+news-032,2,news-032.png,Court Shuts Dalmora Lithium Mine; Miners Told To Put The Rocks Back,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-032.png,2070708e16c8a8473f219984483887336b20da1d1bd747adfa1ad7e5cf7a9c95,Midjourney image GUID c983dc81-287d-4a12-bbd5-3fa850485c8f
+news-033,2,news-033.png,Rare Earths Cost A Fortune Abroad; Magnets Start Asking For Raises,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-033.png,5bfb18dd292d68100603773e5f7ba816550c14a06dbcaad8112252e60602a35d,Midjourney image GUID 201cd69b-c2a2-4c1f-814d-2b4bfea0d860
+news-034,2,news-034.png,Table Salt Battery Breakthrough Leaves Lithium Feeling Salty,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-034.png,d0f7ff8c6b56422f1703711ce919fefd4e565863300fb7183abd5b39c18d9582,Midjourney image GUID 96469a58-e71b-4735-ba16-3c0e3139462a
+news-035,2,news-035.png,Corvantis Carmaker Ghosts Magnet Factory; Magnets Feel Repelled,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-035.png,05b7117afff24c34a494dba3b3b50c75dea95a9799e2e1d157441097da65f56b,Midjourney image GUID 02158053-2653-4304-a4cf-a8e24f474798
+news-036,2,news-036.png,Energy Shock Hits Chip Demand; Data Centers Switch To 'Eco Mode',approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-036.png,4d704013a7c7d48efc524607ccb6a8eb9385c005838c4e66718322cb9b3f35ed,Midjourney image GUID edd2419e-46fb-4655-83d5-4d78e3314e49
+news-037,2,news-037.png,Battery Projects Stuck In Grid Traffic; Utilities Honk At Each Other,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-037.png,aba2ea8fc6698f8f49072051cc5d4793ac126b33c3c9648997a2fde3322d6521,Midjourney image GUID 1ca2f509-d946-44ef-a710-56c56ed0d04b
+news-038,2,news-038.png,"Corvantis Defense Ministry Funds Tungsten Mine Reboot, Insists It Is Not A Heavy-Metal Band",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-038.png,4c455bb0c586f915540cfdc34d2530350d681a14922e045806c28fb9be62dbc3,Midjourney image GUID 2f7af9eb-708e-4723-8aa4-b6250e4b7e80
+news-039,2,news-039.png,Laptop Prices Rise; Shoppers Asked To Remember The Good Old Days,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-039.png,d76f0f9f424437b304dc966ec31fae95a71b709f755f029badaa16751e0b54bd,Midjourney image GUID 86a88547-b4be-452c-b4b1-76c70a83cba3
+news-040,2,news-040.png,Dalmora Bankrolls Rare-Earth Project; Magnets Breathe Easier,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-040.png,92136cc16746aaf4820a06491eda0f7ce460e241084e55edb549a0b15d88b6dc,Midjourney image GUID ed0900dd-ac00-4380-8399-df4ef0b16b5e
+news-041,3,news-041.png,Estovia Hints At Nickel Cuts; Smelters Turn Down The Volume,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-041.png,aa00463272f4ea3d068625b1e0597b24b4277e85d0150dcb37fd874a0e4536e6,Midjourney image GUID 0f90c0bb-5d9f-4fbf-abcf-5b20585e42f8
+news-042,3,news-042.png,Nickel Shortage Cancelled; Surplus Arrives Wearing The Same Hat,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-042.png,08b41aad6baf6bfbdfc56d693f238cea8a0cd445c2db7fd62e81112eec320cd3,Midjourney image GUID b032549f-7b22-47f2-9ba1-08c3c2bddbf7
+news-043,3,news-043.png,Estovian Coal Gets Tight; Even The Coal Is Holding Its Breath,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-043.png,2cd432cf794792d69e5c52bc281af30747d9f1a909671ae742c858e69f96a81a,Midjourney image GUID b5890258-5a10-44e6-b807-aa29e663cb5b
+news-044,3,news-044.png,Belvaria Buys Less Imported Coal; Coal Ships Take A Long Lunch,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-044.png,0d395e15631c65980aef275b148a1189ecd5669ccb1d5d6cec4ebbefe6847c87,Midjourney image GUID 3813ac16-385f-4372-851e-b6c2b02fe428
+news-045,3,news-045.png,Sixteen Billion For Offshore Wind; Seagulls Demand Royalties,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-045.png,5175da6ddbdd4e650d239daa35997fe39a339b28c118588e7f568844f102e076,Midjourney image GUID e0ec36d0-e540-429b-9893-04ae06a1276e
+news-046,3,news-046.png,Belvaria Hints It Could Squeeze Magnets If Corvantis Squeezes Chips,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-046.png,b8faf82d0122929230c5a7bb59ca3dd194bf59a1cf2dbee80e05951387384eca,Midjourney image GUID 1cc5eeb3-0039-489b-9942-a2c31e3e34f5
+news-047,3,news-047.png,Corvantis Gets Its Own Nickel Refinery; Estovian Smelters Raise An Eyebrow,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-047.png,666e8c423bd5ad0b43e25fa341dc7e4c9b81768bd292ea498235d0d03428671e,Midjourney image GUID 380efbdd-924d-4e6f-a9f0-225757528478
+news-048,3,news-048.png,Battery Busy Season Arrives; Lithium Bulls Polish Their Horns,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-048.png,95d7906733b4d580a0ebe0c6d07d0d6e64a810ea0151c69d1c124d8f8c88d133,Midjourney image GUID c91f6c58-1011-4a15-86a4-05f39eaee10a
+news-049,3,news-049.png,Belvaria Cell Giant Opens Factory Abroad; Batteries Now Come With A Passport,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-049.png,31364d1add4a42253a0d44086017b057ef877941a726e630db2e1c6cb516f525,Midjourney image GUID 6d9caf2e-7135-4f01-b9f3-005ecd47c399
+news-050,3,news-050.png,"Solar Industry Breaks Up With Silver, Starts Dating Copper",approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-050.png,b91f0cd673ddfd7085b91085156476a0eb4e8a0444cec083e4a87cd608179579,Midjourney image GUID 2f64ffd4-8171-4b05-b286-3c22cca25c1d
+news-051,4,news-051.png,Feronica Lithography Maker Raises Outlook; Chip Tools Now Booked Like Concert Tickets,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-051.png,128cc83b0a6f6f58294bbc2f71527873aee797235f91109fbe1b31f78d54bddd,Midjourney image GUID ead721d8-e314-4000-844e-ef91795ce67f
+news-052,4,news-052.png,Humanoid Startup Reveals Revenue; Investors Count It Twice To Be Sure,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-052.png,8a84cc343a13a82a2235489a7e4ecc2a09f59cc856f7b03bf2cffc32f765b065,Midjourney image GUID 27f955c4-2708-4c36-89d3-5fae4d76ff85
+news-053,4,news-053.png,Feronica Carmaker Hires Humanoids; Union Asks If They Want Dental,approved,,,2026-11-18,2026-11-18,2026-11-18,no,,news-053.png,6641bb5bbd7ede44f06f6040db0e20433f1382ec78dcd7b7a9495a714b219d4d,Midjourney image GUID 0cce00aa-7220-4b4b-91a3-413cfe07511f
+news-054,4,news-054.png,Transformer Wait Times Hit 30 Months; Customers Advised To Bring Snacks,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-055,4,news-055.png,Electrical Gear Maker Builds New Plant; Transformers Line Up To Be Born,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-056,4,news-056.png,Driverless Excavators Raise A Billion; Shovels Feel Underqualified,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-057,4,news-057.png,Chip-Tool Maker Expands Factory; Tools Now Making Tools That Make Chips,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-058,4,news-058.png,"Belvaria Ships Humanoids By The Boatload; Prices Fall, Magnets Rise",not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-059,4,news-059.png,Grid Upgrade Orders 398 Million In Transformers; Electrons Get A Wider Highway,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.
+news-060,4,news-060.png,Big Bank Predicts Copper To Fifteen Thousand; Copper Begins Shopping For Yachts,not_started,,,,,,no,2026-12-10,,,Deferred: Midjourney allowance resets 2026-12-10. Prompt kept in ALL_60_PROMPTS.md.

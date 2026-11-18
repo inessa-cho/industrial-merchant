@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "prompts/midjourney"
 BANDS = {1: "1-30", 2: "31-40", 3: "41-50", 4: "51-60"}
 TRACK_COLS = ["episode_id", "tier", "image_asset_filename", "fictional_headline",
-              "status", "selected_variant", "midjourney_job_url", "generated_on", "notes"]
+              "status", "selected_variant", "midjourney_job_url", "generated_on",
+              # Asset pipeline stages (ASSET_SPEC §2.3): imported into assets/news/, validated by
+              # scripts/validate/validate_assets.py, integrated into the runtime UI (no UI exists yet).
+              "imported_on", "validated_on", "ui_integrated", "expected_on", "source_file", "sha256", "notes"]
 OWNER_COLS = TRACK_COLS[4:]
 STATUSES = "not_started | generating | selected | approved | redo"
 
