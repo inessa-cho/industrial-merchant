@@ -2,7 +2,7 @@ import json, os, tempfile, unittest
 from pathlib import Path
 
 from helpers import new_game, go_to_day, full_state, PlayerInterface, default_cfg_content
-from industrial_merchant import Game, SaveError, SaveManager
+from industrial_merchant import Game, SaveError, RunSave
 from industrial_merchant import saves
 from scripted_policy import play_day, play_game
 
@@ -71,22 +71,62 @@ class TestSaveLoad(unittest.TestCase):
             self.assertEqual(g.act(a).to_dict(), h.act(a).to_dict())
         self.assertEqual(full_state(g), full_state(h))
 
-    def test_atomic_file_slots_and_autosave(self):
+    def test_single_slot_autosave_after_every_successful_action(self):
+        """OP-GAME-11 resolved: one slot per run, autosave after each successful action and day transition."""
         with tempfile.TemporaryDirectory() as d:
-            g = new_game(313)
-            sm = SaveManager(d, g.config)
-            sm.enable_autosave(g)
-            self.assertTrue((Path(d) / "autosave.json").exists())
-            g.act({"type": "buy", "commodity": "steel", "quantity": 3})
-            sm.save(g, 2)
-            g.end_day()
-            self.assertEqual(json.loads((Path(d) / "autosave.json").read_text())["state"]["day"], 2)
-            self.assertEqual(sm.list()[2]["day"], 1)
-            self.assertEqual(sorted(os.listdir(d)), ["autosave.json", "slot2.json"])     # no temp files left
-            loaded = sm.load(2)
-            self.assertEqual(loaded.s["cargo"]["steel"]["qty"], 3)
-            with self.assertRaises(SaveError):
-                sm.save(g, 4)            # only 3 manual slots by default (OP-GAME-11 open)
+            slot = Path(d) / "run.json"
+            g = RunSave(slot).attach(new_game(313))
+            saver = RunSave(slot)
+            actions = [{"type": "buy", "commodity": "steel", "quantity": 3}, {"type": "sell", "commodity": "coal", "quantity": 1},
+                       {"type": "travel", "country": "B"}, {"type": "buy", "commodity": "steel", "quantity": 10 ** 6},
+                       {"type": "take_loan", "amount": 100}, {"type": "end_day"}, {"type": "fly"}, {"type": "set_insurance", "active": True}]
+            for a in actions:
+                before_file = slot.read_bytes()
+                r = g.act(a)
+                on_disk = json.loads(slot.read_text())
+                if r.ok:
+                    self.assertEqual(on_disk["state"], json.loads(json.dumps(g.s)), a)     # slot = state after the action
+                    self.assertEqual(on_disk["rng"]["streams"], g.rng.get_state())
+                else:
+                    self.assertEqual(slot.read_bytes(), before_file, a)                   # rejected: not saved
+            self.assertEqual(sorted(os.listdir(d)), ["run.json"])                         # one slot, no history, no temp files
+            # manual save overwrites the same slot
+            self.assertEqual(saver.save(g), slot)
+            self.assertEqual(sorted(os.listdir(d)), ["run.json"])
+            self.assertFalse(hasattr(saver, "slot_path"))
+
+    def test_resume_from_autosave_preserves_rng(self):
+        """Crash anywhere, reload the slot, continue: identical to the uninterrupted game (all streams restored)."""
+        seed = 318
+        ref, rec = scripted_run(seed)
+        with tempfile.TemporaryDirectory() as d:
+            slot = Path(d) / "run.json"
+            g = RunSave(slot).attach(new_game(seed))
+            cut = len(rec) * 2 // 3
+            for a in rec[:cut]:
+                g.act(a)
+            del g                                                                       # "crash"
+            g = RunSave(slot).load()
+            RunSave(slot).attach(g)
+            for a in rec[cut:]:
+                g.act(a)
+            self.assertEqual(full_state(g), full_state(ref))
+            self.assertEqual(g.final_report(), ref.final_report())
+            self.assertEqual(json.loads(slot.read_text())["state"]["final"], ref.final_report())
+
+    def test_persistence_is_optional(self):
+        """A plain Game does no file I/O (headless batches); autosave exists only when a RunSave is attached."""
+        g = new_game(319)
+        self.assertEqual(g._hooks, [])
+        with tempfile.TemporaryDirectory() as d:
+            import os as _os
+            cwd = _os.getcwd()
+            _os.chdir(d)
+            try:
+                play_game(PlayerInterface(g))
+                self.assertEqual(_os.listdir(d), [])
+            finally:
+                _os.chdir(cwd)
 
     def test_write_is_atomic_on_failure(self):
         with tempfile.TemporaryDirectory() as d:
@@ -132,7 +172,7 @@ class TestSaveLoad(unittest.TestCase):
 
     def test_save_records_versions(self):
         d = new_game(317).to_dict()
-        self.assertEqual((d["format"], d["format_version"]), ("industrial-merchant-save", 1))
+        self.assertEqual((d["format"], d["format_version"]), ("industrial-merchant-save", 2))
         self.assertEqual(d["rng"]["version"], "im-rng-1")
         self.assertEqual(set(d["rng"]["streams"]), {"news_schedule", "global_price_noise", "country_market_variation",
                                                    "market_inventory", "transport_accidents", "house_resale", "final_house_valuation"})
@@ -146,12 +186,13 @@ class TestCLI(unittest.TestCase):
         out = []
         with tempfile.TemporaryDirectory() as d:
             g = new_game(321)
-            sm = SaveManager(d, g.config)
-            run(g, sm, ["news", "market", "buy steel 2", "sell steel 1", "sell coal 1", "go B", "status", "save 1", "end",
-                        "load 1", "status", "report", "bogus"], out=out.append)
+            sm = RunSave(Path(d) / "run.json")
+            sm.attach(g)
+            run(g, sm, ["news", "market", "buy steel 2", "sell steel 1", "sell coal 1", "go B", "status", "save", "end",
+                        "load", "status", "report", "bogus"], out=out.append)
         text = "\n".join(out)
         for frag in ("Day 1:", "ok {\"commodity\": \"steel\", \"quantity\": 2", "rejected [market_not_open]",
-                     "saved to", "--- Day 2:", "loaded 1: day 1", "after Day 60", "unknown command"):
+                     "saved to", "--- Day 2:", "loaded: day 2", "after Day 60", "unknown command"):
             self.assertIn(frag, text)
 
 

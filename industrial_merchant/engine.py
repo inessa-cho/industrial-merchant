@@ -18,9 +18,9 @@ from .money import from_credits, to_credits, half_up, floor_dec, dec, mul_rate, 
 from .rng import Streams, rng_record
 from .rules import DAYS, MOVES_PER_DAY, tier_of_day, active_countries, market_key
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.2.0"
 SAVE_FORMAT = "industrial-merchant-save"
-SAVE_FORMAT_VERSION = 1
+SAVE_FORMAT_VERSION = 2
 
 
 class EngineError(RuntimeError):
@@ -52,7 +52,7 @@ class Rejected(Exception):
 
 
 ACTION_TYPES = ("buy", "sell", "travel", "end_day", "take_loan", "repay_loan", "upgrade_ship", "set_insurance",
-                "buy_house", "upgrade_house", "sell_house", "buy_car", "upgrade_car", "sell_car")
+                "buy_house", "sell_house", "buy_car", "upgrade_car")
 
 
 def _frac(s):
@@ -77,7 +77,7 @@ class Game:
         self.rng = Streams(master_seed)
         start = c["start"]
         self.s = {
-            "day": 0, "phase": "playing", "country": start["country"], "moves_left": MOVES_PER_DAY,
+            "day": 0, "phase": "playing", "country": rules.START_COUNTRY, "moves_left": MOVES_PER_DAY,
             "cash": from_credits(start["cash"]), "debt_principal": 0, "debt_interest": 0,
             "cargo": {},  # cid -> {"qty": int, "avg": "n/d" Fraction in deci-credits}
             "ship": {"tier": start["ship_tier"], "acquired_day": 1, "base_value": self._ship_tier(start["ship_tier"])["base_value"]},
@@ -194,10 +194,6 @@ class Game:
 
     def _cost_basis(self):
         return sum(x["qty"] * _frac(x["avg"]) for x in self.s["cargo"].values())
-
-    def _bank_here(self):
-        ac = self.config["bank"]["available_countries"]
-        return ac == "all" or self.s["country"] in ac
 
     @staticmethod
     def _depreciated(base, acquired_day, eval_day_ends, dep):
@@ -390,8 +386,6 @@ class Game:
     # ---- bank (GAME_SPEC §7.2)
     def _a_take_loan(self, a):
         amt = self._amount(a)
-        if not self._bank_here():
-            raise Rejected("bank_unavailable", "no bank in this country")
         limit = from_credits(self.config["bank"]["loan_limit"])
         if self.debt_total() + amt > limit:
             raise Rejected("loan_limit_exceeded", f"total debt would exceed the limit of {to_credits(limit)}")
@@ -402,8 +396,6 @@ class Game:
 
     def _a_repay_loan(self, a):
         amt = self._amount(a)
-        if not self._bank_here():
-            raise Rejected("bank_unavailable", "no bank in this country")
         if self.debt_total() == 0:
             raise Rejected("nothing_to_repay", "no outstanding debt")
         if amt > self.debt_total():
@@ -426,8 +418,8 @@ class Game:
         if t <= self.s["ship"]["tier"]:
             raise Rejected("not_an_upgrade", "ships can only be upgraded to a higher tier (no downgrades, no sale)")
         new = self._ship_tier(t)
-        trade_in = self.ship_value() if self.config["ship"]["upgrade_trade_in"] == "depreciated_value" else 0
-        cost = max(0, new["upgrade_cost"] - trade_in)
+        trade_in = self.ship_value()        # OP-SHIP-05 resolved: credit = depreciated value, same model as final valuation
+        cost = max(0, new["upgrade_cost"] - trade_in)   # never pays out: a credit above the price is not a sale
         if cost > self.s["cash"]:
             raise Rejected("insufficient_cash", f"upgrade costs {to_credits(cost)}")
         self.s["cash"] -= cost
@@ -443,7 +435,7 @@ class Game:
     def _a_buy_house(self, a):
         t = self._tier_param(a, len(self.config["house"]["tiers"]))
         if self.s["house"]:
-            raise Rejected("already_owned", "a house is already owned; upgrade or sell it")
+            raise Rejected("already_owned", "a house is already owned; to replace it, sell it first (GAME_SPEC §8.1)")
         price = self._house_price(t)
         if price > self.s["cash"]:
             raise Rejected("insufficient_cash", f"house costs {to_credits(price)}")
@@ -451,25 +443,6 @@ class Game:
         self.s["house"] = {"tier": t, "purchase_price": price, "acquired_day": self.s["day"]}
         self._log("buy_house", tier=t, price=price)
         return {"tier": t, "price": to_credits(price)}
-
-    def _a_upgrade_house(self, a):
-        t = self._tier_param(a, len(self.config["house"]["tiers"]))
-        h = self.s["house"]
-        if not h:
-            raise Rejected("not_owned", "no house owned; buy one first")
-        if t <= h["tier"]:
-            raise Rejected("not_an_upgrade", "upgrade to a higher tier only")
-        if self.config["house"]["upgrade_mode"] == "sell_first":
-            raise Rejected("upgrade_requires_sell_first", "this configuration requires selling the current house first")
-        price = self._house_price(t)
-        cost = price - h["purchase_price"]
-        if cost > self.s["cash"]:
-            raise Rejected("insufficient_cash", f"upgrade costs {to_credits(cost)}")
-        self.s["cash"] -= cost
-        old = h["tier"]
-        self.s["house"] = {"tier": t, "purchase_price": price, "acquired_day": self.s["day"]}
-        self._log("upgrade_house", from_tier=old, to_tier=t, cost=cost)
-        return {"from_tier": old, "to_tier": t, "cost": to_credits(cost)}
 
     def _a_sell_house(self, a):
         h = self.s["house"]
@@ -517,18 +490,6 @@ class Game:
         self._log("upgrade_car", from_tier=old, to_tier=t, cost=cost, trade_in=trade_in)
         return {"from_tier": old, "to_tier": t, "cost": to_credits(cost)}
 
-    def _a_sell_car(self, a):
-        if not self.s["car"]:
-            raise Rejected("not_owned", "no car owned")
-        if not self.config["car"]["can_sell"]:
-            raise Rejected("sale_not_permitted", "cars cannot be sold under the current rules (OP-CAR-03 open)")
-        value = self.car_value()
-        self.s["cash"] += value
-        tier = self.s["car"]["tier"]
-        self.s["car"] = None
-        self._log("sell_car", tier=tier, value=value)
-        return {"tier": tier, "value": to_credits(value)}
-
     # ---- end of day, interest, final evaluation
     def _a_end_day(self, a):
         s = self.s
@@ -544,8 +505,7 @@ class Game:
             s["phase"] = "finished"
             return {"ended_day": ended, "interest": to_credits(interest), "finished": True, "net_worth": s["final"]["net_worth"]}
         self._start_day(ended + 1)
-        return {"ended_day": ended, "interest": to_credits(interest), "finished": False, "new_day": s["day"],
-                "episode_id": s["news_schedule"][s["day"] - 1]}
+        return {"ended_day": ended, "interest": to_credits(interest), "finished": False, "new_day": s["day"]}
 
     def _final_evaluation(self):
         """GAME_SPEC §9: N = C + V_cargo + V_house + V_car + V_ship - D. Computed once after Day 60 ends; stored."""
@@ -596,16 +556,9 @@ class Game:
 
     # ================================================================== public observation (GAME_SPEC §3.1, §6)
     def _news_public(self, day):
+        """GAME_SPEC §3 (OP-GAME-09 resolved): players see the headline and body only. No effect data, no episode id."""
         ep = self.content.episodes[self.s["news_schedule"][day - 1]]
-        vis = self.config["news"]["effect_visibility"]
-        out = {"day": day, "episode_id": ep["episode_id"], "headline": ep["headline"], "body": list(ep["body"]), "image": ep["image"]}
-        if vis == "commodities":
-            out["effects"] = [{"commodity": c} for c, _, _ in ep["effects"]]
-        elif vis == "direction":
-            out["effects"] = [{"commodity": c, "direction": dr} for c, _, dr in ep["effects"]]
-        elif vis == "full":
-            out["effects"] = [{"commodity": c, "direction": dr, "rate": r} for c, r, dr in ep["effects"]]
-        return out
+        return {"day": day, "headline": ep["headline"], "body": list(ep["body"]), "image": ep["image"]}
 
     def observe(self, include_log=True, include_news_history=True):
         """Everything a player can see right now, as a fresh JSON-compatible dict. Never other countries' live markets."""
@@ -635,7 +588,6 @@ class Game:
                 "cash": to_credits(s["cash"]),
                 "debt": {"principal": to_credits(s["debt_principal"]), "interest": to_credits(s["debt_interest"]), "total": to_credits(self.debt_total())},
                 "loan_headroom": to_credits(max(0, from_credits(self.config["bank"]["loan_limit"]) - self.debt_total())),
-                "bank_available_here": self._bank_here(),
                 "cargo": {cid: {"quantity": h["qty"], "avg_purchase_price": round(float(_frac(h["avg"])) / 10, 4)}
                           for cid, h in ((c, s["cargo"][c]) for c in ct.commodity_order if c in s["cargo"])},
                 "cargo_used": self.cargo_used(), "capacity": cap, "capacity_free": cap - self.cargo_used(),
@@ -702,15 +654,15 @@ class Game:
                 if c != here:
                     out.append({"type": "travel", "country": c})
         out.append({"type": "set_insurance", "active": not s["insurance"]["active"]})
-        if self._bank_here():
-            head = from_credits(self.config["bank"]["loan_limit"]) - self.debt_total()
-            if head > 0:
-                out.append({"type": "take_loan", "min_amount": 0.1, "max_amount": to_credits(head)})
-            mr = min(self.debt_total(), s["cash"])
-            if mr > 0:
-                out.append({"type": "repay_loan", "min_amount": min(self.config["bank"]["min_repayment"], to_credits(mr)), "max_amount": to_credits(mr)})
+        # banking is available in every active country (OP-BANK-05 resolved)
+        head = from_credits(self.config["bank"]["loan_limit"]) - self.debt_total()
+        if head > 0:
+            out.append({"type": "take_loan", "min_amount": 0.1, "max_amount": to_credits(head)})
+        mr = min(self.debt_total(), s["cash"])
+        if mr > 0:
+            out.append({"type": "repay_loan", "min_amount": min(self.config["bank"]["min_repayment"], to_credits(mr)), "max_amount": to_credits(mr)})
         for t in range(s["ship"]["tier"] + 1, len(self.config["ship"]["tiers"]) + 1):
-            trade_in = self.ship_value() if self.config["ship"]["upgrade_trade_in"] == "depreciated_value" else 0
+            trade_in = self.ship_value()
             cost = max(0, self._ship_tier(t)["upgrade_cost"] - trade_in)
             if cost <= s["cash"]:
                 out.append({"type": "upgrade_ship", "tier": t, "cost": to_credits(cost)})
@@ -719,11 +671,6 @@ class Game:
             out += [{"type": "buy_house", "tier": t, "cost": to_credits(self._house_price(t))} for t in range(1, ht + 1) if self._house_price(t) <= s["cash"]]
         else:
             out.append({"type": "sell_house"})
-            if self.config["house"]["upgrade_mode"] != "sell_first":
-                for t in range(s["house"]["tier"] + 1, ht + 1):
-                    cost = self._house_price(t) - s["house"]["purchase_price"]
-                    if cost <= s["cash"]:
-                        out.append({"type": "upgrade_house", "tier": t, "cost": to_credits(cost)})
         ctiers = len(self.config["car"]["tiers"])
         if not s["car"]:
             out += [{"type": "buy_car", "tier": t, "cost": to_credits(self._car_price(t))} for t in range(1, ctiers + 1) if self._car_price(t) <= s["cash"]]
@@ -733,8 +680,6 @@ class Game:
                 cost = max(0, self._car_price(t) - trade_in)
                 if cost <= s["cash"]:
                     out.append({"type": "upgrade_car", "tier": t, "cost": to_credits(cost)})
-            if self.config["car"]["can_sell"]:
-                out.append({"type": "sell_car"})
         out.append({"type": "end_day"})
         return out
 

@@ -111,7 +111,8 @@ class TestProgression(unittest.TestCase):
         for cid, rate, _ in ep["effects"]:
             self.assertNotEqual(first["ref"][cid], p0[cid])
             self.assertEqual(rate > 0, first["ref"][cid] > p0[cid] * 0.97 if rate > 0.03 else True)
-        self.assertEqual(g.observe()["news"]["episode_id"], first["episode_id"])
+        self.assertEqual(g.observe()["news"]["headline"], ep["headline"])
+        self.assertEqual(g.s["country"], "A")            # OP-GAME-04 resolved: start in Arvenia
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Minimal development CLI (not the game UI). All rules live in the engine; this only parses commands.
 
-    python3 -m industrial_merchant --seed 42 [--saves DIR] [--overrides FILE]
+    python3 -m industrial_merchant --seed 42 [--save FILE] [--overrides FILE]
+    python3 -m industrial_merchant --load FILE                 # continue a run from its save slot
     python3 -m industrial_merchant --seed 42 --commands "buy steel 5; go B; sell steel 5; end"
 """
 import argparse, json, shlex, sys
@@ -9,14 +10,14 @@ from .config import Config
 from .content import Content
 from .engine import Game, SaveError
 from .interface import PlayerInterface
-from .saves import SaveManager
+from .saves import RunSave, read
 
 HELP = """commands:
   news | market | status | cargo | log [commodity] | actions | rules
   buy <commodity> <qty> | sell <commodity> <qty> | go <A-F>
   loan <amount> | repay <amount> | insure on|off | ship <tier>
   house buy|upgrade <tier> | house sell | car buy|upgrade <tier> | car sell
-  end | save <slot> | load <slot|autosave> | saves | report | json | help | quit"""
+  end | save | load | report | json | help | quit     (one save slot per run; autosaved after every successful action)"""
 
 
 def fmt_market(o):
@@ -77,7 +78,7 @@ def run(game, saves, lines, out=print, autosave=True):
                 out(HELP)
             elif c == "news":
                 n = player.observe(include_log=False, include_news_history=False)["news"]
-                out(f"Day {n['day']}: {n['headline']}\n  " + "\n  ".join(n["body"]) + (f"\n  effects: {n['effects']}" if "effects" in n else ""))
+                out(f"Day {n['day']}: {n['headline']}\n  " + "\n  ".join(n["body"]))
             elif c == "market":
                 out(fmt_market(player.observe(include_log=False, include_news_history=False)))
             elif c in ("status", "cargo"):
@@ -95,16 +96,13 @@ def run(game, saves, lines, out=print, autosave=True):
             elif c == "json":
                 out(json.dumps(player.observe(), indent=1))
             elif c == "save":
-                out(f"saved to {saves.save(game, int(words[1]))}")
+                out(f"saved to {saves.save(game)}")
             elif c == "load":
-                slot = words[1] if words[1] == "autosave" else int(words[1])
-                game = saves.load(slot)
+                game = saves.load()
                 player = PlayerInterface(game)
                 if autosave:
-                    saves.enable_autosave(game)
-                out(f"loaded {slot}: day {game.day}")
-            elif c == "saves":
-                out(json.dumps(saves.list(), indent=1))
+                    saves.attach(game)
+                out(f"loaded: day {game.day}")
             else:
                 a = parse(words)
                 if a is None:
@@ -127,21 +125,21 @@ def run(game, saves, lines, out=print, autosave=True):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="industrial_merchant", description="Industrial Merchant development CLI")
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--saves", default="saves", help="save directory (default ./saves)")
+    ap.add_argument("--save", default="saves/run.json", help="this run's single save slot (default saves/run.json)")
     ap.add_argument("--overrides", help="JSON file with configuration overrides")
-    ap.add_argument("--load", help="start from a save file instead of a new game")
+    ap.add_argument("--load", help="continue the run saved in this file (it becomes the run's slot)")
     ap.add_argument("--commands", help="semicolon-separated commands to run non-interactively")
     ap.add_argument("--no-autosave", action="store_true")
     args = ap.parse_args(argv)
     if args.load:
-        from .saves import read
         game = read(args.load)
+        args.save = args.load
     else:
         cfg = Config.load(overrides=args.overrides)
         game = Game(args.seed, cfg, Content.load(cfg))
-    saves = SaveManager(args.saves, game.config)
+    saves = RunSave(args.save)
     if not args.no_autosave:
-        saves.enable_autosave(game)
+        saves.attach(game)
     if args.commands is not None:
         run(game, saves, args.commands.split(";"), autosave=not args.no_autosave)
         return 0

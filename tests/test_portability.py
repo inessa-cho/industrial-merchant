@@ -10,8 +10,11 @@ from industrial_merchant import portable_math as pm
 from industrial_merchant.rng import derive
 from scripted_policy import play_game
 
-GOLDEN_GAME_SEED0 = "760039f41389908b35324a81ee2848cf0c7f56b4e5b3e1545e1faa8f64831d8c"
-GOLDEN_NET_WORTH_SEED0 = 24201.0
+# Updated for engine 0.2.0: the resolved ship-upgrade credit (OP-SHIP-05) changes the seed-0 run from its first
+# upgrade (day 5, credit 2,952.0); all 49 transactions before it are identical to 0.1.0 (verified 2026-11-18).
+# 0.1.0 values: 760039f41389908b35324a81ee2848cf0c7f56b4e5b3e1545e1faa8f64831d8c / 24201.0
+GOLDEN_GAME_SEED0 = "89d582b49775d6322567e2fca64b3b78ff51f5fff9aea57b61a76cc01b3bd9f7"
+GOLDEN_NET_WORTH_SEED0 = 515866.4
 
 
 class TestPortability(unittest.TestCase):

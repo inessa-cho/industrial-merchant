@@ -1,87 +1,676 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$comment": "Schema of the RESOLVED engine configuration: economy (from data/economy/initial_parameters.json) + game systems (config/game_config.json) + optional Balance Lab overrides. Structural rules (days, tiers, moves, markets, countries, commodities) are not configurable and are not part of this schema.",
+ "$comment": "Schema of the RESOLVED engine configuration: economy (from data/economy/initial_parameters.json) + game systems (config/game_config.json) + optional Balance Lab overrides. Structural rules (days, tiers, moves, markets, countries, commodities) are not configurable and are not part of this schema. Structural rules resolved 2026-11-18 (start country, news visibility, save policy, ship upgrade credit, bank availability, insurance billing, house replacement, car sale) are fixed in the engine and rejected here as unknown keys.",
  "type": "object",
  "additionalProperties": false,
- "required": ["economy", "start", "price_rounding", "news", "ship", "bank", "insurance", "house", "car", "save", "content_overrides"],
+ "required": [
+  "economy",
+  "start",
+  "price_rounding",
+  "ship",
+  "bank",
+  "insurance",
+  "house",
+  "car",
+  "content_overrides"
+ ],
  "properties": {
   "economy": {
-   "type": "object", "additionalProperties": false,
-   "required": ["random_drift", "price_bounds", "sanity_threshold", "k_variation", "inventory_u", "supply_chain", "news"],
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "random_drift",
+    "price_bounds",
+    "sanity_threshold",
+    "k_variation",
+    "inventory_u",
+    "supply_chain",
+    "news"
+   ],
    "properties": {
-    "random_drift": {"type": "object", "additionalProperties": false, "required": ["distribution", "mean", "sd", "bounds"],
-     "properties": {"distribution": {"enum": ["truncated_normal"]}, "mean": {"type": "number"}, "sd": {"type": "number", "minimum": 0},
-      "bounds": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": -0.5, "maximum": 0.5}}}},
-    "price_bounds": {"type": "object", "additionalProperties": false, "required": ["L", "U", "scope"],
-     "properties": {"L": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "U": {"type": "number", "minimum": 1}, "scope": {"enum": ["global"]}}},
-    "sanity_threshold": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
-    "k_variation": {"type": "object", "additionalProperties": false, "required": ["process", "step_sd", "max_deviation_from_base"],
-     "properties": {"process": {"enum": ["bounded_random_walk_around_base"]}, "step_sd": {"type": "number", "minimum": 0},
-      "max_deviation_from_base": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}}},
-    "inventory_u": {"type": "object", "additionalProperties": false, "required": ["distribution", "bounds"],
-     "properties": {"distribution": {"enum": ["uniform"]},
-      "bounds": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": -1, "maximum": 5}}}},
-    "supply_chain": {"type": "object", "additionalProperties": false, "required": ["weight_range", "max_outgoing_edges", "propagation_steps"],
-     "properties": {"weight_range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": -1, "maximum": 1}},
-      "max_outgoing_edges": {"type": "integer", "minimum": 0}, "propagation_steps": {"const": 1}}},
-    "news": {"type": "object", "additionalProperties": false, "required": ["direct_rate_range_by_tier", "min_effects_per_direction_by_tier"],
-     "properties": {"direct_rate_range_by_tier": {"type": "object", "required": ["1", "2", "3", "4"], "additionalProperties": false,
-       "properties": {"1": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 0.9}},
-        "2": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 0.9}},
-        "3": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 0.9}},
-        "4": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 0.9}}}},
-      "min_effects_per_direction_by_tier": {"type": "object", "required": ["1", "2", "3", "4"], "additionalProperties": false,
-       "properties": {"1": {"type": "object", "required": ["up", "down"], "additionalProperties": false, "properties": {"up": {"type": "integer", "minimum": 0}, "down": {"type": "integer", "minimum": 0}}},
-        "2": {"type": "object", "required": ["up", "down"], "additionalProperties": false, "properties": {"up": {"type": "integer", "minimum": 0}, "down": {"type": "integer", "minimum": 0}}},
-        "3": {"type": "object", "required": ["up", "down"], "additionalProperties": false, "properties": {"up": {"type": "integer", "minimum": 0}, "down": {"type": "integer", "minimum": 0}}},
-        "4": {"type": "object", "required": ["up", "down"], "additionalProperties": false, "properties": {"up": {"type": "integer", "minimum": 0}, "down": {"type": "integer", "minimum": 0}}}}}}}
+    "random_drift": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "distribution",
+      "mean",
+      "sd",
+      "bounds"
+     ],
+     "properties": {
+      "distribution": {
+       "enum": [
+        "truncated_normal"
+       ]
+      },
+      "mean": {
+       "type": "number"
+      },
+      "sd": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bounds": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "minimum": -0.5,
+        "maximum": 0.5
+       }
+      }
+     }
+    },
+    "price_bounds": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "L",
+      "U",
+      "scope"
+     ],
+     "properties": {
+      "L": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1
+      },
+      "U": {
+       "type": "number",
+       "minimum": 1
+      },
+      "scope": {
+       "enum": [
+        "global"
+       ]
+      }
+     }
+    },
+    "sanity_threshold": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 2
+    },
+    "k_variation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "process",
+      "step_sd",
+      "max_deviation_from_base"
+     ],
+     "properties": {
+      "process": {
+       "enum": [
+        "bounded_random_walk_around_base"
+       ]
+      },
+      "step_sd": {
+       "type": "number",
+       "minimum": 0
+      },
+      "max_deviation_from_base": {
+       "type": "number",
+       "minimum": 0,
+       "exclusiveMaximum": 1
+      }
+     }
+    },
+    "inventory_u": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "distribution",
+      "bounds"
+     ],
+     "properties": {
+      "distribution": {
+       "enum": [
+        "uniform"
+       ]
+      },
+      "bounds": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 5
+       }
+      }
+     }
+    },
+    "supply_chain": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "weight_range",
+      "max_outgoing_edges",
+      "propagation_steps"
+     ],
+     "properties": {
+      "weight_range": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       }
+      },
+      "max_outgoing_edges": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "propagation_steps": {
+       "const": 1
+      }
+     }
+    },
+    "news": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "direct_rate_range_by_tier",
+      "min_effects_per_direction_by_tier"
+     ],
+     "properties": {
+      "direct_rate_range_by_tier": {
+       "type": "object",
+       "required": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "1": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+         }
+        },
+        "2": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+         }
+        },
+        "3": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+         }
+        },
+        "4": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+         }
+        }
+       }
+      },
+      "min_effects_per_direction_by_tier": {
+       "type": "object",
+       "required": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "1": {
+         "type": "object",
+         "required": [
+          "up",
+          "down"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "up": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "down": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "2": {
+         "type": "object",
+         "required": [
+          "up",
+          "down"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "up": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "down": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "3": {
+         "type": "object",
+         "required": [
+          "up",
+          "down"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "up": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "down": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "4": {
+         "type": "object",
+         "required": [
+          "up",
+          "down"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "up": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "down": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     }
+    }
    }
   },
-  "start": {"type": "object", "additionalProperties": false, "required": ["cash", "country", "ship_tier"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "cash": {"type": "number", "minimum": 0}, "country": {"enum": ["A", "B", "C"]}, "ship_tier": {"type": "integer", "minimum": 1}}},
-  "price_rounding": {"type": "object", "additionalProperties": false, "required": ["threshold", "step_below", "step_at_or_above"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "note": {"type": "string"}, "threshold": {"type": "number", "minimum": 0},
-    "step_below": {"enum": [0.1, 1]}, "step_at_or_above": {"enum": [0.1, 1, 10]}}},
-  "news": {"type": "object", "additionalProperties": false, "required": ["effect_visibility"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "effect_visibility": {"enum": ["none", "commodities", "direction", "full"]}}},
-  "ship": {"type": "object", "additionalProperties": false, "required": ["tiers", "depreciation", "upgrade_trade_in"],
-   "properties": {"open_parameter_refs": {"type": "array"},
-    "tiers": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["tier", "capacity", "upgrade_cost", "base_value"],
-     "properties": {"tier": {"type": "integer", "minimum": 1}, "capacity": {"type": "integer", "minimum": 1}, "upgrade_cost": {"type": "number", "minimum": 0}, "base_value": {"type": "number", "minimum": 0}}}},
-    "depreciation": {"type": "object", "additionalProperties": false, "required": ["method", "rate_per_day", "floor_fraction"],
-     "properties": {"method": {"enum": ["linear", "declining_balance"]}, "rate_per_day": {"type": "number", "minimum": 0, "maximum": 1}, "floor_fraction": {"type": "number", "minimum": 0, "maximum": 1}}},
-    "upgrade_trade_in": {"enum": ["none", "depreciated_value"]}}},
-  "bank": {"type": "object", "additionalProperties": false, "required": ["interest_rate_per_day", "accrual", "loan_limit", "min_repayment", "available_countries"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "interest_rate_per_day": {"type": "number", "minimum": 0, "maximum": 1},
-    "accrual": {"enum": ["daily_compound_at_day_end"]}, "loan_limit": {"type": "number", "minimum": 0}, "min_repayment": {"type": "number", "minimum": 0.1},
-    "available_countries": {"type": ["string", "array"]}}},
-  "insurance": {"type": "object", "additionalProperties": false,
-   "required": ["billing", "premium_rate", "accident_probability_per_move", "loss_rate", "compensation_rate", "compensation_price_basis", "coverage"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "billing": {"enum": ["per_move_on_cargo_cost_basis"]},
-    "premium_rate": {"type": "number", "minimum": 0, "maximum": 1}, "accident_probability_per_move": {"type": "number", "minimum": 0, "maximum": 1},
-    "loss_rate": {"type": "number", "minimum": 0, "maximum": 1}, "compensation_rate": {"type": "number", "minimum": 0, "maximum": 1},
-    "compensation_price_basis": {"enum": ["average_purchase_price"]}, "coverage": {"enum": ["each_move_while_policy_active"]}}},
-  "house": {"type": "object", "additionalProperties": false, "required": ["tiers", "upgrade_mode", "adjustment_distribution", "adjustment_bounds"],
-   "properties": {"open_parameter_refs": {"type": "array"},
-    "tiers": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["tier", "price"],
-     "properties": {"tier": {"type": "integer", "minimum": 1}, "price": {"type": "number", "exclusiveMinimum": 0}}}},
-    "upgrade_mode": {"enum": ["trade_in_at_purchase_price", "sell_first"]}, "adjustment_distribution": {"enum": ["uniform"]},
-    "adjustment_bounds": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": -0.2, "maximum": 0.2}}}},
-  "car": {"type": "object", "additionalProperties": false, "required": ["tiers", "depreciation", "can_sell", "upgrade_trade_in"],
-   "properties": {"open_parameter_refs": {"type": "array"},
-    "tiers": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["tier", "price"],
-     "properties": {"tier": {"type": "integer", "minimum": 1}, "price": {"type": "number", "exclusiveMinimum": 0}}}},
-    "depreciation": {"type": "object", "additionalProperties": false, "required": ["method", "rate_per_day", "floor_fraction"],
-     "properties": {"method": {"enum": ["linear", "declining_balance"]}, "rate_per_day": {"type": "number", "minimum": 0, "maximum": 1}, "floor_fraction": {"type": "number", "minimum": 0, "maximum": 1}}},
-    "can_sell": {"type": "boolean"}, "upgrade_trade_in": {"enum": ["none", "depreciated_value"]}}},
-  "save": {"type": "object", "additionalProperties": false, "required": ["manual_slots", "autosave", "saving_allowed"],
-   "properties": {"open_parameter_refs": {"type": "array"}, "manual_slots": {"type": "integer", "minimum": 0, "maximum": 99},
-    "autosave": {"enum": ["after_day_start", "off"]}, "saving_allowed": {"enum": ["between_actions"]}}},
-  "content_overrides": {"type": "object", "additionalProperties": false,
-   "properties": {"commodity_base_price": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
-    "market": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": false,
-     "properties": {"base_k": {"type": "number", "exclusiveMinimum": 0}, "base_stock": {"type": "integer", "minimum": 0}}}},
-    "effect_rate": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "number"}}},
-    "edge_weight": {"type": "object", "additionalProperties": {"type": "number"}}}}
+  "start": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cash",
+    "ship_tier"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "cash": {
+     "type": "number",
+     "minimum": 0
+    },
+    "ship_tier": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "price_rounding": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "threshold",
+    "step_below",
+    "step_at_or_above"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "note": {
+     "type": "string"
+    },
+    "threshold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "step_below": {
+     "enum": [
+      0.1,
+      1
+     ]
+    },
+    "step_at_or_above": {
+     "enum": [
+      0.1,
+      1,
+      10
+     ]
+    }
+   }
+  },
+  "ship": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tiers",
+    "depreciation"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "tiers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "tier",
+       "capacity",
+       "upgrade_cost",
+       "base_value"
+      ],
+      "properties": {
+       "tier": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "capacity": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "upgrade_cost": {
+        "type": "number",
+        "minimum": 0
+       },
+       "base_value": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "depreciation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "method",
+      "rate_per_day",
+      "floor_fraction"
+     ],
+     "properties": {
+      "method": {
+       "enum": [
+        "linear",
+        "declining_balance"
+       ]
+      },
+      "rate_per_day": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "floor_fraction": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    }
+   }
+  },
+  "bank": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "interest_rate_per_day",
+    "loan_limit",
+    "min_repayment"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "interest_rate_per_day": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "loan_limit": {
+     "type": "number",
+     "minimum": 0
+    },
+    "min_repayment": {
+     "type": "number",
+     "minimum": 0.1
+    }
+   }
+  },
+  "insurance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "premium_rate",
+    "accident_probability_per_move",
+    "loss_rate",
+    "compensation_rate"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "premium_rate": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "accident_probability_per_move": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "loss_rate": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "compensation_rate": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   }
+  },
+  "house": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tiers",
+    "adjustment_distribution",
+    "adjustment_bounds"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "tiers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "tier",
+       "price"
+      ],
+      "properties": {
+       "tier": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "price": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     }
+    },
+    "adjustment_distribution": {
+     "enum": [
+      "uniform"
+     ]
+    },
+    "adjustment_bounds": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": -0.2,
+      "maximum": 0.2
+     }
+    }
+   }
+  },
+  "car": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tiers",
+    "depreciation",
+    "upgrade_trade_in"
+   ],
+   "properties": {
+    "open_parameter_refs": {
+     "type": "array"
+    },
+    "tiers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "tier",
+       "price"
+      ],
+      "properties": {
+       "tier": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "price": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     }
+    },
+    "depreciation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "method",
+      "rate_per_day",
+      "floor_fraction"
+     ],
+     "properties": {
+      "method": {
+       "enum": [
+        "linear",
+        "declining_balance"
+       ]
+      },
+      "rate_per_day": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "floor_fraction": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "upgrade_trade_in": {
+     "enum": [
+      "none",
+      "depreciated_value"
+     ]
+    }
+   }
+  },
+  "content_overrides": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "commodity_base_price": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "market": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "base_k": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "base_stock": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "effect_rate": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    },
+    "edge_weight": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    }
+   }
+  }
  }
 }

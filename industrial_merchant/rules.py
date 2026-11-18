@@ -11,6 +11,16 @@ MIN_OPEN_MARKETS_TO_UNLOCK = 2              # GAME_SPEC §2.1
 HOUSE_ADJUSTMENT_LIMIT = 0.2                # GAME_SPEC §8.1: [-20%, +20%]
 COUNTRIES = tuple(sorted(COUNTRY_UNLOCK_TIER))
 
+# Resolved 2026-11-18 (Phase 1.1, owner decision). Structural, not configurable:
+START_COUNTRY = "A"                         # OP-GAME-04: the player starts in Arvenia
+NEWS_FIELDS_VISIBLE = ("headline", "body")  # OP-GAME-09: no effect data, affected-commodity lists or future news
+# OP-GAME-11: one save slot per run, autosave after every successful action (saves.RunSave); optional for batch runs
+# OP-SHIP-05: upgrade credit = depreciated value of the current ship (same model as final valuation); no ship sale
+# OP-BANK-02/04/05: daily compounding, partial and full repayment, banking in every active country
+# OP-INS-01/04/05: premium per move while insurance is active; compensation on average purchase cost x rate
+# OP-HOUSE-02: no upgrade action; replacing a house = sell (random resale rule) then buy
+# OP-CAR-03 (part): cars cannot be sold
+
 
 def tier_of_day(day):
     for t, (a, b) in TIER_DAYS.items():

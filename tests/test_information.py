@@ -69,20 +69,32 @@ class TestInformationBoundaries(unittest.TestCase):
         hist[0]["ref"]["steel"] = -1
         self.assertNotEqual(g.s["history"][0]["ref"]["steel"], -1)
 
-    def test_news_visibility_modes(self):
-        self.assertNotIn("effects", new_game(106).observe()["news"])                       # default: text only (OP-GAME-09 open)
-        full = new_game(106, overrides={"news": {"effect_visibility": "full"}}).observe()["news"]
-        self.assertEqual(len(full["effects"]), 3)
-        self.assertIn("rate", full["effects"][0])
-        dirn = new_game(106, overrides={"news": {"effect_visibility": "direction"}}).observe()["news"]
-        self.assertNotIn("rate", dirn["effects"][0])
+    def test_news_shows_headline_and_body_only(self):
+        """OP-GAME-09 resolved: headline and body; no effects, affected commodities, episode id or future news."""
+        from industrial_merchant import Config, ConfigError
+        g = new_game(106)
+        go_to_day(g, 45)
+        o = g.observe()
+        for n in [o["news"]] + o["news_history"]:
+            self.assertEqual(set(n), {"day", "headline", "body", "image"})
+            self.assertEqual(len(n["body"]), 3)
+        flat = json.dumps(o)
+        for leak in ('"effects"', '"rate"', '"direction"', '"episode_id"', '"commodity_id"'):
+            self.assertNotIn(leak, flat)
+        future = [g.content.episodes[e]["headline"] for e in g.s["news_schedule"][45:]]
+        self.assertFalse(any(h in flat for h in future))
+        r = g.end_day()
+        self.assertNotIn("episode_id", json.dumps(r.to_dict()))
+        self.assertNotIn("news", g.public_info()["rules"])           # no visibility switch exists any more
+        with self.assertRaises(ConfigError):
+            Config.load(overrides={"news": {"effect_visibility": "full"}})
 
     def test_news_history_is_past_only(self):
         g = new_game(107)
         go_to_day(g, 12)
         hist = g.observe()["news_history"]
         self.assertEqual([h["day"] for h in hist], list(range(1, 13)))
-        self.assertEqual([h["episode_id"] for h in hist], g.s["news_schedule"][:12])
+        self.assertEqual([h["headline"] for h in hist], [g.content.episodes[e]["headline"] for e in g.s["news_schedule"][:12]])
 
 
 if __name__ == "__main__":

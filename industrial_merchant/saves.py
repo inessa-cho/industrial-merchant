@@ -1,8 +1,11 @@
 """Save files: atomic, versioned JSON (docs/SAVE_FORMAT.md).
 
-Slots follow config ``save`` (OP-GAME-11 open; provisional default: 3 manual slots plus one autosave slot
-written after each day start). Saving is allowed only between actions; the engine refuses to serialize while
-an action is executing, and autosave runs from a post-action hook, after the state is consistent.
+Save policy (OP-GAME-11, resolved 2026-11-18):
+  - one persistent save slot (one file) per game run; a manual save overwrites that same slot;
+  - automatic save after every successfully completed action, including the day transition (end_day);
+  - rejected actions are never saved (they change nothing), and nothing is saved during an action;
+  - no historical restore points within a run;
+  - persistence is optional: a Game has no file I/O unless a RunSave is attached (headless batches attach none).
 """
 import json, os, tempfile
 from pathlib import Path
@@ -39,42 +42,31 @@ def read(path, content_dir=None, verify_manifest=True):
     return Game.from_dict(d, content_dir=content_dir, verify_manifest=verify_manifest)
 
 
-class SaveManager:
-    def __init__(self, directory, game_config):
-        self.dir = Path(directory)
-        self.slots = game_config["save"]["manual_slots"]
-        self.autosave_mode = game_config["save"]["autosave"]
+class RunSave:
+    """The single save slot of one game run."""
 
-    def slot_path(self, slot):
-        if slot == "autosave":
-            return self.dir / "autosave.json"
-        if not isinstance(slot, int) or not 1 <= slot <= self.slots:
-            raise SaveError(f"slot must be 1..{self.slots} or 'autosave'")
-        return self.dir / f"slot{slot}.json"
+    def __init__(self, path):
+        self.path = Path(path)
+        self.writes = 0
 
-    def save(self, game, slot):
-        return write_atomic(self.slot_path(slot), game)
+    def save(self, game):
+        """Manual save: overwrite this run's slot with the current state (allowed only between actions)."""
+        write_atomic(self.path, game)
+        self.writes += 1
+        return self.path
 
-    def load(self, slot, content_dir=None):
-        return read(self.slot_path(slot), content_dir=content_dir)
+    def exists(self):
+        return self.path.exists()
 
-    def list(self):
-        out = {}
-        for slot in list(range(1, self.slots + 1)) + ["autosave"]:
-            p = self.slot_path(slot)
-            if p.exists():
-                try:
-                    d = json.loads(p.read_text())
-                    out[slot] = {"day": d["state"]["day"], "phase": d["state"]["phase"], "master_seed": d["master_seed"]}
-                except (OSError, ValueError, KeyError):
-                    out[slot] = {"error": "unreadable"}
-        return out
+    def load(self, content_dir=None, verify_manifest=True):
+        return read(self.path, content_dir=content_dir, verify_manifest=verify_manifest)
 
-    def enable_autosave(self, game):
-        if self.autosave_mode == "off":
-            return
-        self.save(game, "autosave")
+    def attach(self, game):
+        """Enable autosave for ``game``: write the slot now and after every successful action. Returns ``game``."""
+        self.save(game)
+
         def hook(g, res):
-            if res.action.get("type") == "end_day":
-                self.save(g, "autosave")
+            if res.ok:
+                self.save(g)
         game.add_post_action_hook(hook)
+        return game

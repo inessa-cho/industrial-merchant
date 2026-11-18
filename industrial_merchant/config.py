@@ -12,7 +12,7 @@ Unknown keys are rejected (no silent repair). ``content_overrides`` can retune n
 import copy, hashlib, json
 from pathlib import Path
 
-from . import schema
+from . import rules, schema
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -122,9 +122,6 @@ class Config:
                 errs.append("ship.tiers: capacity must increase with tier (upgrades raise capacity, GAME_SPEC §7.1)")
             if d["start"]["ship_tier"] > len(d["ship"]["tiers"]):
                 errs.append("start.ship_tier: no such ship tier")
-            ac = d["bank"]["available_countries"]
-            if not (ac == "all" or (isinstance(ac, list) and ac and set(ac) <= set("ABCDEF"))):
-                errs.append("bank.available_countries: 'all' or a non-empty list of country IDs")
             for name, money in (("start.cash", d["start"]["cash"]), ("bank.loan_limit", d["bank"]["loan_limit"])):
                 if round(money * 10) != money * 10:
                     errs.append(f"{name}: must be a multiple of 0.1")
@@ -134,5 +131,14 @@ class Config:
     def public_rules(self):
         """Game-system parameters a player can read in the rules screen (no hidden economy noise settings)."""
         d = self.data
-        return copy.deepcopy({k: d[k] for k in ("start", "ship", "bank", "insurance", "house", "car")}
-                             | {"news_effect_visibility": d["news"]["effect_visibility"]})
+        rules_ = {k: {kk: vv for kk, vv in d[k].items() if kk != "open_parameter_refs"} for k in ("start", "ship", "bank", "insurance", "house", "car")}
+        rules_["start"]["country"] = rules.START_COUNTRY
+        rules_["structural"] = {
+            "news": "headline and body only; no effect data (OP-GAME-09)",
+            "ship_upgrade": "credit = depreciated value of the current ship, never paid out; no sale, no downgrade (OP-SHIP-05)",
+            "bank": "every active country; daily compound interest at each day end; partial and full repayment, interest first",
+            "insurance": "premium_rate x cargo cost basis per move while active; compensation = lost units x average purchase price x compensation_rate",
+            "house": "one house; replace by selling (resale value revealed after commit) then buying",
+            "car": "cannot be sold; final value is depreciated value",
+            "saves": "one slot per run, autosaved after every successful action"}
+        return copy.deepcopy(rules_)

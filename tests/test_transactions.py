@@ -112,10 +112,19 @@ class TestBank(unittest.TestCase):
         self.assertEqual(full_state(g), before)
         g2 = new_game(63)
         self.assertEqual(g2.act({"type": "repay_loan", "amount": 1}).error_code, "nothing_to_repay")
-        g3 = new_game(64, overrides={"bank": {"available_countries": ["B"]}})
-        self.assertEqual(g3.act({"type": "take_loan", "amount": 1}).error_code, "bank_unavailable")
-        g3.act({"type": "travel", "country": "B"})
-        self.assertTrue(g3.act({"type": "take_loan", "amount": 1}).ok)
+
+    def test_bank_in_every_active_country(self):
+        from industrial_merchant import Config, ConfigError
+        g = new_game(64)
+        go_to_day(g, 51)
+        for c in ("B", "C", "F"):
+            g.act({"type": "travel", "country": c})
+            self.assertTrue(g.act({"type": "take_loan", "amount": 10}).ok, c)
+            self.assertTrue(g.act({"type": "repay_loan", "amount": 5}).ok, c)   # partial repayment
+        self.assertTrue(g.act({"type": "repay_loan", "amount": g.debt_total() / 10}).ok)  # full repayment
+        self.assertEqual(g.debt_total(), 0)
+        with self.assertRaises(ConfigError):
+            Config.load(overrides={"bank": {"available_countries": ["B"]}})
 
 
 class TestShip(unittest.TestCase):
@@ -124,9 +133,10 @@ class TestShip(unittest.TestCase):
         self.assertEqual(g.capacity(), 40)
         self.assertEqual(g.act({"type": "upgrade_ship", "tier": 1}).error_code, "not_an_upgrade")
         cash = g.s["cash"]
+        credit = g.ship_value()
         self.assertTrue(g.act({"type": "upgrade_ship", "tier": 3}).ok)   # tiers may be skipped
         self.assertEqual(g.capacity(), 160)
-        self.assertEqual(g.s["cash"], cash - 260000)
+        self.assertEqual(g.s["cash"], cash - (260000 - credit))          # depreciated value of the old ship credited
         for t in (1, 2, 3):
             self.assertEqual(g.act({"type": "upgrade_ship", "tier": t}).error_code, "not_an_upgrade")   # no downgrade
         self.assertEqual(g.act({"type": "upgrade_ship", "tier": 9}).error_code, "invalid_tier")
@@ -134,6 +144,39 @@ class TestShip(unittest.TestCase):
         self.assertEqual(g.act({"type": "sell_ship"}).error_code, "unknown_action")
         g2 = new_game(72)
         self.assertEqual(g2.act({"type": "upgrade_ship", "tier": 2}).error_code, "insufficient_cash")
+
+    def test_upgrade_credit_uses_final_valuation_model(self):
+        """OP-SHIP-05 resolved: credit = depreciated value (same model as V_ship); atomic; never a payout."""
+        g = new_game(74, overrides=RICH)
+        go_to_day(g, 21)
+        base = g.s["ship"]["base_value"]
+        credit = half_up(Decimal(base) * max(Decimal("0.5"), 1 - Decimal("0.004") * 20))
+        self.assertEqual(g.ship_value(), credit)
+        cash = g.s["cash"]
+        r = g.act({"type": "upgrade_ship", "tier": 2})
+        self.assertEqual(r.details["cost"] * 10, 90000 - credit)
+        self.assertEqual(g.s["cash"], cash - (90000 - credit))
+        self.assertEqual(g.s["transactions"][-1]["trade_in"], credit)
+        self.assertEqual(g.s["ship"], {"tier": 2, "acquired_day": 21, "base_value": 90000})
+        go_to_day(g, 60)
+        g.end_day()
+        self.assertEqual(g.final_report()["components_deci_credits"]["ship"],
+                         half_up(Decimal(90000) * max(Decimal("0.5"), 1 - Decimal("0.004") * 40)))  # 40 day-ends owned
+        # rejected upgrade leaves everything untouched
+        g2 = new_game(75, overrides={"start": {"cash": 5000}})
+        before = full_state(g2)
+        self.assertEqual(g2.act({"type": "upgrade_ship", "tier": 2}).error_code, "insufficient_cash")  # 9000 - 3000 > 5000
+        self.assertEqual(full_state(g2), before)
+        # a credit larger than the price is never paid out
+        cheap = {**RICH, "ship": {"tiers": [{"tier": 1, "capacity": 40, "upgrade_cost": 0, "base_value": 3000},
+                                            {"tier": 2, "capacity": 80, "upgrade_cost": 1000, "base_value": 1000}]}}
+        g3 = new_game(76, overrides=cheap)
+        cash = g3.s["cash"]
+        self.assertTrue(g3.act({"type": "upgrade_ship", "tier": 2}).ok)
+        self.assertEqual(g3.s["cash"], cash)
+        from industrial_merchant import Config, ConfigError
+        with self.assertRaises(ConfigError):
+            Config.load(overrides={"ship": {"upgrade_trade_in": "none"}})
 
     def test_ship_depreciation_linear(self):
         g = new_game(73)
@@ -223,16 +266,32 @@ class TestHouseAndCar(unittest.TestCase):
         self.assertNotIn("cancel_house_sale", [x["type"] for x in g.valid_actions()])
         self.assertEqual(new_game(92).act({"type": "sell_house"}).error_code, "not_owned")
 
-    def test_house_upgrade(self):
-        g = new_game(93, overrides=RICH)
+    def test_house_replacement_by_sale_then_purchase(self):
+        """OP-HOUSE-02 resolved: no upgrade credit; replacing = committed random-value sale, then a new purchase."""
+        seed = 93
+        g = new_game(seed, overrides=RICH)
+        draws = rng.derive(seed, "house_resale")
         g.act({"type": "buy_house", "tier": 1})
+        before = full_state(g)
+        self.assertEqual(g.act({"type": "upgrade_house", "tier": 3}).error_code, "unknown_action")
+        self.assertEqual(g.act({"type": "buy_house", "tier": 3}).error_code, "already_owned")
+        self.assertEqual(full_state(g), before)                      # nothing drawn, nothing changed
+        self.assertNotIn("upgrade_house", [a["type"] for a in g.valid_actions()])
         cash = g.s["cash"]
-        self.assertTrue(g.act({"type": "upgrade_house", "tier": 3}).ok)
-        self.assertEqual(g.s["cash"], cash - (900000 - 120000))
-        self.assertEqual(g.act({"type": "upgrade_house", "tier": 2}).error_code, "not_an_upgrade")
-        g2 = new_game(94, overrides={**RICH, "house": {"upgrade_mode": "sell_first"}})
-        g2.act({"type": "buy_house", "tier": 1})
-        self.assertEqual(g2.act({"type": "upgrade_house", "tier": 2}).error_code, "upgrade_requires_sell_first")
+        sale = g.act({"type": "sell_house"})
+        a = draws.uniform(-0.2, 0.2)
+        self.assertEqual(sale.details["adjustment"], a)
+        g.act({"type": "buy_house", "tier": 3})
+        self.assertEqual(g.s["cash"], cash + half_up(Decimal(120000) * (1 + Decimal(repr(a)))) - 900000)
+        self.assertEqual(g.s["house"]["purchase_price"], 900000)    # new purchase price is the full tier price
+        # the sale stays committed after save/load: reloading cannot reroll it
+        from industrial_merchant import Game
+        h = Game.from_dict(json.loads(json.dumps(g.to_dict())))
+        self.assertEqual(h.s["transactions"][-2]["adjustment"], a)
+        self.assertEqual(h.rng.get_state()["house_resale"], g.rng.get_state()["house_resale"])
+        from industrial_merchant import Config, ConfigError
+        with self.assertRaises(ConfigError):
+            Config.load(overrides={"house": {"upgrade_mode": "sell_first"}})
 
     def test_final_house_valuation_once(self):
         seed = 95
@@ -252,7 +311,7 @@ class TestHouseAndCar(unittest.TestCase):
     def test_car_depreciation_and_sale_rule(self):
         g = new_game(96, overrides=RICH)
         self.assertTrue(g.act({"type": "buy_car", "tier": 2}).ok)
-        self.assertEqual(g.act({"type": "sell_car"}).error_code, "sale_not_permitted")   # OP-CAR-03 open: not permitted
+        self.assertEqual(g.act({"type": "sell_car"}).error_code, "unknown_action")      # cars cannot be sold
         for n in range(1, 11):
             g.end_day()
             self.assertEqual(g.car_value(), half_up(Decimal(100000) * max(Decimal("0.2"), (1 - Decimal("0.015")) ** n)))
@@ -260,14 +319,15 @@ class TestHouseAndCar(unittest.TestCase):
         cash = g.s["cash"]
         g.act({"type": "upgrade_car", "tier": 3})
         self.assertEqual(g.s["cash"], cash - (300000 - v))          # trade-in at depreciated value
-        g2 = new_game(97, overrides={**RICH, "car": {"can_sell": True}})
-        g2.act({"type": "buy_car", "tier": 1})
-        g2.end_day()
-        cash = g2.s["cash"]
-        v = g2.car_value()
-        self.assertTrue(g2.act({"type": "sell_car"}).ok)
-        self.assertEqual(g2.s["cash"], cash + v)
-        self.assertLess(v, 30000)                                   # only depreciates
+        self.assertNotIn("sell_car", [a["type"] for a in g.valid_actions()])
+        from industrial_merchant import Config, ConfigError
+        with self.assertRaises(ConfigError):
+            Config.load(overrides={"car": {"can_sell": True}})
+        go_to_day(g, 60)
+        g.end_day()
+        car = g.s["car"]
+        self.assertEqual(g.final_report()["components_deci_credits"]["car"],
+                         half_up(Decimal(300000) * max(Decimal("0.2"), (1 - Decimal("0.015")) ** (61 - car["acquired_day"]))))
 
 
 class TestPropertyInvariants(unittest.TestCase):
@@ -286,7 +346,7 @@ class TestPropertyInvariants(unittest.TestCase):
             return {"type": ["take_loan", "repay_loan"][r.below(2)], "amount": round(r.uniform(-50, 3000), 1)}
         if kind == 8:
             return {"type": ["upgrade_ship", "buy_house", "upgrade_house", "sell_house", "buy_car", "upgrade_car", "sell_car",
-                             "set_insurance"][r.below(8)], "tier": r.below(5), "active": bool(r.below(2))}
+                             "set_insurance"][r.below(8)], "tier": r.below(5), "active": bool(r.below(2))}  # removed types must be rejected
         return {"type": "end_day"}
 
     def test_random_sequences(self):

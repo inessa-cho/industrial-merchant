@@ -13,9 +13,9 @@ from .content import Content, ContentError
 from .interface import PlayerInterface
 from .privileged import DiagnosticAccess
 from .rng import rng_record, RNG_VERSION
-from .saves import SaveManager
+from .saves import RunSave
 
 __version__ = ENGINE_VERSION
 __all__ = ["Game", "ActionResult", "EngineError", "SaveError", "ENGINE_VERSION", "SAVE_FORMAT_VERSION", "ACTION_TYPES",
            "Config", "ConfigError", "Content", "ContentError", "PlayerInterface", "DiagnosticAccess", "rng_record",
-           "RNG_VERSION", "SaveManager"]
+           "RNG_VERSION", "RunSave"]

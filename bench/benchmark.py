@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "examples"))
-from industrial_merchant import Config, Content, Game, PlayerInterface, ENGINE_VERSION, rng_record  # noqa: E402
+from industrial_merchant import Config, Content, Game, PlayerInterface, RunSave, ENGINE_VERSION, rng_record  # noqa: E402
 from scripted_policy import play_game  # noqa: E402
 
 
@@ -60,6 +60,20 @@ def main():
     res["scripted_game"] = {"seconds_per_game": t_scripted, "ms_per_day": t_scripted / 60 * 1e3,
                             "actions_per_game": actions / a.games, "games_per_minute": 60 / t_scripted,
                             "us_per_action": t_scripted / (actions / a.games) * 1e6}
+
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:          # interactive-style run: autosave after every successful action
+        t0 = time.perf_counter()
+        writes = 0
+        for seed in range(5):
+            rs = RunSave(Path(d) / f"run{seed}.json")
+            g = rs.attach(Game(seed, cfg, content))
+            play_game(PlayerInterface(g))
+            writes += rs.writes
+        t_auto = (time.perf_counter() - t0) / 5
+    res["autosave_game"] = {"seconds_per_game": t_auto, "writes_per_game": writes / 5,
+                            "ms_per_write": (t_auto - t_scripted) / (writes / 5) * 1e3,
+                            "note": "persistence is opt-in; batch runs (scripted_game above) attach no RunSave and write nothing"}
 
     g, _ = scripted_game(12345)
     t_dump, blob = timed(lambda: json.dumps(g.to_dict(), separators=(",", ":")), 5)
