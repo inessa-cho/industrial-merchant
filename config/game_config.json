@@ -1,59 +1,120 @@
 {
- "config_version": "0.2.0",
- "status": "Engine game-system configuration. Every NUMBER here is a provisional numerical baseline awaiting Balance Lab experiments (cited per section); do not change values for realism without a Balance Lab round. Structural rules resolved on 2026-11-18 (start in Arvenia, headline/body-only news, single-slot autosave, ship upgrade credit, bank everywhere, per-move insurance, house replacement by sale, no car sale) are fixed in the engine (industrial_merchant/rules.py) and are not configurable. The only remaining non-numeric switch is car.upgrade_trade_in (OP-CAR-03 upgrade treatment, unresolved).",
+ "config_version": "0.3.0",
+ "status": "Engine game-system configuration. Every value here is a provisional numerical baseline awaiting Balance Lab experiments (cited per section); do not change values for realism without a Balance Lab round. All structural rules are fixed in the engine (industrial_merchant/rules.py; OPEN_PARAMETERS sixth and seventh batches) and are not configurable.",
  "start": {
-  "open_parameter_refs": ["OP-EVAL-02", "OP-SHIP-06"],
-  "cash": 5000,
-  "ship_tier": 1
- },
- "price_rounding": {
-  "open_parameter_refs": ["OP-ECON-08"],
-  "note": "Structured form of initial_parameters.json price_model.rounding: local price to the nearest whole credit, below 100 credits to 0.1. Half-up. Provisional (OP-ECON-08 unresolved).",
-  "threshold": 100,
-  "step_below": 0.1,
-  "step_at_or_above": 1
+  "open_parameter_refs": [
+   "OP-EVAL-02"
+  ],
+  "cash": 5000
  },
  "ship": {
-  "open_parameter_refs": ["OP-SHIP-01", "OP-SHIP-02", "OP-SHIP-03", "OP-SHIP-04"],
-  "tiers": [
-   {"tier": 1, "capacity": 40, "upgrade_cost": 0, "base_value": 3000},
-   {"tier": 2, "capacity": 80, "upgrade_cost": 9000, "base_value": 9000},
-   {"tier": 3, "capacity": 160, "upgrade_cost": 26000, "base_value": 26000},
-   {"tier": 4, "capacity": 320, "upgrade_cost": 70000, "base_value": 70000}
+  "open_parameter_refs": [
+   "OP-SHIP-01",
+   "OP-SHIP-02",
+   "OP-SHIP-03",
+   "OP-SHIP-04"
   ],
-  "depreciation": {"method": "linear", "rate_per_day": 0.004, "floor_fraction": 0.5}
+  "tiers": [
+   {
+    "tier": 1,
+    "capacity": 40,
+    "upgrade_cost": 0,
+    "base_value": 3000
+   },
+   {
+    "tier": 2,
+    "capacity": 80,
+    "upgrade_cost": 9000,
+    "base_value": 9000
+   },
+   {
+    "tier": 3,
+    "capacity": 160,
+    "upgrade_cost": 26000,
+    "base_value": 26000
+   },
+   {
+    "tier": 4,
+    "capacity": 320,
+    "upgrade_cost": 70000,
+    "base_value": 70000
+   }
+  ],
+  "depreciation": {
+   "method": "linear",
+   "rate_per_day": 0.004,
+   "floor_fraction": 0.5
+  }
  },
  "bank": {
-  "open_parameter_refs": ["OP-BANK-01", "OP-BANK-03"],
+  "open_parameter_refs": [
+   "OP-BANK-01",
+   "OP-BANK-03"
+  ],
   "interest_rate_per_day": 0.005,
   "loan_limit": 10000,
   "min_repayment": 0.1
  },
  "insurance": {
-  "open_parameter_refs": ["OP-INS-01", "OP-INS-02", "OP-INS-03", "OP-INS-04"],
+  "open_parameter_refs": [
+   "OP-INS-01",
+   "OP-INS-02",
+   "OP-INS-03",
+   "OP-INS-04"
+  ],
   "premium_rate": 0.02,
   "accident_probability_per_move": 0.04,
   "loss_rate": 0.25,
   "compensation_rate": 0.8
  },
  "house": {
-  "open_parameter_refs": ["OP-HOUSE-01", "OP-HOUSE-03"],
+  "open_parameter_refs": [
+   "OP-HOUSE-01",
+   "OP-HOUSE-03"
+  ],
   "tiers": [
-   {"tier": 1, "price": 12000},
-   {"tier": 2, "price": 35000},
-   {"tier": 3, "price": 90000}
+   {
+    "tier": 1,
+    "price": 12000
+   },
+   {
+    "tier": 2,
+    "price": 35000
+   },
+   {
+    "tier": 3,
+    "price": 90000
+   }
   ],
   "adjustment_distribution": "uniform",
-  "adjustment_bounds": [-0.2, 0.2]
+  "adjustment_bounds": [
+   -0.2,
+   0.2
+  ]
  },
  "car": {
-  "open_parameter_refs": ["OP-CAR-01", "OP-CAR-02", "OP-CAR-03"],
-  "tiers": [
-   {"tier": 1, "price": 3000},
-   {"tier": 2, "price": 10000},
-   {"tier": 3, "price": 30000}
+  "open_parameter_refs": [
+   "OP-CAR-01",
+   "OP-CAR-02"
   ],
-  "depreciation": {"method": "declining_balance", "rate_per_day": 0.015, "floor_fraction": 0.2},
-  "upgrade_trade_in": "depreciated_value"
+  "tiers": [
+   {
+    "tier": 1,
+    "price": 3000
+   },
+   {
+    "tier": 2,
+    "price": 10000
+   },
+   {
+    "tier": 3,
+    "price": 30000
+   }
+  ],
+  "depreciation": {
+   "method": "declining_balance",
+   "rate_per_day": 0.015,
+   "floor_fraction": 0.2
+  }
  }
 }

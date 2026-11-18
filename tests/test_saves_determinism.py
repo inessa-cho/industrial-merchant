@@ -172,7 +172,7 @@ class TestSaveLoad(unittest.TestCase):
 
     def test_save_records_versions(self):
         d = new_game(317).to_dict()
-        self.assertEqual((d["format"], d["format_version"]), ("industrial-merchant-save", 2))
+        self.assertEqual((d["format"], d["format_version"]), ("industrial-merchant-save", 3))
         self.assertEqual(d["rng"]["version"], "im-rng-1")
         self.assertEqual(set(d["rng"]["streams"]), {"news_schedule", "global_price_noise", "country_market_variation",
                                                    "market_inventory", "transport_accidents", "house_resale", "final_house_valuation"})

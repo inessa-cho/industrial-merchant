@@ -1,12 +1,11 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$comment": "Schema of the RESOLVED engine configuration: economy (from data/economy/initial_parameters.json) + game systems (config/game_config.json) + optional Balance Lab overrides. Structural rules (days, tiers, moves, markets, countries, commodities) are not configurable and are not part of this schema. Structural rules resolved 2026-11-18 (start country, news visibility, save policy, ship upgrade credit, bank availability, insurance billing, house replacement, car sale) are fixed in the engine and rejected here as unknown keys.",
+ "$comment": "Schema of the RESOLVED engine configuration: economy (from data/economy/initial_parameters.json) + game systems (config/game_config.json) + optional Balance Lab overrides. Structural rules (days, tiers, moves, markets, countries, commodities) are not configurable and are not part of this schema. Structural rules resolved 2026-11-18 (start country, news visibility, save policy, ship upgrade credit, bank availability, insurance billing, house replacement, car sale) are fixed in the engine and rejected here as unknown keys. Phase 1.2 (2026-11-18): starting ship tier, price rounding and car upgrade credit are also fixed in the engine.",
  "type": "object",
  "additionalProperties": false,
  "required": [
   "economy",
   "start",
-  "price_rounding",
   "ship",
   "bank",
   "insurance",
@@ -322,8 +321,7 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "cash",
-    "ship_tier"
+    "cash"
    ],
    "properties": {
     "open_parameter_refs": {
@@ -332,44 +330,6 @@
     "cash": {
      "type": "number",
      "minimum": 0
-    },
-    "ship_tier": {
-     "type": "integer",
-     "minimum": 1
-    }
-   }
-  },
-  "price_rounding": {
-   "type": "object",
-   "additionalProperties": false,
-   "required": [
-    "threshold",
-    "step_below",
-    "step_at_or_above"
-   ],
-   "properties": {
-    "open_parameter_refs": {
-     "type": "array"
-    },
-    "note": {
-     "type": "string"
-    },
-    "threshold": {
-     "type": "number",
-     "minimum": 0
-    },
-    "step_below": {
-     "enum": [
-      0.1,
-      1
-     ]
-    },
-    "step_at_or_above": {
-     "enum": [
-      0.1,
-      1,
-      10
-     ]
     }
    }
   },
@@ -563,8 +523,7 @@
    "additionalProperties": false,
    "required": [
     "tiers",
-    "depreciation",
-    "upgrade_trade_in"
+    "depreciation"
    ],
    "properties": {
     "open_parameter_refs": {
@@ -618,12 +577,6 @@
        "maximum": 1
       }
      }
-    },
-    "upgrade_trade_in": {
-     "enum": [
-      "none",
-      "depreciated_value"
-     ]
     }
    }
   },

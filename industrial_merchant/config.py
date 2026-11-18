@@ -120,8 +120,6 @@ class Config:
             caps = [x["capacity"] for x in d["ship"]["tiers"]]
             if any(b <= a for a, b in zip(caps, caps[1:])):
                 errs.append("ship.tiers: capacity must increase with tier (upgrades raise capacity, GAME_SPEC §7.1)")
-            if d["start"]["ship_tier"] > len(d["ship"]["tiers"]):
-                errs.append("start.ship_tier: no such ship tier")
             for name, money in (("start.cash", d["start"]["cash"]), ("bank.loan_limit", d["bank"]["loan_limit"])):
                 if round(money * 10) != money * 10:
                     errs.append(f"{name}: must be a multiple of 0.1")

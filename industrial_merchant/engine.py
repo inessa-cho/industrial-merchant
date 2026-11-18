@@ -18,9 +18,9 @@ from .money import from_credits, to_credits, half_up, floor_dec, dec, mul_rate, 
 from .rng import Streams, rng_record
 from .rules import DAYS, MOVES_PER_DAY, tier_of_day, active_countries, market_key
 
-ENGINE_VERSION = "0.2.0"
+ENGINE_VERSION = "0.3.0"
 SAVE_FORMAT = "industrial-merchant-save"
-SAVE_FORMAT_VERSION = 2
+SAVE_FORMAT_VERSION = 3
 
 
 class EngineError(RuntimeError):
@@ -67,7 +67,7 @@ class Game:
         self._busy = False
         self._hooks = []
         c = self.config
-        self._prices_rule = c["price_rounding"]
+        self._prices_rule = rules.PRICE_ROUNDING
         if _restore is not None:
             self.master_seed = _restore["master_seed"]
             self.rng = Streams(states=_restore["rng"]["streams"])
@@ -80,7 +80,7 @@ class Game:
             "day": 0, "phase": "playing", "country": rules.START_COUNTRY, "moves_left": MOVES_PER_DAY,
             "cash": from_credits(start["cash"]), "debt_principal": 0, "debt_interest": 0,
             "cargo": {},  # cid -> {"qty": int, "avg": "n/d" Fraction in deci-credits}
-            "ship": {"tier": start["ship_tier"], "acquired_day": 1, "base_value": self._ship_tier(start["ship_tier"])["base_value"]},
+            "ship": {"tier": rules.START_SHIP_TIER, "acquired_day": 1, "base_value": self._ship_tier(rules.START_SHIP_TIER)["base_value"]},
             "insurance": {"active": False},
             "house": None, "car": None,
             "ref_price": {cid: self.content.commodities[cid]["base_price"] for cid in self.content.commodity_order},
@@ -479,7 +479,7 @@ class Game:
             raise Rejected("not_owned", "no car owned; buy one first")
         if t <= car["tier"]:
             raise Rejected("not_an_upgrade", "upgrade to a higher tier only")
-        trade_in = self.car_value() if self.config["car"]["upgrade_trade_in"] == "depreciated_value" else 0
+        trade_in = self.car_value()          # OP-CAR-03 resolved: depreciated value, same model as final valuation
         price = self._car_price(t)
         cost = max(0, price - trade_in)
         if cost > self.s["cash"]:
@@ -556,9 +556,9 @@ class Game:
 
     # ================================================================== public observation (GAME_SPEC §3.1, §6)
     def _news_public(self, day):
-        """GAME_SPEC §3 (OP-GAME-09 resolved): players see the headline and body only. No effect data, no episode id."""
+        """OP-GAME-09/13 resolved: headline and body only. No effects, episode id or image metadata (UI: presentation.py)."""
         ep = self.content.episodes[self.s["news_schedule"][day - 1]]
-        return {"day": day, "headline": ep["headline"], "body": list(ep["body"]), "image": ep["image"]}
+        return {"day": day, "headline": ep["headline"], "body": list(ep["body"])}
 
     def observe(self, include_log=True, include_news_history=True):
         """Everything a player can see right now, as a fresh JSON-compatible dict. Never other countries' live markets."""
@@ -675,7 +675,7 @@ class Game:
         if not s["car"]:
             out += [{"type": "buy_car", "tier": t, "cost": to_credits(self._car_price(t))} for t in range(1, ctiers + 1) if self._car_price(t) <= s["cash"]]
         else:
-            trade_in = self.car_value() if self.config["car"]["upgrade_trade_in"] == "depreciated_value" else 0
+            trade_in = self.car_value()
             for t in range(s["car"]["tier"] + 1, ctiers + 1):
                 cost = max(0, self._car_price(t) - trade_in)
                 if cost <= s["cash"]:

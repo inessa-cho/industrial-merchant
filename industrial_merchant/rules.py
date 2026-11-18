@@ -21,6 +21,17 @@ NEWS_FIELDS_VISIBLE = ("headline", "body")  # OP-GAME-09: no effect data, affect
 # OP-HOUSE-02: no upgrade action; replacing a house = sell (random resale rule) then buy
 # OP-CAR-03 (part): cars cannot be sold
 
+# Resolved 2026-11-18 (Phase 1.2, owner decision). Structural, not configurable:
+START_SHIP_TIER = 1                         # OP-SHIP-06: always a Tier 1 ship (its capacity and value stay numeric config)
+PRICE_ROUNDING = {"threshold": 100, "step_below": 0.1, "step_at_or_above": 1}   # OP-ECON-08: half-up, applied once to P x K
+# OP-CAR-03: car upgrade credits the current car's depreciated value (final-valuation model), never paid out; no car sale
+# OP-INS-01: premium = premium_rate x total purchase-cost basis of the cargo carried on the move (not market value)
+# OP-INS-03: accident loss = floor(quantity x loss_rate) per commodity held; no random commodity selection
+# OP-ECON-04: one common L and U for all commodities
+# OP-ECON-07: K follows a bounded random walk around K0 (bounds are a fraction of K0); no independent daily draws
+# OP-ECON-11: news changes prices only; never inventory
+# OP-GAME-13: normal observations and action results carry no episode ids or image metadata (see presentation.py)
+
 
 def tier_of_day(day):
     for t, (a, b) in TIER_DAYS.items():

@@ -76,7 +76,7 @@ class TestInformationBoundaries(unittest.TestCase):
         go_to_day(g, 45)
         o = g.observe()
         for n in [o["news"]] + o["news_history"]:
-            self.assertEqual(set(n), {"day", "headline", "body", "image"})
+            self.assertEqual(set(n), {"day", "headline", "body"})
             self.assertEqual(len(n["body"]), 3)
         flat = json.dumps(o)
         for leak in ('"effects"', '"rate"', '"direction"', '"episode_id"', '"commodity_id"'):

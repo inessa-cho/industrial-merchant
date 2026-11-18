@@ -10,18 +10,30 @@ from industrial_merchant import portable_math as pm
 from industrial_merchant.rng import derive
 from scripted_policy import play_game
 
-# Updated for engine 0.2.0: the resolved ship-upgrade credit (OP-SHIP-05) changes the seed-0 run from its first
-# upgrade (day 5, credit 2,952.0); all 49 transactions before it are identical to 0.1.0 (verified 2026-11-18).
-# 0.1.0 values: 760039f41389908b35324a81ee2848cf0c7f56b4e5b3e1545e1faa8f64831d8c / 24201.0
-GOLDEN_GAME_SEED0 = "89d582b49775d6322567e2fca64b3b78ff51f5fff9aea57b61a76cc01b3bd9f7"
+# Behaviour-only digest: the stored final report's release metadata (engine_version, config_fingerprint,
+# content_version, rng record) is excluded so version bumps do not move the golden value; game behaviour does.
+# History: 0.1.0 full-state 760039f4.../24201.0. 0.2.0 changed play from the Day 5 ship upgrade credit (OP-SHIP-05;
+# first 49 transactions identical) -> 515866.4. 0.3.0 has identical behaviour to 0.2.0 (verified on seeds 0-9);
+# this digest equals the value computed on commit c76fcfd.
+GOLDEN_GAME_SEED0 = "7dac941d5092088b0f22fd2145446ad25ade55523cb595d618eb61461f1ae101"
 GOLDEN_NET_WORTH_SEED0 = 515866.4
+RELEASE_METADATA = ("engine_version", "config_fingerprint", "content_version", "rng")
+
+
+def behaviour_digest(g):
+    import copy
+    s = copy.deepcopy(g.s)
+    if s["final"]:
+        for k in RELEASE_METADATA:
+            s["final"].pop(k, None)
+    return hashlib.sha256(json.dumps({"s": s, "r": g.rng.get_state()}, sort_keys=True).encode()).hexdigest()
 
 
 class TestPortability(unittest.TestCase):
     def test_golden_scripted_game(self):
         g = new_game(0)
         play_game(PlayerInterface(g))
-        digest = hashlib.sha256(json.dumps({"s": g.s, "r": g.rng.get_state()}, sort_keys=True).encode()).hexdigest()
+        digest = behaviour_digest(g)
         self.assertEqual(g.final_report()["net_worth"], GOLDEN_NET_WORTH_SEED0)
         self.assertEqual(digest, GOLDEN_GAME_SEED0)
 
