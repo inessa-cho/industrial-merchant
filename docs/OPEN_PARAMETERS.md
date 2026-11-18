@@ -11,12 +11,12 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 Engine 0.1.0 (2026-11-18) needs a concrete rule for every system, so each open item it touches has a **provisional, switchable default** in `config/game_config.json` (listed in [ENGINE_API.md](ENGINE_API.md) §10). These defaults do not resolve the items below; each stays open until the owner decides it or Balance Lab evidence is accepted.
 
-## Classification of open items (2026-11-18, engine 0.2.0)
+## Classification of open items (2026-11-18, engine 0.3.0)
 
 Every open item has one class:
 
 - **N**: provisional numerical baseline. The engine uses the value in config; Balance Lab tunes it.
-- **S**: unresolved structural question needing the owner's approval. The engine runs a provisional default, listed in ENGINE_API §10.
+- **S**: unresolved structural question needing the owner's approval. None remain at engine level as of engine 0.3.0; all were resolved in the sixth and seventh batches.
 - **D**: deferred UI or asset decision, with no effect on the engine.
 - **B**: Balance Lab investigation.
 
@@ -31,11 +31,9 @@ _No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 
 | OP-ECON-01 | Random drift `r` distribution and bounds | Balance | N |
 | OP-ECON-02 | Allowed range of supply-chain weights `W` | Balance | N |
 | OP-ECON-03 | Max outgoing supply-chain edges per commodity (a content-validation limit, currently 5) | Design | N |
-| OP-ECON-04 | Price bound multipliers `L`, `U` (N); whether they are global or per commodity (S, provisional: global) | Balance | N + S |
-| OP-ECON-07 | Daily `K` variation range (N); the process, bounded random walk or independent draws, and whether the deviation limit is relative to `K0` (S, provisional: random walk, relative) | Balance | N + S |
-| OP-ECON-08 | Price rounding rule (provisional: 0.1 below 100 credits, 1 from 100 up, half-up) | Design | S |
+| OP-ECON-04 | Values of the common price-bound multipliers `L`, `U` (common scope resolved) | Balance | N |
+| OP-ECON-07 | Daily `K` random-walk step size and deviation limit (the bounded-random-walk process is resolved) | Balance | N |
 | OP-ECON-09 | Inventory variation `u` distribution and range | Balance | N |
-| OP-ECON-11 | Does news affect inventory as well as price? (provisional: no) | Design | S |
 | OP-ECON-12 | Single-day price change sanity threshold | Balance | N |
 
 ## Ship
@@ -46,7 +44,6 @@ _No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 
 | OP-SHIP-02 | Upgrade cost (new ship price) per tier | Balance | N |
 | OP-SHIP-03 | Asset base value per tier | Balance | N |
 | OP-SHIP-04 | Depreciation rate and method | Balance | N |
-| OP-SHIP-06 | Starting ship tier (provisional: tier 1) | Design | S |
 
 ## Bank
 
@@ -59,9 +56,9 @@ _No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 
 
 | ID | Item | Type | Class |
 |---|---|---|---|
-| OP-INS-01 | Premium rate (N). The premium base is still open (S, provisional: the average purchase cost of all cargo carried on the move). | Balance | N + S |
+| OP-INS-01 | Premium rate (billing per move and the purchase-cost base are resolved) | Balance | N |
 | OP-INS-02 | Accident probability per move | Balance | N |
-| OP-INS-03 | Loss rate when an accident occurs (N). How a loss is applied is still open (S, provisional: `floor(quantity × loss_rate)` of every commodity held). | Balance | N + S |
+| OP-INS-03 | Loss rate when an accident occurs (the deterministic per-commodity floor model is resolved) | Balance | N |
 | OP-INS-04 | Compensation rate (the price basis is resolved: average purchase cost) | Balance | N |
 
 ## House
@@ -78,7 +75,6 @@ _No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 
 |---|---|---|---|
 | OP-CAR-01 | Tiers and prices | Balance | N |
 | OP-CAR-02 | Depreciation rate and method | Balance | N |
-| OP-CAR-03 | Upgrade treatment of the current car (provisional: credit its depreciated value). The sale part is resolved: cars cannot be sold. | Design | S |
 
 ## Evaluation
 
@@ -87,12 +83,6 @@ _No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 
 | OP-EVAL-02 | Starting cash | Balance | N |
 | OP-EVAL-03 | Win / rank thresholds or leaderboard (presentation; the score itself is fixed) | Design | D |
 | OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean. The valuation formula (OP-EVAL-01) stays unchanged; Balance Lab measures the magnitude and proposes a change only if it materially damages balance. | Balance | B |
-
-## Information boundary
-
-| ID | Item | Type | Class |
-|---|---|---|---|
-| OP-GAME-13 | The public news object includes the illustration file name (`news-NNN.png`), which the UI needs. Because the approved dataset with effect rates is shipped in the repository, the file name lets an agent look up the hidden effects. Provisional: the file name is kept, and the Agent Lab rules forbid reading the content dataset files. | Design | S |
 
 ## Data and content
 
@@ -126,6 +116,8 @@ Questions raised by the first content dataset (2026-11-17). They do not block en
 | OP-BAL-03 | Late-game dominance: whether tier-4 goods (chipmaking equipment, power transformers, humanoid and construction machinery) crowd out every earlier good once Feronica opens. | Balance |
 | OP-BAL-04 | Strength of indirect supply-chain effects (45 edges, largest single-episode ripple 0.045 against a 0.15 cap). Check whether ripples are noticeable enough to matter or need stronger weights (relates to OP-ECON-02). | Balance |
 | OP-BAL-05 | Day 60 cargo valuation gap. Tracked as **OP-EVAL-04**; listed here so all content-dataset balance questions are in one place. | Balance |
+| OP-BAL-06 | Small-position accident losses. The loss is `floor(quantity × loss_rate)` per commodity, so a position below `1 / loss_rate` units (4 at the 25% baseline) loses nothing. Spreading cargo across many small positions may reduce or eliminate accident losses. Measure whether this becomes a dominant or exploitable strategy. The loss algorithm stays unchanged in this phase (OP-INS-03 resolved). | Balance |
+| OP-BAL-07 | Ship upgrade credit and capital compounding. After the OP-SHIP-05 credit rule (engine 0.2.0), the reference seed-0 scripted game rose from 24,201 to 515,866 final net worth; the first divergence was the Day 5 upgrade credit (2,952). This is not necessarily a defect, and one seed is not evidence of imbalance. Investigate early upgrade timing, capital accumulation and reinvestment, growth in trading volume, whether early upgrades create dominant strategies, the net worth distribution across many seeds, and sensitivity to ship prices, capacities and starting capital. The rule and its numbers stay unchanged in this phase. | Balance |
 
 ## Resolved
 
@@ -201,4 +193,18 @@ Baseline numeric limits used by the validator (K spread, share cap, minimum open
 | OP-INS-05 | Structural | Coverage applies to each move made while insurance is active. | No | GAME_SPEC §7.3 |
 | OP-HOUSE-02 | Structural | No special upgrade rule. Replacing a house means selling it under the resale rule, then buying at full price. One house at a time. | No | GAME_SPEC §8.1 |
 | OP-CAR-03 (sale) | Structural | Cars cannot be sold; their depreciated value counts in net worth. The upgrade treatment remains open (S). | No | GAME_SPEC §8.2 |
+
+### Resolved 2026-11-18, seventh batch: final structural rules (engine 0.3.0)
+
+| ID | Kind | Decision | Balance Lab may tune | Spec |
+|---|---|---|---|---|
+| OP-SHIP-06 | Structural | The player always starts with a Tier 1 ship. | Its capacity and value: yes (OP-SHIP-01, OP-SHIP-03) | GAME_SPEC §7.1 |
+| OP-CAR-03 (upgrade) | Structural | A car upgrade credits the current car's depreciated value, using the final-valuation model, toward the new car's price. Never paid out; atomic. No standalone car sale. | Depreciation numbers: yes (OP-CAR-02) | GAME_SPEC §8.2 |
+| OP-INS-01 (base) | Structural | Premium = premium rate × total purchase-cost basis of the cargo carried on the move. Never current market value. | Rate: yes | GAME_SPEC §7.3 |
+| OP-INS-03 (model) | Structural | Accident loss = `floor(quantity × loss_rate)` for each commodity held, deterministic; no random commodity selection. Small-position effect tracked as OP-BAL-06. | Loss rate: yes | GAME_SPEC §7.3 |
+| OP-ECON-04 (scope) | Structural | One common `L` and `U` for all commodities. | Values: yes | ECONOMIC_ALGORITHM §4 |
+| OP-ECON-07 (process) | Structural | `K` follows a bounded random walk around `K0`, with bounds relative to `K0`. No independent daily draws. | Step size and bounds: yes | ECONOMIC_ALGORITHM §5 |
+| OP-ECON-08 | Structural | Local price = `P × K`, rounded once: below 100 credits to 0.1, from 100 up to 1, ties half-up, minimum 0.1. | No | ECONOMIC_ALGORITHM §5 |
+| OP-ECON-11 | Structural | News affects prices only, never inventory directly. | No | ECONOMIC_ALGORITHM §6 |
+| OP-GAME-13 | Structural | Normal observations, news history, action results and day-transition results carry no episode IDs or image metadata. The UI gets illustration paths from a separate presentation adapter that exposes no economic data. Normal agents may use only the public observation and action interfaces; the handoff forbids reading the dataset files. | No | ENGINE_API §4, §8; AGENT_LAB_HANDOFF §7 |
 

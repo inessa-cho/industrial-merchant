@@ -36,8 +36,9 @@ No open item is currently marked Blocking. Numeric Balance items are filled with
 - [x] Config loading and data validation, alternative parameter sets for Balance Lab
 - [x] Price history storage, player observation log, privileged diagnostics
 - [x] Engine interface for the labs ([ENGINE_API.md](ENGINE_API.md), [AGENT_LAB_HANDOFF.md](AGENT_LAB_HANDOFF.md))
-- [x] Unit tests for formulas, bounds, and validation: 90 tests ([ENGINE_TEST_REPORT.md](../reports/ENGINE_TEST_REPORT.md)); Mac benchmark ([ENGINE_BENCHMARK.md](../reports/ENGINE_BENCHMARK.md))
-- [x] Phase 1.1 (engine 0.2.0): structural rules resolved (OP-GAME-04/09/11, OP-SHIP-05, OP-BANK-02/04/05, OP-INS billing and basis, OP-HOUSE-02, no car sale). The remaining structural questions are listed with class S in OPEN_PARAMETERS. Numeric values are provisional Balance Lab baselines. Flip-2 / Termux not yet measured.
+- [x] Unit tests for formulas, bounds, and validation: 106 tests in 0.3.0 ([ENGINE_TEST_REPORT.md](../reports/ENGINE_TEST_REPORT.md)); Mac benchmark ([ENGINE_BENCHMARK.md](../reports/ENGINE_BENCHMARK.md))
+- [x] Phase 1.1 (engine 0.2.0): structural rules resolved (OP-GAME-04/09/11, OP-SHIP-05, OP-BANK-02/04/05, OP-INS billing and basis, OP-HOUSE-02, no car sale). Numeric values are provisional Balance Lab baselines.
+- [x] Phase 1.2 (engine 0.3.0): final structural rules (OP-SHIP-06, OP-CAR-03, OP-INS-01 base, OP-INS-03 model, OP-ECON-04/07/08/11, OP-GAME-13). No engine-level structural question remains open. Flip-2 / Termux not yet measured.
 
 ## Phase 4 — Content
 

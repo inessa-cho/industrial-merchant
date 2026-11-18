@@ -1,6 +1,6 @@
 # Engine Benchmark (initial, Mac)
 
-Engine 0.2.0. Produced by `python3 bench/benchmark.py --games 300`, run on 2026-11-18 on an Apple M1 (arm64), macOS 15.7, Python 3.15.2, single process and single thread. Flip-2 / Termux has **not** been measured; nothing was deployed there.
+Engine 0.3.0 (identical to 0.2.0: 171 ms per scripted game, 351 games a minute, 37 MiB RSS; table below is from the 0.2.0 run). Produced by `python3 bench/benchmark.py --games 300`, run on 2026-11-18 on an Apple M1 (arm64), macOS 15.7, Python 3.15.2, single process and single thread. Flip-2 / Termux has **not** been measured; nothing was deployed there.
 
 ## Results
 

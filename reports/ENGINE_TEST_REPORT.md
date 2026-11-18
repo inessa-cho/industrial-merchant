@@ -1,6 +1,6 @@
 # Engine Test Report
 
-Engine 0.2.0 (structural rules resolved, see docs/ENGINE_CHANGELOG.md), content dataset v1.0.3, run on 2026-11-18. Tests use only the standard library (`unittest`), so no pytest or hypothesis is needed and the suite runs unchanged on Termux:
+Engine 0.3.0 (all structural rules fixed, see docs/ENGINE_CHANGELOG.md), content dataset v1.0.3, run on 2026-11-18. Tests use only the standard library (`unittest`), so no pytest or hypothesis is needed and the suite runs unchanged on Termux:
 
 ```bash
 python3 -m unittest discover -s tests -t tests
@@ -8,15 +8,15 @@ python3 -m unittest discover -s tests -t tests
 
 ## Result
 
-**94 tests, 0 failures, 0 errors.** The suite took about 12 s on an Apple M1.
+**106 tests, 0 failures, 0 errors.** The suite took about 13 s on an Apple M1.
 
 | Interpreter | Result |
 |---|---|
-| arm64, Python 3.15.2 | 94/94 OK |
-| arm64, Python 3.13.7 | 94/94 OK |
-| arm64, Python 3.11.9 | 94/94 OK |
-| arm64, Python 3.9.6 | 94/94 OK |
-| x86_64 (Rosetta), Python 3.11.3 | 94/94 OK |
+| arm64, Python 3.15.2 | 106/106 OK |
+| arm64, Python 3.13.7 | 106/106 OK |
+| arm64, Python 3.11.9 | 106/106 OK |
+| arm64, Python 3.9.6 | 106/106 OK |
+| x86_64 (Rosetta), Python 3.11.3 | 106/106 OK |
 | Content validation, `scripts/validate/validate_data.py` | 79/79 PASS |
 
 ## Coverage by module
@@ -31,7 +31,20 @@ python3 -m unittest discover -s tests -t tests
 | `test_information.py` | 7 | The news object is exactly `{day, headline, body, image}`: no effects, rates, directions, episode IDs or future headlines in the observation or in `end_day` results, and the removed visibility switch is rejected. Observations show only the current country's markets, with no other country's market key and no hidden fields (reference prices, K, schedule, history, RNG). The observation log is dated and limited to visited countries. Inventory in the log reflects trades. `PlayerInterface` exposes exactly the 8 player methods, has no game attribute and accepts no new attributes. `DiagnosticAccess` is separate and returns copies. News visibility modes. News history covers past days only. |
 | `test_final.py` | 4 | Cross-country mean valuation recomputed with Fractions; the final country is ignored; no forced liquidation; debt deducted; ship value included; the formula identity holds. A market bought out on Day 60 still counts; unregistered countries are excluded. The report is immutable, returned as a copy, and identical after save/load. A game without house or car scores them at 0. |
 | `test_saves_determinism.py` | 14 | Single slot: after each successful action the slot equals the in-memory state and RNG streams; rejected actions leave the file byte-identical; one file only, and a manual save overwrites it. Crash and resume from the autosave equals the uninterrupted game, final report included. A plain `Game` writes no files. Same seed and actions give the same full state and report. Recorded action replay. Different seeds differ. A fresh content load gives an identical game. Save, JSON, load and continue at four cut points equals the uninterrupted game; a mid-day save keeps market state. Slots, autosave after `end_day`, no stray temp files. A failed write leaves the old file intact. Saving inside an action is refused. Incompatible saves are rejected (format, version, RNG, content fingerprint, config fingerprint). Saves record their versions. A scripted CLI session works. |
-| `test_portability.py` | 4 | Golden full-state hash and net worth of a scripted game (seed 0), updated for 0.2.0 after verifying that the only cause is the new ship upgrade credit (the first 49 transactions are identical). Golden variate bits. The portable `inv_cdf`, `cdf` and `ln` agree with CPython within 1e-13, 1e-15 and 1e-15. The engine uses no platform `math` functions other than `frexp`, `sqrt` and `isfinite`, and does not import `statistics` or `random`. |
+| `test_structural_rules.py` | 12 | Phase 1.2 rules:
+
+- Fixed Tier 1 start; the `start.ship_tier` override is rejected.
+- Car upgrade credit equals the final-valuation depreciation; a rejected upgrade is atomic; excess credit is never paid; `sell_car` is unknown; the switch is rejected.
+- The premium is computed on purchase-cost basis after market prices have moved, and an empty hold pays nothing.
+- Per-commodity `floor` loss: 3 units lose 0, 4 lose 1, 7 lose 1, 8 lose 2, using exactly one accident draw.
+- Common bounds bind across more than 10 commodities; per-commodity bound overrides are rejected.
+- Every local price on all 60 days is recomputed from an independent bounded random walk; the walk accumulates far beyond one step and clamps at the bounds; an independent-draw override is rejected.
+- 14 rounding boundary cases, including 99.95 → 100.0 and 100.5 → 101; a rounding override is rejected.
+- With inventory noise at zero, inventory equals base stock on all 60 days whatever the news.
+- A full game's observations, valid actions, action and end-day results, public info, observation log and final report contain no `news-NNN`, `.png`, `assets/` or `image` text.
+- `NewsPresentation` returns only `{day, image_path}`, for revealed days only.
+- Seeds 0-3 reproduce the 0.2.0 net worth exactly. |
+| `test_portability.py` | 4 | Golden behaviour digest and net worth of a scripted game (seed 0). The release metadata in the stored final report is excluded; the digest equals the value computed on 0.2.0 (`c76fcfd`). Golden variate bits. The portable `inv_cdf`, `cdf` and `ln` agree with CPython within 1e-13, 1e-15 and 1e-15. The engine uses no platform `math` functions other than `frexp`, `sqrt` and `isfinite`, and does not import `statistics` or `random`. |
 
 ## Not covered or limitations
 

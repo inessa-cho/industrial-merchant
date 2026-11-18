@@ -59,7 +59,9 @@ After each update, the reference price is clamped relative to its initial price:
 P[i,t] = clamp(P[i,t], L × P0[i], U × P0[i])
 ```
 
-Open: `OP-ECON-04` lower bound multiplier `L`, upper bound multiplier `U`, and whether they are global or per commodity.
+- **Common bounds (Confirmed 2026-11-18, resolves the scope part of `OP-ECON-04`):** the same `L` and `U` apply to every commodity. There are no commodity-specific bounds.
+
+Open (numeric baselines): `OP-ECON-04` the values of `L` and `U`.
 
 ## 5. Country Market Coefficient (Confirmed structure)
 
@@ -73,9 +75,13 @@ P_local[i,c,t] = P[i,t] × K[i,c,t]
 - `K[i,c,t]` exists only where country `c` trades commodity `i` and that market is open on day `t` (country active and `available_from_tier` reached; GAME_SPEC §2.1, resolves `OP-GAME-12`).
 - Each pair has a base value `K0[i,c]` derived from that country's production / import profile for that commodity (producers tend lower, importers tend higher).
 - `K[i,c,t]` may vary day to day within a limited range around its base.
-- The reference price bounds (§4) apply to `P[i,t]`; local prices `P_local` are not separately clamped unless `OP-ECON-04` decides otherwise.
+- The reference price bounds (§4) apply to `P[i,t]`; local prices `P_local` are not separately clamped.
 
-Resolved (baseline): `OP-ECON-06` base `K0[i,c]` values are the `base_k` values in `data/economy/country_markets.json`, the Balance Lab starting point. Open: `OP-ECON-07` daily variation range and whether it is a bounded random walk or independent draws around the base, `OP-ECON-08` price rounding rule.
+Resolved (baseline): `OP-ECON-06` base `K0[i,c]` values are the `base_k` values in `data/economy/country_markets.json`, the Balance Lab starting point.
+
+**Daily K movement (Confirmed 2026-11-18, resolves the process part of `OP-ECON-07`):** `K` follows a bounded random walk. Each day, for each open market, `K[i,c,t] = clamp(K[i,c,t-1] + ε, K0 (1 − m), K0 (1 + m))` with `ε ~ N(0, step_sd)`. A market's walk starts from `K0` on the day it opens. Changes accumulate; there are no independent daily draws. Open (numeric baselines): `OP-ECON-07` the values of `step_sd` and `m`.
+
+**Price rounding (Confirmed 2026-11-18, resolves `OP-ECON-08`):** `P_local = round(P[i,t] × K[i,c,t])`, applied once to the unrounded product. Results below 100 credits round to 0.1 credit and results of 100 credits or more round to 1 credit, with ties rounding half-up (away from zero). The result is never below 0.1 credit. Reference prices `P[i,t]` are not rounded.
 
 ## 6. Market Inventory (Confirmed)
 
@@ -98,7 +104,9 @@ Within a day, for a given (country, commodity):
 Q_available = Q[i,c,t] − (units bought by player today) + (units sold by player today)
 ```
 
-Open: `OP-ECON-09` distribution and range of `u`, `OP-ECON-11` whether news affects inventory as well as price.
+**News and inventory (Confirmed 2026-11-18, resolves `OP-ECON-11`):** news affects prices only, through `d` and `s`. It never modifies market inventory directly.
+
+Open (numeric baselines): `OP-ECON-09` distribution and range of `u`.
 
 ## 7. Validation (Confirmed)
 

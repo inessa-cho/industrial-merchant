@@ -144,7 +144,9 @@ The player manages:
 - The depreciated current ship value is included in final net worth.
 - **Upgrade credit (Confirmed 2026-11-18, resolves `OP-SHIP-05`):** when upgrading, the depreciated value of the current ship is credited toward the new ship's price. The credit uses the same depreciation model as the final ship valuation. A credit larger than the price is never paid out (that would be a sale). The upgrade is a single atomic transaction.
 
-Open (numeric baselines): `OP-SHIP-01` tier count and capacities, `OP-SHIP-02` upgrade costs, `OP-SHIP-03` per-tier asset base value, `OP-SHIP-04` depreciation rate and method. Open (design): `OP-SHIP-06` starting ship tier.
+- **Starting ship (Confirmed 2026-11-18, resolves `OP-SHIP-06`):** the player always starts with a Tier 1 ship. Its capacity and value are numeric configuration.
+
+Open (numeric baselines): `OP-SHIP-01` tier count and capacities, `OP-SHIP-02` upgrade costs, `OP-SHIP-03` per-tier asset base value, `OP-SHIP-04` depreciation rate and method.
 
 ### 7.2 Bank (Confirmed rules)
 
@@ -163,6 +165,9 @@ Open (numeric baselines): `OP-BANK-01` interest rate, `OP-BANK-03` loan limit.
 - Insurance compensates part of the loss.
 - Premium, accident probability, loss rate, and compensation rate are configuration values.
 - **Confirmed 2026-11-18 (resolves the billing part of `OP-INS-01`, the price basis of `OP-INS-04`, and `OP-INS-05`):** the premium is charged for each country move made while insurance is active, and that move is covered. Compensation for lost cargo is based on the average purchase cost of the lost units, multiplied by the configured compensation rate.
+
+- **Premium base (Confirmed 2026-11-18, completes `OP-INS-01`):** the premium is the premium rate × the total purchase-cost basis (quantity × average purchase price) of the cargo carried on that move. Current market value is not used. An empty hold pays no premium.
+- **Accident losses (Confirmed 2026-11-18, resolves `OP-INS-03` structure):** an accident removes `floor(quantity × loss_rate)` units of every commodity held. The loss is deterministic per commodity and rounded down to whole units; there is no random choice of which goods are lost. Small positions can therefore lose nothing (Balance Lab item `OP-BAL-06`).
 
 Open (numeric baselines): premium rate (`OP-INS-01`), `OP-INS-02` accident probability per move, `OP-INS-03` loss rate, compensation rate (`OP-INS-04`).
 
@@ -198,7 +203,9 @@ Open (numeric baselines): `OP-HOUSE-01` tiers and prices, `OP-HOUSE-03` the rand
 - Cars only depreciate. No price increases, no random appreciation.
 - Final evaluation uses the depreciated value.
 
-Open (numeric baselines): `OP-CAR-01` tiers and prices, `OP-CAR-02` depreciation rate and method. Open (design): the upgrade-treatment part of `OP-CAR-03` (whether the current car's depreciated value is credited on upgrade).
+- **Upgrade credit (Confirmed 2026-11-18, resolves `OP-CAR-03`):** upgrading credits the current car's depreciated value, using the same model as the final valuation, toward the new car's price. Excess credit is never paid out, and the upgrade is atomic.
+
+Open (numeric baselines): `OP-CAR-01` tiers and prices, `OP-CAR-02` depreciation rate and method.
 
 ## 9. Final Evaluation (Confirmed)
 

@@ -1,6 +1,6 @@
 # Save File Format
 
-Format `industrial-merchant-save`, version **2** (engine 0.2.0). Version 1 (engine 0.1.0) saves are rejected, because the configuration layout changed when the structural rules were fixed. Implements GAME_SPEC §11 (OP-GAME-10).
+Format `industrial-merchant-save`, version **3** (engine 0.3.0). Saves from earlier versions (1: engine 0.1.0; 2: engine 0.2.0) are rejected, because the configuration layout changed each time structural switches were removed. Implements GAME_SPEC §11 (OP-GAME-10).
 
 ## 1. File
 
@@ -25,7 +25,7 @@ Format `industrial-merchant-save`, version **2** (engine 0.2.0). Version 1 (engi
 
 | Field | Meaning |
 |---|---|
-| `format`, `format_version` | `"industrial-merchant-save"`, `2`. Other versions are rejected. |
+| `format`, `format_version` | `"industrial-merchant-save"`, `3`. Other versions are rejected. |
 | `engine_version` | Engine that wrote the save (informational). |
 | `content_version`, `content_fingerprint` | Dataset version, plus the SHA-256 of the six engine-loaded data files and the content overrides. Loading rejects a save whose fingerprint differs from the dataset now on disk. |
 | `config`, `config_fingerprint` | The full resolved configuration and its SHA-256. The save carries its own parameters, so a Balance Lab game reloads with the same values. |

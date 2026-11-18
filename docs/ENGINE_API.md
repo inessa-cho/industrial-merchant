@@ -1,6 +1,6 @@
 # Engine API
 
-Engine package: `industrial_merchant/` (Python ≥ 3.9, standard library only). Engine version `0.2.0` (changes: [ENGINE_CHANGELOG.md](ENGINE_CHANGELOG.md)). This is the concrete API asked for by `industrial-merchant-agent-lab/docs/ENGINE_INTERFACE.md`; it resolves that lab's `OP-IFACE-01` as **an in-process Python library**, with JSON-compatible inputs and outputs.
+Engine package: `industrial_merchant/` (Python ≥ 3.9, standard library only). Engine version `0.3.0` (changes: [ENGINE_CHANGELOG.md](ENGINE_CHANGELOG.md)). This is the concrete API asked for by `industrial-merchant-agent-lab/docs/ENGINE_INTERFACE.md`; it resolves that lab's `OP-IFACE-01` as **an in-process Python library**, with JSON-compatible inputs and outputs.
 
 ## 1. Layers
 
@@ -13,6 +13,7 @@ Engine package: `industrial_merchant/` (Python ≥ 3.9, standard library only). 
 | `engine.py` | `Game`: all state and rules, the day-start economics, actions and final evaluation. |
 | `interface.py` | `PlayerInterface`: the only object a standard agent should receive. |
 | `privileged.py` | `DiagnosticAccess`: hidden state, for oracle agents, Balance Lab and tests. |
+| `presentation.py` | `NewsPresentation`: UI-only adapter that resolves the illustration path of revealed news. |
 | `saves.py` | Atomic save files; `RunSave`, the single slot of a run, with per-action autosave. |
 | `cli.py` | Development CLI (`python3 -m industrial_merchant`). |
 
@@ -54,7 +55,7 @@ Money in the API is in credits, as numbers with at most one decimal. Inside the 
 
 ```text
 day, tier, days_total, phase, country, moves_left, moves_per_day, active_countries, unlocked_commodities
-news:   {day, headline, body[3], image}
+news:   {day, headline, body[3]}
 market: [{commodity, price, available, held, avg_purchase_price}]      current country, open markets only
 registered_not_open: [{commodity, opens_in_tier}]                      current country
 player: {cash, debt{principal, interest, total}, loan_headroom, cargo{cid: {quantity, avg_purchase_price}},
@@ -65,7 +66,7 @@ final_report                                                           only when
 ```
 
 - Other countries' current prices and inventory never appear (OP-GAME-08). The log holds what was seen on arrival or at day start in that country, each entry labelled with its day. Revisiting a country on the same day refreshes that day's entry.
-- News shows the headline and body only (OP-GAME-09 resolved). There are no effect rates, affected-commodity lists, episode IDs or future news, and `end_day` results do not name the next episode. `image` is the illustration file name the UI needs; see OP-GAME-13 (open) for the residual lookup risk.
+- News shows the headline and body only (OP-GAME-09 and OP-GAME-13 resolved). There are no effect rates, affected-commodity lists, episode IDs, image file names or paths, and no future news. This holds in `news`, `news_history`, action results and `end_day` results. The UI resolves illustrations through `NewsPresentation` (§8a).
 - For fast agent loops, call `observe(include_log=False, include_news_history=False)` and fetch `observation_log()` only when needed. Building the full log dominates the cost of a scripted game (see `reports/ENGINE_BENCHMARK.md`).
 
 ## 5. Actions and results
@@ -77,10 +78,10 @@ final_report                                                           only when
 | `end_day` | - | Accrues interest. After Day 60 it computes the final report; otherwise it starts the next day. |
 | `take_loan` / `repay_loan` | `amount` (credits, multiple of 0.1) | Available in every active country. Loan limit applies. Partial or full repayment, interest first. |
 | `set_insurance` | `active` (bool) | A policy switch. A premium is charged on each move while it is on. |
-| `upgrade_ship` | `tier` (> current) | Cost = new ship price − depreciated value of the current ship, never below 0. No downgrade, no sale. Atomic. |
+| `upgrade_ship` | `tier` (> current) | Cost = new ship price − depreciated value of the current ship, never below 0. No downgrade, no sale. Atomic. The game always starts with a Tier 1 ship. |
 | `buy_house` | `tier` | One house at a time. To replace a house, `sell_house` first. There is no upgrade action. |
 | `sell_house` | - | Committed sale: one `house_resale` draw, revealed in the result, never redrawn. |
-| `buy_car` / `upgrade_car` | `tier` | Cars cannot be sold. Upgrade credit follows `car.upgrade_trade_in` (OP-CAR-03 upgrade treatment open; default `depreciated_value`). |
+| `buy_car` / `upgrade_car` | `tier` | Cars cannot be sold. Upgrade cost = new car price − depreciated value of the current car, never below 0. Atomic. |
 
 `ActionResult.to_dict()` → `{"ok", "action", "error": null | {"code", "message"}, "details", "seq"}`.
 
@@ -142,6 +143,17 @@ The following methods reveal hidden state, so agents that use them are oracle ag
 
 `PlayerInterface` keeps the game in a private slot and exposes none of these. Python cannot technically stop a determined caller, so the separation is enforced by API design and by the information-boundary tests.
 
+## 8a. UI presentation adapter (`NewsPresentation(game)`)
+
+```python
+from industrial_merchant import NewsPresentation
+ui = NewsPresentation(game)
+ui.current_image()      # {"day": 12, "image_path": "assets/news/news-024.png"}
+ui.image_for_day(5)     # any already revealed day; future days raise ValueError
+```
+
+It returns only the asset path of revealed news: no effects, commodities, rates or future days. It exists for the graphical UI. Do not give it to agents, because the file name identifies the episode.
+
 ## 9. Persistence
 
 `game.to_dict()` and `Game.from_dict(d)`, plus `saves.write_atomic`, `saves.read` and `RunSave`. See [SAVE_FORMAT.md](SAVE_FORMAT.md).
@@ -154,44 +166,37 @@ game = RunSave("saves/run.json").load()                 # resume; attach again t
 
 A plain `Game` does no file I/O. Batch simulations simply don't attach a `RunSave`.
 
-## 10. Resolved rules and remaining provisional defaults
+## 10. Structural rules (all fixed) and numeric baselines
 
-Resolved on 2026-11-18 and fixed in the engine (`rules.py`). These are not configurable; overrides that try to set them are rejected:
+Every engine-level structural question is resolved; see OPEN_PARAMETERS, sixth and seventh batches. The rules live in `industrial_merchant/rules.py` and are not configurable. Overrides that try to set them are rejected with `ConfigError`.
 
-- start in Arvenia (OP-GAME-04);
-- headline-and-body news (OP-GAME-09);
-- one autosaved slot per run (OP-GAME-11);
-- ship upgrade credit at depreciated value (OP-SHIP-05);
-- banking in every active country, with daily compounding and partial or full repayment (OP-BANK-02/04/05);
-- per-move premium and average-cost compensation (OP-INS-01 billing, OP-INS-04 basis, OP-INS-05);
-- house replacement by sale then purchase (OP-HOUSE-02);
-- no car sale (OP-CAR-03, sale part).
+| Rule | Decision |
+|---|---|
+| Start | Arvenia, Tier 1 ship (OP-GAME-04, OP-SHIP-06) |
+| News | headline and body only; no IDs, image metadata, effects or future news (OP-GAME-09, OP-GAME-13) |
+| Saves | one autosaved slot per run, opt-in (OP-GAME-11) |
+| Ship upgrade | credit = depreciated value, never paid out, atomic; no sale or downgrade (OP-SHIP-05) |
+| Car upgrade | credit = depreciated value, never paid out, atomic; no sale (OP-CAR-03) |
+| Bank | every active country; daily compounding at each day end, Day 60 included; partial and full repayment, interest first (OP-BANK-02/04/05) |
+| Insurance | premium = rate × purchase-cost basis of the cargo on the move; compensation = lost units × average purchase price × rate (OP-INS-01/04/05) |
+| Accident loss | `floor(quantity × loss_rate)` of each commodity held, one draw per move (OP-INS-03) |
+| House | one at a time; replace by sale (random resale) then purchase (OP-HOUSE-02) |
+| Price bounds | common `L`, `U` for all commodities (OP-ECON-04) |
+| K | bounded random walk around `K0`, bounds relative to `K0` (OP-ECON-07) |
+| Rounding | `P × K` rounded once: 0.1 below 100 credits, 1 from 100 up, half-up, minimum 0.1 (OP-ECON-08) |
+| News and inventory | news never changes inventory (OP-ECON-11) |
 
-Still open, structural: the engine runs a provisional default until the owner decides.
-
-| Item | Provisional default | Configurable |
-|---|---|---|
-| OP-SHIP-06 starting ship tier | tier 1 | `start.ship_tier` |
-| OP-CAR-03 car upgrade treatment | credit the current car's depreciated value | `car.upgrade_trade_in`: `depreciated_value` / `none` |
-| OP-INS-01 premium base | `premium_rate` × average purchase cost of all cargo carried on the move (0 with empty cargo) | rate only |
-| OP-INS-03 loss model | `floor(quantity × loss_rate)` of every commodity held, on one accident draw per move | rate only |
-| OP-ECON-04 bound scope | global `L` and `U` | values only |
-| OP-ECON-07 K process | bounded random walk; `max_deviation_from_base` is a fraction of `K0` | values only |
-| OP-ECON-08 price rounding | 0.1 below 100 credits, 1 from 100 up, half-up | `price_rounding` |
-| OP-ECON-11 news and inventory | news does not change inventory | - |
-| OP-GAME-13 image file name | the public news carries `news-NNN.png`, which identifies the episode | - |
-
-Interpretation of a resolved rule: daily compounding is applied at each day end, Day 60 included, on principal plus accrued interest, rounded half-up to 0.1.
-
-Numeric values are **provisional numerical baselines awaiting Balance Lab** (`config/game_config.json` and `data/economy/initial_parameters.json`). They include:
+Numeric values are **provisional numerical baselines awaiting Balance Lab** (`config/game_config.json`, `data/economy/initial_parameters.json`). They include:
 
 - starting cash 5,000;
-- ship capacities 40/80/160/320 and prices 0/9,000/26,000/70,000;
+- ship capacities 40/80/160/320 and prices 0/9,000/26,000/70,000 (Tier 1 value 3,000);
 - loan limit 10,000 and interest 0.5% a day;
 - premium 2% and compensation 80%;
 - accident chance 4% per move and loss 25%;
 - house prices 12,000/35,000/90,000 and car prices 3,000/10,000/30,000;
-- ship and car depreciation rates;
-- the economy's drift, bounds, K variation, inventory variation and sanity threshold.
+- ship and car depreciation (linear 0.4% a day with a 50% floor; declining 1.5% a day with a 20% floor);
+- price bounds L 0.4 / U 2.6;
+- K walk step 0.015 and deviation limit 6%;
+- drift, inventory variation and the sanity threshold.
 
 Do not change them for realism without a Balance Lab round.

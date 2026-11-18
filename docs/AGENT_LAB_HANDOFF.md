@@ -56,7 +56,7 @@ if not res.ok:
 
 Action types: `buy`, `sell`, `travel`, `end_day`, `take_loan`, `repay_loan`, `set_insurance`, `upgrade_ship`, `buy_house`, `sell_house`, `buy_car`, `upgrade_car`. Rejected actions change nothing, including RNG state. There is no house upgrade (replace a house by `sell_house` then `buy_house`), no car sale and no ship sale.
 
-The news in each observation is `{day, headline, body, image}`. Standard agents infer effects from the text and their own observations, and must not read `data/news/episodes.jsonl` or other dataset files (see OP-GAME-13).
+The news in each observation is `{day, headline, body}`. Standard agents infer effects from the text and their own market observations. See §7a for what agents may and may not use.
 
 ## 4. Run a complete game
 
@@ -102,6 +102,23 @@ Agents that use them are oracle agents and are reported separately (EXPERIMENT_S
 
 For per-day analysis logs, the lab harness, not the agent, can call `DiagnosticAccess(game).day_snapshot()` after each `end_day`, and `price_history_jsonl()` at the end.
 
+## 7a. Information-access contract for standard agents (OP-GAME-13)
+
+A standard (non-oracle) agent decides **only** from the public interfaces of `PlayerInterface`: `observe()`, `observation_log()`, `public_info()`, `valid_actions()`, `act()`, `end_day()`, `is_finished()` and `final_report()` (the last only after the game ends).
+
+A standard agent must not:
+
+1. Read the content dataset: anything under `data/`, including `data/news/episodes.jsonl`, `tier_*.json`, `data/economy/*` and `data/corpus/*`.
+2. Read episode or image manifests: `data/manifests/*`, `prompts/midjourney/*` or the assets under `assets/news/`.
+3. Look up news headlines or body text in the original dataset to find an episode's identity or effects.
+4. Access hidden economic effects: direct effect rates, affected-commodity lists or supply-chain weights.
+5. Access privileged engine state: `DiagnosticAccess`, `Game`, `game.s`, `snapshot()`, `to_dict()`/`from_dict()` used for look-ahead, or the UI-only `NewsPresentation`.
+6. Access RNG state or future news, directly or indirectly.
+
+The engine removes episode IDs and image metadata from every normal observation and action result. That prevents accidental exposure, but **Python interface separation is not a security sandbox**: in-process code can always read files or reach private attributes. The contract is enforced by code review and the lab's own rules, not by the engine. Agents that need hidden information are oracle agents and are reported separately (EXPERIMENT_SPEC §2).
+
+The lab harness itself (not the agent) may use privileged access for logging and analysis: `DiagnosticAccess(game).day_snapshot()` and `price_history_jsonl()`.
+
 ## 8. Throughput (Mac M1, Python 3.15)
 
 | Workload | Time |
@@ -114,9 +131,13 @@ For per-day analysis logs, the lab harness, not the agent, can call `DiagnosticA
 
 Peak Python allocation is about 1.4 MiB per game. Details are in `reports/ENGINE_BENCHMARK.md`. Flip-2 / Termux numbers have not been measured yet.
 
-## 9. Still open (affects agents)
+## 9. Rule status (engine 0.3.0)
 
-- News visibility is settled (OP-GAME-09): headline and body only.
-- Structural questions still open (ENGINE_API §10): starting ship tier, car upgrade credit, insurance premium base and loss model, bound scope, K process, price rounding, news and inventory, and the image file-name leak (OP-GAME-13).
-- All numeric values are provisional Balance Lab baselines. Read them from `public_info()["rules"]` rather than hard-coding them.
+- Every engine-level structural rule is fixed (ENGINE_API §10). Agents can rely on them:
+  - start in Arvenia with a Tier 1 ship;
+  - headline-and-body news;
+  - upgrade credits for ships and cars, no sales;
+  - per-move insurance on purchase cost and floor-based losses;
+  - common price bounds, a random-walk `K`, fixed rounding, and no news effect on inventory.
+- All numeric values are provisional Balance Lab baselines and will change. Read them from `public_info()["rules"]` rather than hard-coding them.
 - Batch runs: don't attach a `RunSave`. The engine then writes nothing to disk.
