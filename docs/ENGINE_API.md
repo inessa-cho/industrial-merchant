@@ -154,6 +154,8 @@ ui.image_for_day(5)     # any already revealed day; future days raise ValueError
 
 It returns only the asset path of revealed news: no effects, commodities, rates or future days. It exists for the graphical UI. Do not give it to agents, because the file name identifies the episode.
 
+The path is returned whether or not the file exists, and the engine never opens it. The UI must show a broken-image placeholder for missing files (ASSET_SPEC §2.4). As of 2026-11-18, `news-054` to `news-060` are intentionally missing.
+
 ## 9. Persistence
 
 `game.to_dict()` and `Game.from_dict(d)`, plus `saves.write_atomic`, `saves.read` and `RunSave`. See [SAVE_FORMAT.md](SAVE_FORMAT.md).

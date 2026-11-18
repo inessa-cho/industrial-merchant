@@ -29,7 +29,7 @@
 - Subjects are written by hand in `scripts/prompts/thumbnail_subjects.py`. `scripts/news/build_episodes.py` builds the prompt field and `scripts/prompts/build_midjourney_prompts.py` renders `prompts/midjourney/`:
   - `ALL_60_PROMPTS.md`, `TIER_1_PROMPTS.md` to `TIER_4_PROMPTS.md`: episode ID, headline, image file name and a copyable prompt.
   - `prompts.jsonl`: one machine-readable row per episode.
-  - `generation_tracker.csv`: the owner's progress log (`status`: not_started, generating, selected, approved, redo; plus selected variant, job URL, date, notes). Rebuilds keep the owner's columns.
+  - `generation_tracker.csv`: the owner's progress log (`status`: not_started, generating, selected, approved, redo; plus selected variant, job URL, date, notes, and the asset-stage columns in §2.3). Rebuilds keep the owner's columns.
 - `validate_data.py` checks that all 60 prompts exist, use the shared suffix, ask for no text, numbers, logos or pixel art, and map to the right file names.
 - Shared style suffix:
 
@@ -40,6 +40,49 @@ Simple newspaper editorial cartoon spot illustration, humorous industrial carica
 - Workflow: the owner runs each prompt in Midjourney by hand, picks one image, saves it as `assets/news/<episode_id>.png` and updates the tracker. No pipeline generates images or automates Midjourney.
 
 Open: `OP-ASSET-01` final pixel resolution (aspect ratio is fixed at 1:1), `OP-ASSET-02` file format, `OP-ASSET-03` exact palette constraints, `OP-ASSET-04` post-processing (downscaling to thumbnail size, background clean-up) of Midjourney output.
+
+### 2.3 Asset status and tracking (2026-11-18)
+
+- **53 / 60 imported**: `news-001` to `news-053`, the owner's approved Midjourney picks, stored byte-for-byte as received (1024 × 1024 PNG, RGB, about 42 MB in total) in `assets/news/`. These are the originals. No runtime derivative exists, because `OP-ASSET-04` (downscaling, clean-up) is still open. When it is decided, derivatives go in a separate directory and the originals stay untouched.
+- **7 / 60 pending**: `news-054` to `news-060`. They are intentionally missing until the owner's Midjourney allowance resets on **2026-12-10**. Their prompts remain in `prompts/midjourney/`. No substitute or stand-in file may be placed under these names.
+- `prompts/midjourney/generation_tracker.csv` records each stage separately:
+
+| Column | Meaning |
+|---|---|
+| `status`, `generated_on` | Image generated in Midjourney and approved by the owner |
+| `imported_on`, `source_file`, `sha256` | Copied into `assets/news/` under its canonical name, with the name it was supplied under and its hash |
+| `validated_on` | Passed `scripts/validate/validate_assets.py` |
+| `ui_integrated` | `yes` only once a graphical UI actually displays it. It is `no` for all 60 rows because no UI exists yet |
+| `expected_on` | Expected generation date for a pending image |
+
+- `scripts/validate/validate_assets.py` has two modes:
+  - **Development** (default): passes with an incomplete set. It still requires every present file to be a readable, undamaged, square PNG under a canonical name, to match the tracker hash, and to be used for exactly one episode. A file under a pending name that the tracker does not list as imported fails, so a placeholder can never pass as a finished image.
+  - **Release** (`--release`): also requires all 60 illustrations to be present and validated. It fails today, by design.
+- Content validation (`validate_data.py`) is unchanged and independent of image presence.
+
+### 2.4 Missing-image fallback (UI integration requirement)
+
+The graphical UI is not built yet (Phase 7), so this is a requirement for it, not an implementation. The engine never opens image files. `NewsPresentation` only returns the canonical path (`assets/news/<episode_id>.png`), so a missing file cannot affect gameplay. `tests/test_assets.py` checks that games reach and finish Day 60 with the 7 files absent.
+
+When the UI renders a news item, it must:
+
+1. Resolve `image_path` from `NewsPresentation`. It must not build or guess file names itself.
+2. If the file is missing or cannot be decoded, draw a simple **broken-image placeholder (an X icon)** in the normal illustration box. The box keeps the same size and position, so the layout does not shift.
+3. Show the headline and body text as usual. A missing image must never raise, block input, skip the news item or stop the day loop.
+4. Never substitute another episode's illustration, and never cache the placeholder as if it were the episode's image.
+5. Check for the file each time it is displayed, or at least at startup, so real images added later appear without any change to episode definitions, game logic or UI code.
+6. Development builds may log the missing file name. Release builds are gated by `validate_assets.py --release`, so they should never reach this path.
+
+### 2.5 Completing the set (planned 2026-12-10)
+
+No engine, episode or UI change is needed.
+
+1. Generate `news-054` to `news-060` in Midjourney from `prompts/midjourney/ALL_60_PROMPTS.md` and pick one image each.
+2. Check each image against its episode's `visual_concept` and headline. Ask the owner about any doubtful file name or image.
+3. Copy each image unmodified to `assets/news/<episode_id>.png`. Rename only if the supplied name differs from the canonical one, and record the original name in `source_file`.
+4. Update the tracker rows: `status=approved`, `generated_on`, `imported_on`, `source_file`, `sha256`, and clear `expected_on`.
+5. Run `python3 scripts/validate/validate_assets.py`. When it passes, set `validated_on`, then run `python3 scripts/validate/validate_assets.py --release`, `python3 scripts/validate/validate_data.py` and `python3 -m unittest discover -s tests`.
+6. Confirm the release check reports 60/60 and commit. `tests/test_assets.py` derives the pending set from the tracker, so it needs no edit.
 
 ## 3. Other Visual Assets
 
