@@ -86,8 +86,12 @@ class Content:
             return None, False
         man = json.loads(mp.read_text())
         if verify:
-            bad = [f["path"] for f in man["files"] if f["path"].startswith("data/") and
-                   hashlib.sha256((d / f["path"][5:]).read_bytes()).hexdigest() != f["sha256"]]
+            listed = {f["path"]: f["sha256"] for f in man["files"]}
+            needed = ["data/" + p for p in DATA_FILES.values()]
+            missing = [p for p in needed if p not in listed]
+            if missing:
+                raise ContentError("content_manifest.json does not cover: " + ", ".join(missing))
+            bad = [p for p in needed if hashlib.sha256((d / p[5:]).read_bytes()).hexdigest() != listed[p]]
             if bad:
                 raise ContentError("content files do not match content_manifest.json (incompatible or modified dataset): " + ", ".join(bad))
         return man.get("content_version"), verify
