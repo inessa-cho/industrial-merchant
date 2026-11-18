@@ -2,7 +2,7 @@
 
 Generated from `reports/validation_results.json`, written by `python3 scripts/validate/validate_data.py` (exit code 0 only when every check passes).
 
-**Result: 75/75 checks passed.**
+**Result: 79/79 checks passed.**
 
 ## Required checks (task section 9)
 
@@ -92,6 +92,10 @@ Generated from `reports/validation_results.json`, written by `python3 scripts/va
 | PASS | direct + ripple + max drift stays under sanity threshold 0.45 |  |
 | PASS | image filenames unique |  |
 | PASS | image filename matches episode id |  |
+| PASS | one thumbnail subject per episode | 60 subjects |
+| PASS | image prompt = episode subject + shared editorial-cartoon style suffix (--ar 1:1) |  |
+| PASS | thumbnail subjects ask for no text, numbers, logos or pixel art |  |
+| PASS | prompts/midjourney/prompts.jsonl maps all 60 episodes to their file name and prompt | 60 rows |
 | PASS | fictional text names no real countries, companies or people (spot list) |  |
 | PASS | OP-GAME-01/02: fictional text names only countries active in the episode's tier |  |
 | PASS | article 'an' before vowel-initial country names |  |

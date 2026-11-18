@@ -341,7 +341,7 @@ All 60 headlines and bodies were written on the Mac in this session. The optiona
     status_label = {"approved": "Approved (owner review 2026-11-18)", "approved_after_revision": "Approved after editorial revision in v1.0.2 (owner, 2026-11-18)"}
     parts = [f"""# Episode Review
 
-Human-readable copy of all 60 finalized news episodes (content dataset v{cman['content_version']}), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
+Human-readable copy of all 60 finalized news episodes (content dataset v{cman['content_version']}); all 60 are owner-approved, and their Midjourney prompts are in [prompts/midjourney/](../prompts/midjourney/ALL_60_PROMPTS.md). Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
 
 - Arrows show the direct effect on each good's reference price (`d[i,t]`); supply-chain ripples are computed by the engine and not shown.
 - Countries active by tier: 1 {active[1]}; 2 {active[2]}; 3 {active[3]}; 4 {active[4]}.

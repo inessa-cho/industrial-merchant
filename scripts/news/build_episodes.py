@@ -10,8 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_source import EPISODES  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "prompts"))
+from thumbnail_subjects import SUBJECTS, STYLE_SUFFIX  # noqa: E402
 
-CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.2", "2026-11-18"  # bump both when episode or economy content changes
+CONTENT_VERSION, CONTENT_RELEASE_DATE = "1.0.3", "2026-11-18"  # bump both when episode or economy content changes
 BANDS = {1: ("1-30", 3), 2: ("31-40", 4), 3: ("41-50", 5), 4: ("51-60", 6)}
 # Owner's manual review of v1.0.1 (2026-11-18); the revised text of the four episodes was approved in final editorial review the same day.
 REVISED = ["news-010", "news-015", "news-016", "news-019"]
@@ -24,8 +26,6 @@ REVIEW = {
     "revision_status": "approved", "final_editorial_review": "2026-11-18: revised text of the four episodes approved by the owner; all 60 episodes fully approved",
     "retained_by_owner_decision": "existing commodity taxonomy, country definitions, tier progression, supply chain and economic engine",
 }
-STYLE = ("retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, "
-         "bold outlines, no real logos, no real people, no text other than short signs")
 
 
 def date_status(a):
@@ -63,7 +63,7 @@ def main():
             "direct_effects": [{"commodity_id": c, "direction": "up" if r > 0 else "down", "rate": r} for c, r in e["fx"]],
             "effect_rationale": e["why"] + " Rates are game estimates, not forecasts.",
             "visual_concept": e["vis"],
-            "image_prompt_suggestion": f"{e['vis']} -- {STYLE}",
+            "image_prompt_suggestion": f"{SUBJECTS[e['id']]}, {STYLE_SUFFIX}",
             "image_asset_filename": f"{e['id']}.png",
             "image_status": "pending_owner_midjourney",
             "text_origin": "authored on Mac (Claude Code) from corpus headlines; local-LLM candidates not used",
@@ -87,8 +87,10 @@ def main():
            "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
            "files": [{"path": f, "sha256": hashlib.sha256((ROOT / f).read_bytes()).hexdigest(), "bytes": (ROOT / f).stat().st_size} for f in files],
            "counts": {"episodes": len(out), "by_tier": {t: sum(x["tier"] == t for x in out) for t in BANDS}},
-           "images": {"style_prompt_suffix": STYLE, "directory": "assets/news/ (not yet created)",
-                      "expected": [x["image_asset_filename"] for x in out], "status": "pending - generated manually by the owner (ASSET_SPEC.md)"},
+           "images": {"style": "simple newspaper editorial cartoon spot illustration (ASSET_SPEC.md section 2)", "style_prompt_suffix": STYLE_SUFFIX,
+                      "aspect_ratio": "1:1", "prompts": "prompts/midjourney/ (prompts.jsonl, ALL_60_PROMPTS.md, TIER_n_PROMPTS.md, generation_tracker.csv)",
+                      "subject_source": "scripts/prompts/thumbnail_subjects.py", "directory": "assets/news/ (not yet created)",
+                      "expected": [x["image_asset_filename"] for x in out], "status": "prompts ready; images pending - generated and selected manually by the owner in Midjourney"},
            "human_review": {**REVIEW, "episode_status": {x["episode_id"]: ("approved_after_revision" if x["episode_id"] in REVISED else "approved") for x in out}},
            "text_generation": {"mode": "mac_authored", "local_llm_candidates": "prepared, not run (see data/manifests/flip2_jobs.json)"}}
     (ROOT / "data/manifests").mkdir(parents=True, exist_ok=True)

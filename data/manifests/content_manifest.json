@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-11-18",
- "content_version": "1.0.2",
+ "content_version": "1.0.3",
  "status": "validated by scripts/validate/validate_data.py (see reports/DATA_VALIDATION_REPORT.md)",
  "files": [
   {
@@ -60,28 +60,28 @@
   },
   {
    "path": "data/news/episodes.jsonl",
-   "sha256": "a4790404a17d339d1c1f93ac1f9d723386e3b23ef0561e281cc3fc11eb25f5df",
-   "bytes": 132941
+   "sha256": "64284445f0870fba11eaeb3270814e9760eb6ecec9e0979d72698d456eea9e2c",
+   "bytes": 149497
   },
   {
    "path": "data/news/tier_1.json",
-   "sha256": "344f9f2330a7b9bf162ad522a5afa7de80fe016218d241790b55817745b67a10",
-   "bytes": 71277
+   "sha256": "71654b7fbb406995cdb8247d91843d80ccb678d56a6f8431f6c0e19c84e4ef8b",
+   "bytes": 79756
   },
   {
    "path": "data/news/tier_2.json",
-   "sha256": "4c9c360a4ada7300845816c1bdd2658548cfd4b887aa8bbdae6c3e40ed051682",
-   "bytes": 24831
+   "sha256": "ca4535f16f8e75d2c0defb73356f5b52ed367063917a2e13194abde808121ee0",
+   "bytes": 27505
   },
   {
    "path": "data/news/tier_3.json",
-   "sha256": "e16fe02275979f6306974edde15556f9f12fc829891eab488394c7247232fe78",
-   "bytes": 25781
+   "sha256": "9ac6b51ff972e3c4d85b1974e0c2d701e11112866b3491526bb63fba446b5c42",
+   "bytes": 28567
   },
   {
    "path": "data/news/tier_4.json",
-   "sha256": "c43c4aa1dedc7685d6d0a84ce4a387a86656cd817b4c662a60c833382c0d419b",
-   "bytes": 27267
+   "sha256": "131de8b277c697de58bba94a11720c9580afc38ded197d7a0d098bad25094ed0",
+   "bytes": 29884
   }
  ],
  "counts": {
@@ -94,7 +94,11 @@
   }
  },
  "images": {
-  "style_prompt_suffix": "retro 8-bit pixel art, limited 32-colour palette, chunky pixels, 16:9 news-broadcast still, bold outlines, no real logos, no real people, no text other than short signs",
+  "style": "simple newspaper editorial cartoon spot illustration (ASSET_SPEC.md section 2)",
+  "style_prompt_suffix": "Simple newspaper editorial cartoon spot illustration, humorous industrial caricature, thick irregular black ink outlines, loose hand-drawn strokes, rough flat coloring, limited color palette, exaggerated proportions, iconic composition, plain white background, instantly recognizable at thumbnail size --ar 1:1 --no text, letters, numbers, speech bubbles, captions, logos, watermark, detailed backgrounds, photorealism, 3d render, pixel art",
+  "aspect_ratio": "1:1",
+  "prompts": "prompts/midjourney/ (prompts.jsonl, ALL_60_PROMPTS.md, TIER_n_PROMPTS.md, generation_tracker.csv)",
+  "subject_source": "scripts/prompts/thumbnail_subjects.py",
   "directory": "assets/news/ (not yet created)",
   "expected": [
    "news-001.png",
@@ -158,7 +162,7 @@
    "news-059.png",
    "news-060.png"
   ],
-  "status": "pending - generated manually by the owner (ASSET_SPEC.md)"
+  "status": "prompts ready; images pending - generated and selected manually by the owner in Midjourney"
  },
  "human_review": {
   "reviewed_version": "1.0.1",

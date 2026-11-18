@@ -41,9 +41,9 @@ No open item is currently marked Blocking. Numeric Balance items are filled with
 ## Phase 4 — Content
 
 - [x] Write 60 news episodes with structured effects (v1.0.x, `data/news/`)
-- [ ] **Next:** owner reviews the 60 episodes in `reports/EPISODE_REVIEW.md`
-- [ ] Prepare Midjourney prompts from the reviewed `visual_concept` / `image_prompt_suggestion` fields
-- [ ] Owner generates the 60 news images manually in Midjourney
+- [x] Owner reviews the 60 episodes in `reports/EPISODE_REVIEW.md` (all approved, v1.0.2)
+- [x] Prepare Midjourney prompts in the editorial cartoon style (v1.0.3, `prompts/midjourney/`)
+- [ ] **Next:** owner generates and selects the 60 news images manually in Midjourney (`prompts/midjourney/generation_tracker.csv`)
 
 ## Phase 5 — Agent Lab
 

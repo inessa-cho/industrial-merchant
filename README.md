@@ -15,7 +15,7 @@ Buy real industrial goods, ship them between fictional countries, and sell them 
 | Countries | 6 fictional countries (A–F), unlocked progressively |
 | News | 60 fictional, humorous news episodes, one per day |
 | Language | English |
-| Art | Retro 8-bit pixel art |
+| Art | Retro 8-bit pixel art; news illustrations in a newspaper editorial cartoon style |
 | Target platform | itch.io |
 | Runtime | Fully offline; no LLM required at runtime |
 

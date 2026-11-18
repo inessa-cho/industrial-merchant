@@ -95,13 +95,12 @@ _No open items; all resolved (see **Resolved**)._
 
 | ID | Item | Type |
 |---|---|---|
-| OP-ASSET-01 | News image resolution and aspect ratio | Design |
+| OP-ASSET-01 | News image pixel resolution (aspect ratio fixed at 1:1, ASSET_SPEC §2.1) | Design |
 | OP-ASSET-02 | Image file format | Design |
 | OP-ASSET-03 | Palette constraints | Design |
-| OP-ASSET-04 | Post-processing of Midjourney output | Design |
+| OP-ASSET-04 | Post-processing of Midjourney output (downscaling, clean-up) | Design |
 | OP-ASSET-05 | Non-news asset list and sources | Design |
 | OP-ASSET-06 | Audio scope | Design |
-| OP-ASSET-07 | Include image prompt suggestions in episode data? | Design |
 
 ## Repository
 
@@ -172,3 +171,9 @@ Baseline numeric limits used by the validator (K spread, share cap, minimum open
 | OP-GAME-01 | Structural | News may directly target only commodities unlocked in the current tier (`unlock_tier` <= episode tier). Country-specific events may refer only to countries active in that tier. An unlocked commodity stays eligible even if it is also registered in a country that has not unlocked yet. | No | GAME_SPEC §2.2, CONTENT_SPEC §3 |
 | OP-GAME-02 | Structural | Episodes that break the OP-GAME-01 rules are rejected by dataset validation (`validate_data.py`) and by the engine's data loader. Invalid targets are never repaired, dropped or substituted at runtime. | No | GAME_SPEC §2.2, ECONOMIC_ALGORITHM §7 |
 
+### Resolved 2026-11-18, fifth batch: news illustration style and prompts (content dataset v1.0.3)
+
+| ID | Kind | Decision | Balance Lab may tune | Spec / data |
+|---|---|---|---|---|
+| OP-ASSET-07 | Structural | Yes. Each episode carries one complete Midjourney prompt in `image_prompt_suggestion` (thumbnail subject plus the shared editorial-cartoon style suffix); the human-readable and tracking copies live in `prompts/midjourney/`. | No | ASSET_SPEC §2.2 |
+| (style) | Structural | News illustrations use a simple newspaper editorial cartoon spot style at 1:1, replacing retro 8-bit pixel art for news images only. The game UI stays 8-bit. | No | ASSET_SPEC §1, §2.1 |

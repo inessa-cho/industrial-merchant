@@ -7,6 +7,7 @@ python3 -I scripts/corpus/build_corpus.py
 python3 -I scripts/economy/rank_commodities.py > /dev/null
 python3 -I scripts/economy/build_economy.py
 python3 -I scripts/news/build_episodes.py
+python3 -I scripts/prompts/build_midjourney_prompts.py
 python3 -I scripts/flip/prepare_flip_jobs.py
 python3 -I scripts/validate/validate_data.py | tail -1
 python3 -I scripts/reports/render_reports.py

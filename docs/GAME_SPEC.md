@@ -9,7 +9,7 @@ This document defines the rules of Industrial Merchant. Numeric values that are 
 - **Duration:** 60 in-game days
 - **Default language:** English
 - **Target platform:** itch.io
-- **Visual style:** Retro 8-bit pixel art
+- **Visual style:** Retro 8-bit pixel art; news illustrations are editorial cartoon spot illustrations (ASSET_SPEC §2.1)
 - **Structural reference:** Dope Wars–style games built around markets, inventory, and travel between locations
 - **Traded objects:** Physical industrial goods that are bought, shipped, and sold. This is not a stock-trading game.
 - **Runtime:** The finished game runs fully offline with no LLM dependency.

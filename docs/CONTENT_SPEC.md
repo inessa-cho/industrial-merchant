@@ -9,7 +9,7 @@
   - A headline (`fictional_headline`)
   - A short, humorous body of **3 lines** (`fictional_body`)
   - Structured price-effect data (`direct_effects`)
-  - One matching 8-bit pixel art image (`image_asset_filename`, see [ASSET_SPEC.md](ASSET_SPEC.md))
+  - One matching editorial cartoon spot illustration, square 1:1 (`image_asset_filename`, see [ASSET_SPEC.md](ASSET_SPEC.md) §2)
 - Fictional text names only the fictional countries active in the episode's tier (Arvenia, Belvaria, Corvantis from tier 1; Dalmora from tier 2; Estovia from tier 3; Feronica from tier 4).
 - No LLM is needed at runtime to show or generate news.
 
@@ -72,7 +72,7 @@ Episodes are stored as **JSONL** in `data/news/episodes.jsonl`, one episode per 
 | `days` | data check | Day range of the tier |
 | `source_event_ids`, `source_article_ids`, `source_urls`, `source_refs`, `factual_event_summary`, `source_note` | provenance | Trace to the news corpus; not shown in game |
 | `effect_rationale` | review / Balance Lab | Why each effect has its direction |
-| `visual_concept`, `image_prompt_suggestion`, `image_status` | asset production | Midjourney brief and status |
+| `visual_concept`, `image_prompt_suggestion`, `image_status` | asset production | Approved visual idea, the complete Midjourney prompt (ASSET_SPEC §2.2) and status |
 | `text_origin` | provenance | How the text was written |
 
 - The number of `direct_effects` entries must equal the tier's required count, with no commodity repeated.
@@ -91,7 +91,7 @@ Baseline values may be tuned by Balance Lab; the validator reads them from `init
 
 ### 3.1 Source dates
 
-`source_refs[].published_at_status` records how a source date is known: `from_feed`, `inferred_from_url` (date path in the URL) or `unverified`. An unverified date stays `null` and is labelled "publication date unverified" in `source_note`; dates are never estimated. In v1.0.1 and v1.0.2 only `news-054` (Nikkei Asia) is unverified.
+`source_refs[].published_at_status` records how a source date is known: `from_feed`, `inferred_from_url` (date path in the URL) or `unverified`. An unverified date stays `null` and is labelled "publication date unverified" in `source_note`; dates are never estimated. In v1.0.1 to v1.0.3 only `news-054` (Nikkei Asia) is unverified.
 
 ## 4. Tone and Safety (Confirmed intent)
 

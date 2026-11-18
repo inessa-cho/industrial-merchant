@@ -247,6 +247,20 @@ def main():
     imgs = [e["image_asset_filename"] for e in eps]
     check("image filenames unique", len(imgs) == len(set(imgs)))
     check("image filename matches episode id", all(e["image_asset_filename"] == e["episode_id"] + ".png" for e in eps))
+    # Midjourney prompts (ASSET_SPEC.md section 2): one per episode, shared style suffix, no text-bearing subjects.
+    sys.path.insert(0, str(ROOT / "scripts/prompts"))
+    from thumbnail_subjects import SUBJECTS, STYLE_SUFFIX
+    check("one thumbnail subject per episode", set(SUBJECTS) == {e["episode_id"] for e in eps}, f"{len(SUBJECTS)} subjects")
+    bad_p = [e["episode_id"] for e in eps if e["image_prompt_suggestion"] != f"{SUBJECTS.get(e['episode_id'])}, {STYLE_SUFFIX}"]
+    check("image prompt = episode subject + shared editorial-cartoon style suffix (--ar 1:1)", not bad_p and "--ar 1:1" in STYLE_SUFFIX, ", ".join(bad_p))
+    banned = re.compile(r"\b(pixel|8-bit|sign reading|labelled|labeled|caption|speech bubble|logo|SOLD OUT|DENIED)\b|\d|--", re.I)
+    bad_s = [k for k, v in SUBJECTS.items() if banned.search(v)]
+    check("thumbnail subjects ask for no text, numbers, logos or pixel art", not bad_s, ", ".join(bad_s))
+    pj = ROOT / "prompts/midjourney/prompts.jsonl"
+    prs = [json.loads(l) for l in pj.read_text().splitlines()] if pj.exists() else []
+    check("prompts/midjourney/prompts.jsonl maps all 60 episodes to their file name and prompt",
+          [(r["episode_id"], r["image_asset_filename"], r["midjourney_prompt"]) for r in prs] ==
+          [(e["episode_id"], e["image_asset_filename"], e["image_prompt_suggestion"]) for e in eps], f"{len(prs)} rows")
     real = re.compile(r"\b(" + "|".join(["China", "Chinese", "Taiwan", "Korea", "Japan", "America", "U\\.S\\.", "Iran", "Qatar", "Congo",
                                          "Nvidia", "TSMC", "Samsung", "Micron", "Hynix", "Maersk", "Tesla", "Trump", "Xi", "Apple",
                                          "Indonesia", "Chile", "Australia", "Germany", "Saudi", "Russia", "India", "Europe"]) + r")\b")

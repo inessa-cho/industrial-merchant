@@ -1,6 +1,6 @@
 # Episode Review
 
-Human-readable copy of all 60 finalized news episodes (content dataset v1.0.2), for review before writing Midjourney prompts. Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
+Human-readable copy of all 60 finalized news episodes (content dataset v1.0.3); all 60 are owner-approved, and their Midjourney prompts are in [prompts/midjourney/](../prompts/midjourney/ALL_60_PROMPTS.md). Source of truth: [episodes.jsonl](../data/news/episodes.jsonl); regenerate with `scripts/run_pipeline.sh`. To change an episode, edit `scripts/news/episode_source.py` and rebuild.
 
 - Arrows show the direct effect on each good's reference price (`d[i,t]`); supply-chain ripples are computed by the engine and not shown.
 - Countries active by tier: 1 Arvenia (A), Belvaria (B), Corvantis (C); 2 + Dalmora (D); 3 + Estovia (E); 4 + Feronica (F).

@@ -1,6 +1,6 @@
 {
- "total": 75,
- "passed": 75,
+ "total": 79,
+ "passed": 79,
  "failed": [],
  "results": [
   {
@@ -322,6 +322,26 @@
    "check": "image filename matches episode id",
    "passed": true,
    "detail": ""
+  },
+  {
+   "check": "one thumbnail subject per episode",
+   "passed": true,
+   "detail": "60 subjects"
+  },
+  {
+   "check": "image prompt = episode subject + shared editorial-cartoon style suffix (--ar 1:1)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "thumbnail subjects ask for no text, numbers, logos or pixel art",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "prompts/midjourney/prompts.jsonl maps all 60 episodes to their file name and prompt",
+   "passed": true,
+   "detail": "60 rows"
   },
   {
    "check": "fictional text names no real countries, companies or people (spot list)",

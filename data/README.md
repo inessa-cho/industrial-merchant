@@ -1,6 +1,6 @@
 # Content Data
 
-Static data loaded by the engine at runtime (no LLM at runtime). Built by the pipeline in `scripts/` and checked by `scripts/validate/validate_data.py`. Formats follow `OP-DATA-09` (JSON, JSONL, JSON Schema). The layout below is confirmed (`OP-DATA-10`). Content dataset version: see `manifests/content_manifest.json` (`content_version`).
+Static data loaded by the engine at runtime (no LLM at runtime). Built by the pipeline in `scripts/` and checked by `scripts/validate/validate_data.py`. Formats follow `OP-DATA-09` (JSON, JSONL, JSON Schema). The layout below is confirmed (`OP-DATA-10`). Content dataset version: see `manifests/content_manifest.json` (`content_version`). Midjourney prompts derived from `news/episodes.jsonl` live in [`prompts/midjourney/`](../prompts/midjourney/) (ASSET_SPEC §2.2).
 
 ```
 data/
