@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-merchant"
+version = "0.1.0"
+description = "Headless deterministic engine for the Industrial Merchant trading game"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+industrial-merchant = "industrial_merchant.cli:main"
+
+[tool.setuptools]
+packages = ["industrial_merchant"]

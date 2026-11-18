@@ -4,7 +4,7 @@ A 60-day industrial commodity trading simulation with retro 8-bit pixel art.
 
 Buy real industrial goods, ship them between fictional countries, and sell them where the news has pushed prices up. Each day brings one news event that moves prices directly and ripples through supply chains. After 60 days, your net worth is your score.
 
-> **Status:** Specification phase with first content data. A news corpus, 24 commodities, six fictional countries, a supply-chain graph and 60 news episodes are in [`data/`](data/README.md), with reports in [`reports/`](reports/). No engine or UI has been implemented yet.
+> **Status:** Headless engine 0.1.0 implemented ([`industrial_merchant/`](industrial_merchant/), [docs/ENGINE_API.md](docs/ENGINE_API.md)) on content dataset v1.0.3 (24 commodities, six fictional countries, 108 markets, 45 supply-chain edges, 60 approved news episodes in [`data/`](data/README.md)). No graphical UI yet.
 
 ## At a glance
 
@@ -27,8 +27,30 @@ It contains (or will contain):
 
 - Game and economic specifications (`docs/`)
 - News and commodity content data
-- The game engine and UI
+- The game engine (`industrial_merchant/`, done) and UI (later)
 - The distributable game build
+
+## Running the engine
+
+Requires Python 3.9 or newer and nothing else: standard library only, offline, no GPU or LLM. It runs on macOS, Linux and Android Termux.
+
+```bash
+python3 -m industrial_merchant --seed 42                       # development CLI (type help)
+python3 -m industrial_merchant --seed 42 --commands "news; market; buy steel 5; go B; sell steel 5; end"
+python3 examples/headless_run.py --seeds 1 2 3                 # headless scripted games + replay check
+python3 -m unittest discover -s tests -t tests                 # 90 engine tests
+python3 -I scripts/validate/validate_data.py                   # 79 content checks
+python3 bench/benchmark.py                                     # performance benchmark
+```
+
+Optional: run `pip install -e .` to install the package and an `industrial-merchant` command. The engine reads `data/` and `config/` from the checkout.
+
+| Engine document | Contents |
+|---|---|
+| [ENGINE_API.md](docs/ENGINE_API.md) | Public API, actions and error codes, observation, final report, privileged access, provisional defaults for open items |
+| [SAVE_FORMAT.md](docs/SAVE_FORMAT.md) | Versioned, atomic save files and slots |
+| [AGENT_LAB_HANDOFF.md](docs/AGENT_LAB_HANDOFF.md) | How the labs pin, import and drive the engine |
+| [ENGINE_TEST_REPORT.md](reports/ENGINE_TEST_REPORT.md), [ENGINE_BENCHMARK.md](reports/ENGINE_BENCHMARK.md) | Test coverage and Mac benchmark |
 
 ## Related repositories
 

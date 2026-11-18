@@ -9,6 +9,8 @@ Resolved items are of two kinds (see the third batch in **Resolved**):
 
 Status legend: **Blocking** = must be decided before engine implementation. **Balance** = decided through Balance Lab experiments. **Design** = design decision, not primarily numeric.
 
+Engine 0.1.0 (2026-11-18) needs a concrete rule for every system, so each open item it touches has a **provisional, switchable default** in `config/game_config.json` (listed in [ENGINE_API.md](ENGINE_API.md) §10). These defaults do not resolve the items below; each stays open until the owner decides it or Balance Lab evidence is accepted.
+
 ## Game rules
 
 | ID | Item | Type |

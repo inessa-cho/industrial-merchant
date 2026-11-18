@@ -1,12 +1,12 @@
 # Implementation Roadmap
 
-Phases are ordered by dependency. Only Phase 0 is in scope for repository initialization.
+Phases are ordered by dependency. Phases 0-3 are complete; Phase 4 awaits the owner's Midjourney images.
 
-## Phase 0 — Repository initialization (current)
+## Phase 0 — Repository initialization (complete)
 
 - [x] Create three private repositories
 - [x] Write specifications and open parameter list
-- [ ] No engine, UI, agents, simulator, or news collection in this phase
+- [x] No engine, UI, agents, simulator, or news collection in this phase
 
 ## Phase 1 — Research and data (complete, 2026-11-17)
 
@@ -29,14 +29,15 @@ Resolved on 2026-11-17 (second batch): `OP-GAME-05`, `OP-GAME-06`, `OP-GAME-07`,
 
 No open item is currently marked Blocking. Numeric Balance items are filled with initial guesses in config and tuned in Balance Lab.
 
-## Phase 3 — Headless engine
+## Phase 3 — Headless engine (complete, 2026-11-18, engine 0.1.0)
 
-- Deterministic engine with no UI dependency, seeded PCG64 with independent named streams
-- Full save/load of game state, including RNG stream states
-- Config loading and data validation
-- Price history storage
-- Engine interface for the labs
-- Unit tests for formulas, bounds, and validation
+- [x] Deterministic engine with no UI dependency, seeded PCG64 with independent named streams (`industrial_merchant/`)
+- [x] Full save/load of game state, including RNG stream states ([SAVE_FORMAT.md](SAVE_FORMAT.md))
+- [x] Config loading and data validation, alternative parameter sets for Balance Lab
+- [x] Price history storage, player observation log, privileged diagnostics
+- [x] Engine interface for the labs ([ENGINE_API.md](ENGINE_API.md), [AGENT_LAB_HANDOFF.md](AGENT_LAB_HANDOFF.md))
+- [x] Unit tests for formulas, bounds, and validation: 90 tests ([ENGINE_TEST_REPORT.md](../reports/ENGINE_TEST_REPORT.md)); Mac benchmark ([ENGINE_BENCHMARK.md](../reports/ENGINE_BENCHMARK.md))
+- Open design items run on provisional defaults (ENGINE_API §10) until decided. Flip-2 / Termux not yet measured.
 
 ## Phase 4 — Content
 
@@ -45,7 +46,7 @@ No open item is currently marked Blocking. Numeric Balance items are filled with
 - [x] Prepare Midjourney prompts in the editorial cartoon style (v1.0.3, `prompts/midjourney/`)
 - [ ] **Next:** owner generates and selects the 60 news images manually in Midjourney (`prompts/midjourney/generation_tracker.csv`)
 
-## Phase 5 — Agent Lab
+## Phase 5 — Agent Lab (next, awaiting owner authorization)
 
 - Baseline agents and evaluation against the pinned engine
 

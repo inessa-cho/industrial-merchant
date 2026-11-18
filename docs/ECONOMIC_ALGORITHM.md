@@ -142,7 +142,7 @@ The engine and data pipeline must reject or flag:
 - Because streams are independent, a player action in one system (e.g. travelling, which draws accidents) never shifts random values in another (e.g. prices).
 - Every game record, save, and experiment manifest records the RNG implementation and its version (library name and version, derivation method).
 
-The exact derivation function is fixed at engine implementation and documented alongside it; once released, it is changed only with a recorded version bump.
+The exact derivation function is fixed at engine implementation and documented alongside it; once released, it is changed only with a recorded version bump. Implemented as `im-rng-1` (engine 0.1.0): see [ENGINE_API.md](ENGINE_API.md) §6 and `industrial_merchant/rng.py`. Variates use bit-portable math (`industrial_merchant/portable_math.py`) so a seed gives identical games on every platform.
 
 ## 9. Price History and Observations (Confirmed)
 
