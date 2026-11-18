@@ -1,23 +1,25 @@
 # Engine Benchmark (initial, Mac)
 
-Engine 0.1.0. Produced by `python3 bench/benchmark.py --games 300`, run on 2026-11-18 on an Apple M1 (arm64), macOS 15.7, Python 3.15.2, single process and single thread. Flip-2 / Termux has **not** been measured; nothing was deployed there.
+Engine 0.2.0. Produced by `python3 bench/benchmark.py --games 300`, run on 2026-11-18 on an Apple M1 (arm64), macOS 15.7, Python 3.15.2, single process and single thread. Flip-2 / Termux has **not** been measured; nothing was deployed there.
 
 ## Results
 
-| Measure | Value |
-|---|---|
-| Config load | 0.42 ms |
-| Content load and full validation (schemas, manifest hashes, structure, news targets) | 7.6 ms, once per process |
-| New game, including the Day 1 start | 0.42 ms |
-| Complete 60-day game, end-day only | 26 ms (0.44 ms per day) |
-| Complete 60-day game, scripted policy (about 452 actions: trades, travel, loans, insurance, ship, house, car) | 139 ms (2.3 ms per day) |
-| Throughput, scripted policy, 300 consecutive games | 430 games per minute |
-| Agent loop on the fast path (`observe(include_log=False, include_news_history=False)` each day plus a few trades) | 31 ms per game |
-| End-of-game save size | 415 KB of JSON |
-| Serialize / restore an end-of-game save | 7.1 ms / 16.8 ms |
-| Peak Python allocation, one complete scripted game | 1.4 MiB |
-| Peak Python allocation, content load | 1.1 MiB |
-| Process maximum RSS (whole benchmark run) | 34 MiB |
+| Measure | 0.2.0 | 0.1.0 |
+|---|---|---|
+| Config load | 0.49 ms | 0.42 ms |
+| Content load and full validation | 8.0 ms | 7.6 ms |
+| New game, including the Day 1 start | 0.43 ms | 0.42 ms |
+| Complete 60-day game, end-day only | 27 ms (0.44 ms per day) | 26 ms |
+| Complete game, scripted policy | 171 ms, about 778 actions (219 µs per action) | 139 ms, about 452 actions (308 µs per action) |
+| Throughput, scripted policy, 300 games | 352 games per minute | 430 games per minute |
+| Scripted game with a `RunSave` attached (autosave after every successful action, about 835 writes) | 3.3 s per game (about 3.7 ms per write) | n/a |
+| End-of-game save size | 392 KB | 415 KB |
+| Serialize / restore a save | 6.4 ms / 16.3 ms | 7.1 ms / 16.8 ms |
+| Peak Python allocation, one scripted game | 2.5 MiB | 1.4 MiB |
+| Process maximum RSS | 41 MiB | 34 MiB |
+
+- **Cost per action:** 0.2.0 is cheaper per action. The scripted driver now does more per game because the ship upgrade credit leaves it more cash, so it trades longer. That is a behaviour change of the driver, not a slowdown.
+- **Batch runs:** these are not slowed by persistence. The scripted-game rows attach no `RunSave` and write nothing. Autosave costs about 3.7 ms per write and is meant for interactive play, where actions are seconds apart.
 
 ## Where the time goes
 

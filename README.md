@@ -4,7 +4,7 @@ A 60-day industrial commodity trading simulation with retro 8-bit pixel art.
 
 Buy real industrial goods, ship them between fictional countries, and sell them where the news has pushed prices up. Each day brings one news event that moves prices directly and ripples through supply chains. After 60 days, your net worth is your score.
 
-> **Status:** Headless engine 0.1.0 implemented ([`industrial_merchant/`](industrial_merchant/), [docs/ENGINE_API.md](docs/ENGINE_API.md)) on content dataset v1.0.3 (24 commodities, six fictional countries, 108 markets, 45 supply-chain edges, 60 approved news episodes in [`data/`](data/README.md)). No graphical UI yet.
+> **Status:** Headless engine 0.2.0 implemented ([`industrial_merchant/`](industrial_merchant/), [docs/ENGINE_API.md](docs/ENGINE_API.md)) on content dataset v1.0.3 (24 commodities, six fictional countries, 108 markets, 45 supply-chain edges, 60 approved news episodes in [`data/`](data/README.md)). No graphical UI yet.
 
 ## At a glance
 
@@ -38,7 +38,7 @@ Requires Python 3.9 or newer and nothing else: standard library only, offline, n
 python3 -m industrial_merchant --seed 42                       # development CLI (type help)
 python3 -m industrial_merchant --seed 42 --commands "news; market; buy steel 5; go B; sell steel 5; end"
 python3 examples/headless_run.py --seeds 1 2 3                 # headless scripted games + replay check
-python3 -m unittest discover -s tests -t tests                 # 90 engine tests
+python3 -m unittest discover -s tests -t tests                 # 94 engine tests
 python3 -I scripts/validate/validate_data.py                   # 79 content checks
 python3 bench/benchmark.py                                     # performance benchmark
 ```

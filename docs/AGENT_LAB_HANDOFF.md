@@ -54,7 +54,9 @@ if not res.ok:
     print(res.error_code, res.message)     # stable codes, listed in ENGINE_API §5
 ```
 
-Action types: `buy`, `sell`, `travel`, `end_day`, `take_loan`, `repay_loan`, `set_insurance`, `upgrade_ship`, `buy_house`, `upgrade_house`, `sell_house`, `buy_car`, `upgrade_car`, `sell_car`. Rejected actions change nothing, including RNG state.
+Action types: `buy`, `sell`, `travel`, `end_day`, `take_loan`, `repay_loan`, `set_insurance`, `upgrade_ship`, `buy_house`, `sell_house`, `buy_car`, `upgrade_car`. Rejected actions change nothing, including RNG state. There is no house upgrade (replace a house by `sell_house` then `buy_house`), no car sale and no ship sale.
+
+The news in each observation is `{day, headline, body, image}`. Standard agents infer effects from the text and their own observations, and must not read `data/news/episodes.jsonl` or other dataset files (see OP-GAME-13).
 
 ## 4. Run a complete game
 
@@ -107,12 +109,14 @@ For per-day analysis logs, the lab harness, not the agent, can call `DiagnosticA
 | Content load and validation | about 8 ms, once per process |
 | New game | about 0.4 ms |
 | 60-day game, end-day only | about 26 ms |
-| Scripted game (about 450 actions, 16 full observations a day) | about 140 ms, or 430 games a minute |
+| Scripted game (about 780 actions, 16 full observations a day) | about 170 ms, or 350 games a minute |
 | Fast-path agent loop (`include_log=False`) | about 31 ms per game |
 
 Peak Python allocation is about 1.4 MiB per game. Details are in `reports/ENGINE_BENCHMARK.md`. Flip-2 / Termux numbers have not been measured yet.
 
 ## 9. Still open (affects agents)
 
-- OP-GAME-09: how much news effect data players see. The default is `none`; standard agents must match whatever is decided.
-- The provisional system defaults listed in ENGINE_API §10 may change. Read the values from `public_info()["rules"]` rather than hard-coding them.
+- News visibility is settled (OP-GAME-09): headline and body only.
+- Structural questions still open (ENGINE_API §10): starting ship tier, car upgrade credit, insurance premium base and loss model, bound scope, K process, price rounding, news and inventory, and the image file-name leak (OP-GAME-13).
+- All numeric values are provisional Balance Lab baselines. Read them from `public_info()["rules"]` rather than hard-coding them.
+- Batch runs: don't attach a `RunSave`. The engine then writes nothing to disk.

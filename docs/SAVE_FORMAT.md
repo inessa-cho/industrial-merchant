@@ -1,6 +1,6 @@
 # Save File Format
 
-Format `industrial-merchant-save`, version **1** (engine 0.1.0). Implements GAME_SPEC §11 (OP-GAME-10).
+Format `industrial-merchant-save`, version **2** (engine 0.2.0). Version 1 (engine 0.1.0) saves are rejected, because the configuration layout changed when the structural rules were fixed. Implements GAME_SPEC §11 (OP-GAME-10).
 
 ## 1. File
 
@@ -9,18 +9,23 @@ Format `industrial-merchant-save`, version **1** (engine 0.1.0). Implements GAME
 - A save can be made only between actions. `Game.to_dict()` raises `SaveError` while an action is running, and autosave runs from a post-action hook once the state is consistent.
 - An end-of-game save is about 400 KB. The full internal price history and the observation log account for most of it.
 
-## 2. Slots (OP-GAME-11 open; provisional default)
+## 2. Save policy (Confirmed 2026-11-18, resolves OP-GAME-11)
 
-`SaveManager(directory, config)`:
+`RunSave(path)` is the one save slot of a game run. It is a single file; the CLI default is `saves/run.json`.
 
-- `slot1.json` … `slotN.json` are manual slots. N is `save.manual_slots`, default 3.
-- `autosave.json` is written when autosave is enabled and again after every `end_day` (that is, after each new day starts). Autosave is on by default and can be turned off with `save.autosave: "off"`.
+- `RunSave(path).attach(game)` writes the slot immediately, then rewrites it after every successful action, including `end_day` (the day transition).
+- Rejected actions change nothing and are never written.
+- `RunSave.save(game)` is a manual save. It overwrites the same slot.
+- There are no other slots and no history. Each write replaces the file atomically, so only the latest state exists.
+- `RunSave(path).load()` resumes the run. Attach the loaded game again to keep autosaving.
+- Persistence is optional. A `Game` with no `RunSave` attached does no file I/O, which is the normal case for headless batch simulations.
+- Cost: about 3.7 ms per autosave on a Mac M1 for a late-game state, which is negligible at interactive pace.
 
 ## 3. Top-level fields
 
 | Field | Meaning |
 |---|---|
-| `format`, `format_version` | `"industrial-merchant-save"`, `1`. Other versions are rejected. |
+| `format`, `format_version` | `"industrial-merchant-save"`, `2`. Other versions are rejected. |
 | `engine_version` | Engine that wrote the save (informational). |
 | `content_version`, `content_fingerprint` | Dataset version, plus the SHA-256 of the six engine-loaded data files and the content overrides. Loading rejects a save whose fingerprint differs from the dataset now on disk. |
 | `config`, `config_fingerprint` | The full resolved configuration and its SHA-256. The save carries its own parameters, so a Balance Lab game reloads with the same values. |

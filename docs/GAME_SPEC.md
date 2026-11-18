@@ -80,7 +80,7 @@ Rules for movement:
 - Day 60 is a normal playable day. The player may trade, travel up to 3 times, and manage business and personal assets as on any other day.
 - Final scoring (§9) happens after the player ends Day 60. There is no Day 61: no further news, price update, or inventory generation.
 
-Open: `OP-GAME-04` (starting country).
+**Starting country (Confirmed 2026-11-18, resolves `OP-GAME-04`):** the player starts the game in Arvenia (A).
 
 ## 4. Player State (Confirmed)
 
@@ -123,7 +123,7 @@ The player manages:
 - Zero available inventory does **not** prevent selling a registered commodity. The sale increases local inventory as above.
 - Zero available inventory does prevent buying, as usual.
 
-Open: `OP-GAME-09` (how much of a news event's effect data is shown to the player).
+**News information (Confirmed 2026-11-18, resolves `OP-GAME-09`):** players and standard agents see each day's news headline and body (and its illustration). Direct price-effect rates, the list of affected commodities, future news and internal economic calculations are never shown. Players infer consequences from the news text and their own market observations.
 
 ## 6. UI (Confirmed)
 
@@ -142,8 +142,9 @@ Open: `OP-GAME-09` (how much of a news event's effect data is shown to the playe
 - Ships cannot be sold.
 - Ships depreciate over time.
 - The depreciated current ship value is included in final net worth.
+- **Upgrade credit (Confirmed 2026-11-18, resolves `OP-SHIP-05`):** when upgrading, the depreciated value of the current ship is credited toward the new ship's price. The credit uses the same depreciation model as the final ship valuation. A credit larger than the price is never paid out (that would be a sale). The upgrade is a single atomic transaction.
 
-Open: `OP-SHIP-01` tier count and capacities, `OP-SHIP-02` upgrade costs, `OP-SHIP-03` per-tier asset base value, `OP-SHIP-04` depreciation rate and method, `OP-SHIP-05` how the old ship's value is treated when upgrading (trade-in credit or none), `OP-SHIP-06` starting ship tier.
+Open (numeric baselines): `OP-SHIP-01` tier count and capacities, `OP-SHIP-02` upgrade costs, `OP-SHIP-03` per-tier asset base value, `OP-SHIP-04` depreciation rate and method. Open (design): `OP-SHIP-06` starting ship tier.
 
 ### 7.2 Bank (Confirmed rules)
 
@@ -152,16 +153,18 @@ Open: `OP-SHIP-01` tier count and capacities, `OP-SHIP-02` upgrade costs, `OP-SH
 - The player can repay loans.
 - Interest accrues on outstanding debt.
 - Unpaid debt and accrued interest are subtracted from final net worth.
+- **Confirmed 2026-11-18 (resolves `OP-BANK-02`, `OP-BANK-04`, `OP-BANK-05`):** banking is available in every active country. Interest compounds daily. Partial and full repayment are permitted.
 
-Open: `OP-BANK-01` interest rate, `OP-BANK-02` accrual frequency and compounding, `OP-BANK-03` loan limit, `OP-BANK-04` partial repayment rules, `OP-BANK-05` whether banking is available in every country.
+Open (numeric baselines): `OP-BANK-01` interest rate, `OP-BANK-03` loan limit.
 
 ### 7.3 Insurance (Confirmed rules)
 
 - Random cargo loss can occur during transport between countries.
 - Insurance compensates part of the loss.
 - Premium, accident probability, loss rate, and compensation rate are configuration values.
+- **Confirmed 2026-11-18 (resolves the billing part of `OP-INS-01`, the price basis of `OP-INS-04`, and `OP-INS-05`):** the premium is charged for each country move made while insurance is active, and that move is covered. Compensation for lost cargo is based on the average purchase cost of the lost units, multiplied by the configured compensation rate.
 
-Open: `OP-INS-01` premium and billing model, `OP-INS-02` accident probability per move, `OP-INS-03` loss rate, `OP-INS-04` compensation rate and the price basis for compensation, `OP-INS-05` coverage duration.
+Open (numeric baselines): premium rate (`OP-INS-01`), `OP-INS-02` accident probability per move, `OP-INS-03` loss rate, compensation rate (`OP-INS-04`).
 
 ## 8. Personal Assets
 
@@ -169,7 +172,8 @@ Personal assets are **not** an intended source of profit. They are a way to spen
 
 ### 8.1 House (Confirmed rules)
 
-- Houses are bought and upgraded by tier.
+- Houses are bought by tier. A player owns at most one house.
+- **Replacement (Confirmed 2026-11-18, resolves `OP-HOUSE-02`):** there is no separate upgrade rule. To move to another house, the player sells the current one under the resale rule below and then buys the new one at its full price.
 - Houses can be sold.
 - No separate real-estate economy, no rental income, no link to industrial news.
 - Repeated buying and selling must not become a viable profit strategy.
@@ -185,15 +189,16 @@ Personal assets are **not** an intended source of profit. They are a way to spen
 - `a_final` is drawn once and stored. Reopening or re-rendering the final report shows the same value and never rerolls it.
 - If no house is held, `V_house = 0`.
 
-Open: `OP-HOUSE-01` tiers and prices, `OP-HOUSE-02` how upgrading treats the current house, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-06` anti-exploit validation (Balance Lab). Reloading a save cannot reroll a value either (§11).
+Open (numeric baselines): `OP-HOUSE-01` tiers and prices, `OP-HOUSE-03` the random distribution within ±20%, `OP-HOUSE-06` anti-exploit validation (Balance Lab). Reloading a save cannot reroll a value either (§11).
 
 ### 8.2 Automobile (Confirmed rules)
 
 - Cars are bought and upgraded by tier.
+- **Cars cannot be sold (Confirmed 2026-11-18, part of `OP-CAR-03`).** Their depreciated value is included in final net worth.
 - Cars only depreciate. No price increases, no random appreciation.
 - Final evaluation uses the depreciated value.
 
-Open: `OP-CAR-01` tiers and prices, `OP-CAR-02` depreciation rate and method, `OP-CAR-03` whether cars can be sold and how upgrading treats the current car.
+Open (numeric baselines): `OP-CAR-01` tiers and prices, `OP-CAR-02` depreciation rate and method. Open (design): the upgrade-treatment part of `OP-CAR-03` (whether the current car's depreciated value is credited on upgrade).
 
 ## 9. Final Evaluation (Confirmed)
 
@@ -256,4 +261,10 @@ Rules:
 - Loading a state and repeating the same action produces the same result. Reloading cannot reroll any random outcome.
 - Reopening the final report reads the stored results; it never recalculates random valuations.
 
-Open: `OP-GAME-11` save slots, autosave, and when saving is allowed (Design).
+**Save policy (Confirmed 2026-11-18, resolves `OP-GAME-11`):**
+
+- One persistent save slot per game run. A manual save updates that same slot.
+- The game is saved automatically after every successfully completed state-changing action, including each day transition.
+- Rejected actions and incomplete transactions are never saved.
+- There are no historical restore points within a run.
+- Persistence is optional for headless batch simulations.

@@ -11,83 +11,88 @@ Status legend: **Blocking** = must be decided before engine implementation. **Ba
 
 Engine 0.1.0 (2026-11-18) needs a concrete rule for every system, so each open item it touches has a **provisional, switchable default** in `config/game_config.json` (listed in [ENGINE_API.md](ENGINE_API.md) §10). These defaults do not resolve the items below; each stays open until the owner decides it or Balance Lab evidence is accepted.
 
+## Classification of open items (2026-11-18, engine 0.2.0)
+
+Every open item has one class:
+
+- **N**: provisional numerical baseline. The engine uses the value in config; Balance Lab tunes it.
+- **S**: unresolved structural question needing the owner's approval. The engine runs a provisional default, listed in ENGINE_API §10.
+- **D**: deferred UI or asset decision, with no effect on the engine.
+- **B**: Balance Lab investigation.
+
 ## Game rules
 
-| ID | Item | Type |
-|---|---|---|
-| OP-GAME-04 | Starting country | Design |
-| OP-GAME-09 | How much of a news event's effect data (affected commodities, direction, size) is shown to the player | Design |
-| OP-GAME-11 | Save slots, autosave, and when saving is allowed | Design |
+_No open engine-relevant game-rule items. OP-GAME-04, OP-GAME-09 and OP-GAME-11 were resolved in the sixth batch._
 
 ## Economy
 
-| ID | Item | Type |
-|---|---|---|
-| OP-ECON-01 | Random drift `r` distribution and bounds | Balance |
-| OP-ECON-02 | Allowed range of supply-chain weights `W` | Balance |
-| OP-ECON-03 | Max outgoing supply-chain edges per commodity | Design |
-| OP-ECON-04 | Price bound multipliers `L`, `U`; global or per commodity | Balance |
-| OP-ECON-07 | Daily `K` variation range and process | Balance |
-| OP-ECON-08 | Price rounding rule | Design |
-| OP-ECON-09 | Inventory variation `u` distribution and range | Balance |
-| OP-ECON-11 | Does news affect inventory as well as price? | Design |
-| OP-ECON-12 | Single-day price change sanity threshold | Balance |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-ECON-01 | Random drift `r` distribution and bounds | Balance | N |
+| OP-ECON-02 | Allowed range of supply-chain weights `W` | Balance | N |
+| OP-ECON-03 | Max outgoing supply-chain edges per commodity (a content-validation limit, currently 5) | Design | N |
+| OP-ECON-04 | Price bound multipliers `L`, `U` (N); whether they are global or per commodity (S, provisional: global) | Balance | N + S |
+| OP-ECON-07 | Daily `K` variation range (N); the process, bounded random walk or independent draws, and whether the deviation limit is relative to `K0` (S, provisional: random walk, relative) | Balance | N + S |
+| OP-ECON-08 | Price rounding rule (provisional: 0.1 below 100 credits, 1 from 100 up, half-up) | Design | S |
+| OP-ECON-09 | Inventory variation `u` distribution and range | Balance | N |
+| OP-ECON-11 | Does news affect inventory as well as price? (provisional: no) | Design | S |
+| OP-ECON-12 | Single-day price change sanity threshold | Balance | N |
 
 ## Ship
 
-| ID | Item | Type |
-|---|---|---|
-| OP-SHIP-01 | Tier count and cargo capacity per tier | Balance |
-| OP-SHIP-02 | Upgrade cost per tier | Balance |
-| OP-SHIP-03 | Asset base value per tier | Balance |
-| OP-SHIP-04 | Depreciation rate and method | Balance |
-| OP-SHIP-05 | Treatment of old ship value on upgrade | Design |
-| OP-SHIP-06 | Starting ship tier | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-SHIP-01 | Tier count and cargo capacity per tier | Balance | N |
+| OP-SHIP-02 | Upgrade cost (new ship price) per tier | Balance | N |
+| OP-SHIP-03 | Asset base value per tier | Balance | N |
+| OP-SHIP-04 | Depreciation rate and method | Balance | N |
+| OP-SHIP-06 | Starting ship tier (provisional: tier 1) | Design | S |
 
 ## Bank
 
-| ID | Item | Type |
-|---|---|---|
-| OP-BANK-01 | Interest rate | Balance |
-| OP-BANK-02 | Accrual frequency and compounding | Design |
-| OP-BANK-03 | Loan limit | Balance |
-| OP-BANK-04 | Partial repayment rules | Design |
-| OP-BANK-05 | Bank available in every country? | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-BANK-01 | Interest rate | Balance | N |
+| OP-BANK-03 | Loan limit | Balance | N |
 
 ## Insurance
 
-| ID | Item | Type |
-|---|---|---|
-| OP-INS-01 | Premium and billing model | Balance |
-| OP-INS-02 | Accident probability per move | Balance |
-| OP-INS-03 | Loss rate when an accident occurs | Balance |
-| OP-INS-04 | Compensation rate and price basis | Balance |
-| OP-INS-05 | Coverage duration | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-INS-01 | Premium rate (N). The premium base is still open (S, provisional: the average purchase cost of all cargo carried on the move). | Balance | N + S |
+| OP-INS-02 | Accident probability per move | Balance | N |
+| OP-INS-03 | Loss rate when an accident occurs (N). How a loss is applied is still open (S, provisional: `floor(quantity × loss_rate)` of every commodity held). | Balance | N + S |
+| OP-INS-04 | Compensation rate (the price basis is resolved: average purchase cost) | Balance | N |
 
 ## House
 
-| ID | Item | Type |
-|---|---|---|
-| OP-HOUSE-01 | Tiers and prices | Balance |
-| OP-HOUSE-02 | Upgrade treatment of current house | Design |
-| OP-HOUSE-03 | Distribution within the ±20% range | Balance |
-| OP-HOUSE-06 | Anti-exploit mechanism for repeated buy/sell | Balance |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-HOUSE-01 | Tiers and prices | Balance | N |
+| OP-HOUSE-03 | Distribution within the ±20% range (provisional: uniform) | Balance | N |
+| OP-HOUSE-06 | Anti-exploit check for repeated buy/sell | Balance | B |
 
 ## Car
 
-| ID | Item | Type |
-|---|---|---|
-| OP-CAR-01 | Tiers and prices | Balance |
-| OP-CAR-02 | Depreciation rate and method | Balance |
-| OP-CAR-03 | Can cars be sold; upgrade treatment | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-CAR-01 | Tiers and prices | Balance | N |
+| OP-CAR-02 | Depreciation rate and method | Balance | N |
+| OP-CAR-03 | Upgrade treatment of the current car (provisional: credit its depreciated value). The sale part is resolved: cars cannot be sold. | Design | S |
 
 ## Evaluation
 
-| ID | Item | Type |
-|---|---|---|
-| OP-EVAL-02 | Starting cash | Balance |
-| OP-EVAL-03 | Win / rank thresholds or leaderboard | Design |
-| OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean. The valuation formula (OP-EVAL-01) stays unchanged; Balance Lab measures the magnitude and proposes a change only if it materially damages balance. | Balance |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-EVAL-02 | Starting cash | Balance | N |
+| OP-EVAL-03 | Win / rank thresholds or leaderboard (presentation; the score itself is fixed) | Design | D |
+| OP-EVAL-04 | Day-60 buy-and-hold gap: cargo bought below the cross-country mean on Day 60 is valued at the mean. The valuation formula (OP-EVAL-01) stays unchanged; Balance Lab measures the magnitude and proposes a change only if it materially damages balance. | Balance | B |
+
+## Information boundary
+
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-GAME-13 | The public news object includes the illustration file name (`news-NNN.png`), which the UI needs. Because the approved dataset with effect rates is shipped in the repository, the file name lets an agent look up the hidden effects. Provisional: the file name is kept, and the Agent Lab rules forbid reading the content dataset files. | Design | S |
 
 ## Data and content
 
@@ -95,20 +100,20 @@ _No open items; all resolved (see **Resolved**)._
 
 ## Assets
 
-| ID | Item | Type |
-|---|---|---|
-| OP-ASSET-01 | News image pixel resolution (aspect ratio fixed at 1:1, ASSET_SPEC §2.1) | Design |
-| OP-ASSET-02 | Image file format | Design |
-| OP-ASSET-03 | Palette constraints | Design |
-| OP-ASSET-04 | Post-processing of Midjourney output (downscaling, clean-up) | Design |
-| OP-ASSET-05 | Non-news asset list and sources | Design |
-| OP-ASSET-06 | Audio scope | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-ASSET-01 | News image pixel resolution (aspect ratio fixed at 1:1, ASSET_SPEC §2.1) | Design | D |
+| OP-ASSET-02 | Image file format | Design | D |
+| OP-ASSET-03 | Palette constraints | Design | D |
+| OP-ASSET-04 | Post-processing of Midjourney output (downscaling, clean-up) | Design | D |
+| OP-ASSET-05 | Non-news asset list and sources | Design | D |
+| OP-ASSET-06 | Audio scope | Design | D |
 
 ## Repository
 
-| ID | Item | Type |
-|---|---|---|
-| OP-REPO-02 | License | Design |
+| ID | Item | Type | Class |
+|---|---|---|---|
+| OP-REPO-02 | License | Design | D (repository and legal, not a game rule) |
 
 ## Balance Lab investigation items
 
@@ -179,3 +184,21 @@ Baseline numeric limits used by the validator (K spread, share cap, minimum open
 |---|---|---|---|---|
 | OP-ASSET-07 | Structural | Yes. Each episode carries one complete Midjourney prompt in `image_prompt_suggestion` (thumbnail subject plus the shared editorial-cartoon style suffix); the human-readable and tracking copies live in `prompts/midjourney/`. | No | ASSET_SPEC §2.2 |
 | (style) | Structural | News illustrations use a simple newspaper editorial cartoon spot style at 1:1, replacing retro 8-bit pixel art for news images only. The game UI stays 8-bit. | No | ASSET_SPEC §1, §2.1 |
+
+### Resolved 2026-11-18, sixth batch: structural game rules (engine 0.2.0)
+
+| ID | Kind | Decision | Balance Lab may tune | Spec |
+|---|---|---|---|---|
+| OP-GAME-04 | Structural | The player starts in Arvenia (A). | No | GAME_SPEC §3.2 |
+| OP-GAME-09 | Structural | Players and standard agents see the news headline and body only. No effect rates, affected-commodity lists, future news or internal calculations. | No | GAME_SPEC §5 |
+| OP-GAME-11 | Structural | One persistent save slot per run; a manual save updates it. Autosave after every successful action and day transition. Rejected or incomplete actions are never saved. No historical restore points. Persistence is optional for headless batches. | No | GAME_SPEC §11, SAVE_FORMAT.md |
+| OP-SHIP-05 | Structural | Upgrading credits the current ship's depreciated value, using the same model as final valuation, toward the new ship's price; never paid out; atomic. No ship sale or downgrade. | No (the depreciation numbers in OP-SHIP-04 are tunable) | GAME_SPEC §7.1 |
+| OP-BANK-02 | Structural | Interest compounds daily. | Rate: yes (OP-BANK-01) | GAME_SPEC §7.2 |
+| OP-BANK-04 | Structural | Partial and full repayment are permitted. | Minimum repayment: yes | GAME_SPEC §7.2 |
+| OP-BANK-05 | Structural | Banking is available in every active country. | No | GAME_SPEC §7.2 |
+| OP-INS-01 (billing) | Structural | The premium is charged per country move while insurance is active. The premium base remains open (S). | Premium rate: yes | GAME_SPEC §7.3 |
+| OP-INS-04 (basis) | Structural | Compensation is based on the average purchase cost of the lost cargo × compensation rate. | Compensation rate: yes | GAME_SPEC §7.3 |
+| OP-INS-05 | Structural | Coverage applies to each move made while insurance is active. | No | GAME_SPEC §7.3 |
+| OP-HOUSE-02 | Structural | No special upgrade rule. Replacing a house means selling it under the resale rule, then buying at full price. One house at a time. | No | GAME_SPEC §8.1 |
+| OP-CAR-03 (sale) | Structural | Cars cannot be sold; their depreciated value counts in net worth. The upgrade treatment remains open (S). | No | GAME_SPEC §8.2 |
+
