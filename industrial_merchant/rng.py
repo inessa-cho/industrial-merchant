@@ -18,15 +18,19 @@ Draw methods and how many raw 64-bit outputs each consumes (fixed, documented so
     random()             1   (next64 >> 11) * 2^-53, in [0, 1)
     open_random()        1   ((next64 >> 11) + 0.5) * 2^-53, in (0, 1)
     uniform(a, b)        1   a + (b - a) * random()
-    normal(mu, sd)       1   mu + sd * Phi^-1(open_random())            (inverse-CDF, statistics.NormalDist)
-    truncated_normal()   1   inverse-CDF restricted to [Phi(lo), Phi(hi)]
+    normal(mu, sd)       1   mu + sd * Phi^-1(open_random())            (inverse-CDF, portable_math.inv_cdf)
+    truncated_normal()   1   inverse-CDF restricted to [Phi(lo), Phi(hi)] (portable_math.cdf, cached)
+
+All variates use portable_math (no C-library or C-accelerated statistics code), so a seed gives bit-identical
+results on every CPU, OS and Python version (tested arm64 vs x86_64).
     below(n)             >=1 unbiased integer in [0, n) by rejection
     shuffle(list)        len-1 calls of below()
 """
 import hashlib
-from statistics import NormalDist
 
-RNG_IMPLEMENTATION = "PCG64 (PCG XSL-RR 128/64), pure Python, industrial_merchant.rng"
+from .portable_math import cdf as _cdf, inv_cdf as _inv_cdf
+
+RNG_IMPLEMENTATION = "PCG64 (PCG XSL-RR 128/64), pure Python, industrial_merchant.rng; variates via industrial_merchant.portable_math"
 RNG_VERSION = "im-rng-1"
 RNG_DERIVATION = ("SHA-256(b'industrial-merchant/rng/v1/' + master_seed decimal + b'/' + stream_id): bytes 0-15 initstate, "
                   "16-31 initseq; PCG reference srandom seeding")
@@ -37,7 +41,6 @@ STREAM_IDS = ("news_schedule", "global_price_noise", "country_market_variation",
 _MASK128 = (1 << 128) - 1
 _MASK64 = (1 << 64) - 1
 _MULT = 0x2360ED051FC65DA44385DF649FCCF645  # PCG default 128-bit multiplier (same as numpy)
-_STD = NormalDist()
 _INV53 = 1.0 / 9007199254740992.0
 
 
@@ -76,13 +79,13 @@ class PCG64:
         return a + (b - a) * self.random()
 
     def normal(self, mu, sd):
-        return mu + sd * _STD.inv_cdf(self.open_random())
+        return mu + sd * _inv_cdf(self.open_random())
 
     def truncated_normal(self, mu, sd, lo, hi):
         if sd <= 0:
             return min(max(mu, lo), hi)
-        pa, pb = _STD.cdf((lo - mu) / sd), _STD.cdf((hi - mu) / sd)
-        x = mu + sd * _STD.inv_cdf(pa + (pb - pa) * self.open_random())
+        pa, pb = _cdf((lo - mu) / sd), _cdf((hi - mu) / sd)
+        x = mu + sd * _inv_cdf(pa + (pb - pa) * self.open_random())
         return min(max(x, lo), hi)
 
     def below(self, n):
