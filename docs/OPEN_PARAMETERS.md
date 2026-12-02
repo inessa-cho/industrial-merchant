@@ -101,9 +101,7 @@ _No open items; all resolved (see **Resolved**)._
 
 ## Repository
 
-| ID | Item | Type | Class |
-|---|---|---|---|
-| OP-REPO-02 | License | Design | D (repository and legal, not a game rule) |
+_No open repository items. OP-REPO-02 was resolved on 2026-12-02 (see **Resolved**)._
 
 ## Balance Lab investigation items
 
@@ -208,3 +206,10 @@ Baseline numeric limits used by the validator (K spread, share cap, minimum open
 | OP-ECON-11 | Structural | News affects prices only, never inventory directly. | No | ECONOMIC_ALGORITHM §6 |
 | OP-GAME-13 | Structural | Normal observations, news history, action results and day-transition results carry no episode IDs or image metadata. The UI gets illustration paths from a separate presentation adapter that exposes no economic data. Normal agents may use only the public observation and action interfaces; the handoff forbids reading the dataset files. | No | ENGINE_API §4, §8; AGENT_LAB_HANDOFF §7 |
 
+### Resolved 2026-12-02: repository license
+
+Decision of the project owner, made while preparing the repository for public release.
+
+| ID | Decision | Spec |
+|---|---|---|
+| OP-REPO-02 | Source code is MIT-licensed. Game content (`data/news/`, design documents) and artwork (`assets/news/`, `prompts/`) remain all rights reserved. Third-party headlines and links in `data/corpus/` are cited as a bibliographic index with no article text (NOTICE.md). | LICENSE, NOTICE.md |

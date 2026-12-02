@@ -82,4 +82,8 @@ The lab repositories reference a specific engine version or Git commit of this r
 
 ## License
 
-Not yet decided (`OP-REPO-02`). All rights reserved until a license is chosen.
+- Source code (`industrial_merchant/`, `scripts/`, `tests/`, `bench/`, `examples/`, `data/schemas/`): [MIT](LICENSE).
+- Game content (`data/news/`, design documents in `docs/`) and artwork (`assets/news/`, `prompts/`): all rights reserved.
+- The news corpus in `data/corpus/` is a bibliographic index of third-party headlines and links, with no article text. See [NOTICE.md](NOTICE.md).
+
+Resolves `OP-REPO-02` (2026-12-02).
